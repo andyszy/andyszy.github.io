@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactile Earth — Interactive maps by Andy Szybalski</title>
+  <meta name="description" content="Make it rain or trace a ridgeline. Two interactive maps by Andy Szybalski.">
+  <link rel="canonical" href="https://tactile.earth/">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 62rem; padding: 7vh 6vw; background: #faf7ee; color: #183932; font: 1rem/1.5 system-ui, sans-serif; }
+    h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1; letter-spacing: -.05em; margin: 0; }
+    h1 { font-size: clamp(3.4rem, 10vw, 6.5rem); }
+    h2 { font-size: 2.25rem; }
+    a { color: inherit; text-underline-offset: .2em; }
+    header, main { border-bottom: 1px solid #18393244; }
+    header { padding-bottom: 2rem; }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; padding: 3rem 0; }
+    main a { text-decoration: none; }
+    main a:hover h2, main a:focus-visible h2 { text-decoration: underline; text-decoration-thickness: 1px; }
+    img { display: block; width: min(100%, 12rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: 1.5rem; }
+    p { margin: .8rem 0 0; max-width: 32ch; }
+    footer { margin-top: 1.5rem; font-size: .9rem; }
+    @media (max-width: 40rem) {
+      main { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0; }
+      img { float: left; width: 24vw; margin: 0 5vw 0 0; }
+      h2 { font-size: 1.75rem; }
+      p { overflow: hidden; font-size: .95rem; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>tactile.earth</h1></header>
+  <main>
+    <a href="/cloudburst/">
+      <img src="/cloudburst-map.jpg" alt="" width="196" height="196">
+      <h2>Cloudburst ↗</h2>
+      <p>Make it rain on your hometown. Watch where the water runs and where it pools.</p>
+    </a>
+    <a href="/onion/">
+      <img src="/onionmap.jpg" alt="" width="196" height="196">
+      <h2>Onion ↗</h2>
+      <p>Let the streets fade back. Trace the hills and valleys that shape your neighborhood.</p>
+    </a>
+  </main>
+  <footer>Interactive maps by <a href="https://andy.bigwhitebox.org/">Andy Szybalski</a></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "trailingSlash": true,
+  "rewrites": [
+    { "source": "/onion/", "destination": "https://onionmap-rose.vercel.app/" },
+    { "source": "/cloudburst/", "destination": "https://cloudburst-map.vercel.app/" },
+    { "source": "/onion/:path*", "destination": "https://onionmap-rose.vercel.app/:path*" },
+    { "source": "/cloudburst/:path*", "destination": "https://cloudburst-map.vercel.app/:path*" }
+  ]
+}
