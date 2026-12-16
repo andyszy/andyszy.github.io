@@ -11,7 +11,8 @@ the files and push; GitHub Pages redeploys automatically.
 
 - The homepage (`index.html`) is styled with [Tailwind](https://tailwindcss.com/) loaded from a CDN.
 - `zoom/` uses a single static Bootstrap 4 stylesheet (`vendor/bootstrap/css/bootstrap.min.css`) for layout.
-- Other sections live in their own folders: `portfolio/`, `resume/`, `onionmap/`, `art/`, `maps/`.
+- Other sections live in their own folders: `portfolio/`, `resume/`, `art/`, `maps/`.
+- [Onion Map](https://onionmap-rose.vercel.app/) is hosted separately. GitHub Pages uses the Jekyll permalink in `onionmap.html` to serve the redirect at `/onionmap/`, preserving saved map views.
 
 ## Local preview
 
