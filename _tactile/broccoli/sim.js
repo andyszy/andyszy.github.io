@@ -2,6 +2,7 @@
 // Rates are rounded from food-science literature and tuned for plausibility, not for lab use.
 const R = 8.314, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const arr = (k, Tref, Ea, T) => k * Math.exp(-Ea * 1000 / R * (1 / (T + 273.15) - 1 / (Tref + 273.15)));
+const dec = (k, x) => x * Math.exp(-k);
 const sig = x => 1 / (1 + Math.exp(-x));
 
 // Boiling (or sublimation) point of water in C at a pressure in atmospheres.
@@ -23,7 +24,7 @@ export const TECH = {
 };
 
 export const fresh = () => ({ t: 0, Ts: 20, Tc: 20, ms: 1, mc: 1, air: 1, mem: 1, pect: 1, chl: 1, myro: 1, esp: 1,
-  gr: 1, sf: 0, vitc: 1, wax: 1, mail: 0, char: 0, ice: 0, boiling: 0 });
+  gr: 1, sf: 0, vitc: 1, wax: 1, mail: 0, char: 0, ice: 0, film: 0, boiling: 0 });
 
 export const mediumT = (tech, T, P) => tech === 'water' ? Math.min(T, 100) : tech === 'high' ? Math.min(T, boil(P)) : T;
 
@@ -47,11 +48,15 @@ export function step(s, tech, T, P, dt) {
   }
   if (tech === 'air') s.ms = Math.max(0, s.ms - 1.2e-4 * Math.min(1, psat(s.Ts)) * dt * 3);
   const mv = (s.mc - s.ms) * 6e-4 * dt; s.ms += mv; s.mc -= mv * .5;
-  if (wet) { s.ms += (1 - s.ms) * .01 * dt; s.mc += (1 - s.mc) * .004 * dt; }
+  // food tables put boiled, drained broccoli at about 111% of its raw weight
+  if (wet) { const full = tech === 'steam' ? 1.02 : 1 + .13 * (1 - s.mem); s.ms += (full - s.ms) * .01 * dt; s.mc += (full - s.mc) * .004 * dt; }
 
+  // liquid on the surface: a bath soaks it, steam condenses on it while it is cooler than the steam, dry heat clears it
+  if (tech === 'water' || tech === 'high' || tech === 'oil') s.film += (1 - s.film) * Math.min(1, .5 * dt);
+  else if (tech === 'steam' && T <= 105) s.film += (1 - s.film) * .05 * clamp((Tb + 6 - s.Ts) / 35) * dt;
+  else s.film = dec(.02 * clamp((s.Ts - 25) / 60) * dt, s.film);
   const Ta = s.Ts * .55 + s.Tc * .45, aq = clamp((s.ms + s.mc) * .7), min = dt / 60;
-  const dec = (k, x) => x * Math.exp(-k);
-  s.ice = clamp((-1.5 - s.Ts) / 8);
+    s.ice = clamp((-1.5 - s.Ts) / 8);
   const squeeze = P > 500 ? .02 * (P / 3000) ** 2 : 0;
   s.air = dec((.05 * sig((Ta - 62) / 3) + (P < .3 ? .03 : 0) + squeeze) * dt, s.air);
   s.mem = dec((.035 * sig((Ta - 61) / 2.5) + squeeze + (s.ice > .3 ? .02 : 0) + (P < .2 && s.boiling > .05 ? .006 : 0)) * dt, s.mem);
@@ -62,7 +67,7 @@ export function step(s, tech, T, P, dt) {
   s.esp = dec((arr(.5, 55, 190, Math.min(Ta, 110)) + kp * 2) * min, s.esp);
   s.myro = dec((arr(.35, 66, 210, Math.min(Ta, 110)) + kp) * min, s.myro);
   const hyd = s.gr * (1 - Math.exp(-.8 * s.myro * (1 - s.mem) * aq * Math.min(2.5, 2 ** ((Math.min(Ta, 60) - 25) / 15)) * min));
-  s.gr -= hyd; s.sf += hyd * (1 - .8 * s.esp);
+  s.gr -= hyd; s.sf = dec(arr(.02, 100, 75, Math.min(s.Ts, 400)) * min + (tech === 'water' ? .02 * (1 - s.mem) * min : 0), s.sf + hyd * (1 - .8 * s.esp));
   s.vitc = dec((arr(.045, 100, 55, Ta) + (tech === 'water' ? .06 * (1 - s.mem) : 0)) * min, s.vitc);
   const d2 = clamp(1 - s.ms * 1.15) ** 1.5, Tq = Math.min(s.Ts, 600);
   s.mail = 1 - dec(arr(.0045, 150, 85, Math.min(Tq, 330)) * d2 * dt, 1 - s.mail);

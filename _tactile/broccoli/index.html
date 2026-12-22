@@ -3,9 +3,9 @@
 <title>Broccoli cooking lab · Tactile Earth</title>
 <link rel="canonical" href="https://tactile.earth/broccoli/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 17h8l1 13H11z' fill='%23a9d46a'/%3E%3Cg fill='%232c8a2e'%3E%3Ccircle cx='9' cy='14' r='7'/%3E%3Ccircle cx='23' cy='14' r='7'/%3E%3Ccircle cx='16' cy='9' r='8'/%3E%3C/g%3E%3C/svg%3E">
-<meta name="description" content="Cook a 3D broccoli with steam, oil, fire or a vacuum, then zoom from the floret down to the molecules and watch the bonds break.">
+<meta name="description" content="Why do the little bits on broccoli bunch together when you cook it? Cook one in 3D, lift it out, and zoom in to see.">
 <meta property="og:title" content="Broccoli cooking lab">
-<meta property="og:description" content="Cook a 3D broccoli with steam, oil, fire or a vacuum, then zoom from the floret down to the molecules and watch the bonds break.">
+<meta property="og:description" content="Why do the little bits on broccoli bunch together when you cook it? Cook one in 3D, lift it out, and zoom in to see.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tactile Earth">
 <meta property="og:url" content="https://tactile.earth/broccoli/">
@@ -59,6 +59,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .m b{font-size:15px;font-weight:500}
 .m u{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
 .m s{display:block;height:100%;border-radius:3px;background:var(--c);width:0}
+#est{font-size:14px;line-height:1.3;color:var(--dim)}
 #dock{position:fixed;left:20px;right:20px;bottom:20px;background:var(--panel);border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px 22px;align-items:center}
 #tech{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 #tech button{display:grid;justify-items:center;gap:3px;padding:7px 2px;border-radius:14px;font-size:14px;line-height:1.1;font-weight:500}
@@ -80,6 +81,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 #time button,#time select{border-radius:12px;padding:0 14px;background:rgba(255,255,255,.14);font-size:15px;font-weight:500;min-height:44px;border:0;white-space:nowrap}
 #time select option{color:#111;background:#fff}
 #play{background:var(--leaf)!important;color:#12210f;width:88px;font-weight:700!important}
+#lift[aria-pressed=true]{background:var(--ink)!important;color:#12210f}
 #clock{font:700 20px Gabarito,sans-serif;width:62px;text-align:right;font-variant-numeric:tabular-nums}
 #scrub{flex:1}
 #tags div{position:fixed;left:0;top:0;pointer-events:none;font-size:14px;font-weight:600;line-height:1.2;max-width:190px;padding:5px 10px;border-radius:10px;background:rgba(10,20,12,.7);transition:opacity .3s}
@@ -108,14 +110,14 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="r"><label for="temp">Temperature</label><input id="temp" type="range" step="1"><button id="unit" aria-label="Switch between Celsius and Fahrenheit"></button></div>
   <div class="r" id="pr" hidden><label for="pres">Pressure</label><input id="pres" type="range" min="0" max="1" step=".002"><output id="pout" for="pres"></output></div>
  </div>
- <div id="time"><button id="play">Pause</button><button id="reset">New floret</button><span id="clock">0:00</span><input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Rewind cooking time">
+ <div id="time"><button id="play">Pause</button><button id="lift" aria-pressed="false">Lift it out</button><button id="reset">New floret</button><span id="clock">0:00</span><input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Rewind cooking time">
   <select id="speed" aria-label="Simulation speed"><option value="1">Real time</option><option value="5">5× speed</option><option value="15" selected>15× speed</option><option value="60">60× speed</option></select>
   <select id="preset" aria-label="Recipes to try"><option value="">Try a recipe</option></select></div>
 </section>
 <aside id="panel"><h2 id="ttl"></h2>
  <div id="mol" hidden><div id="mtabs" role="group" aria-label="Reaction"></div><p id="eq"></p></div>
  <p id="say"></p><button id="act" hidden>Play this reaction</button><div id="key" hidden></div>
- <div id="meters"></div></aside>
+ <div id="meters"></div><p id="est">An illustrative model: times and percentages are estimates.</p></aside>
 <div id="load"><div><h2 style="font-size:34px;line-height:1.05">Growing a broccoli</h2><p id="lmsg">Loading the 3D engine</p></div></div>
 <script type="module">
 import('./main.js').catch(e => { document.getElementById('lmsg').textContent = 'The 3D view could not start in this browser: ' + e.message; });

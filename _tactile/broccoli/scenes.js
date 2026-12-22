@@ -5,7 +5,7 @@ const V = THREE.Vector3, TAU = Math.PI * 2, GA = Math.PI * (3 - Math.sqrt(5));
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
-export const U = { uTime: 0, uBright: 0, uOlive: 0, uBrown: 0, uChar: 0, uDry: 0, uWet: 0, uFrost: 0, uEmber: 0, uCaus: 0, uSag: 0, uWax: 1, uFlat: 0, uSwell: 0 };
+export const U = { uTime: 0, uBright: 0, uOlive: 0, uBrown: 0, uChar: 0, uDry: 0, uWet: 0, uFrost: 0, uEmber: 0, uCaus: 0, uSag: 0, uWax: 1, uFlat: 0, uSwell: 0, uClump: 0 };
 for (const k in U) U[k] = { value: U[k] };
 U.uMed = { value: new THREE.Color() }; U.uBg = { value: new THREE.Color() }; U.uGlow = { value: new THREE.Color() }; U.uPx = { value: 800 }; U.uRes = { value: new THREE.Vector2(1, 1) }; U.uCtr = { value: new THREE.Vector2(.5, .5) };
 
@@ -14,14 +14,14 @@ float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+1.),f.x),f.y),f.z);}
 float fbm(vec3 p){return .5*vn(p)+.27*vn(p*2.1+3.)+.14*vn(p*4.3+7.)+.09*vn(p*8.7+1.);}`;
-const VH = `attribute float aE;varying vec3 vWP;varying float vE;uniform float uSag,uDry,uTime,uFlat,uSwell;${NOISE}
+const VH = `attribute float aE;varying vec3 vWP;varying float vE;uniform float uSag,uDry,uTime,uFlat,uSwell,uClump;${NOISE}
 vec3 warp(vec3 p){float r=dot(p.xz,p.xz);float up=smoothstep(-1.6,1.,p.y);p.y-=uSag*r*.17*up;p.xz*=1.+uSag*.05*up-uDry*.13*up;p.y-=uDry*.12*up*p.y;return p;}`;
 const FH = `varying vec3 vWP;varying float vE;uniform float uTime,uBright,uOlive,uBrown,uChar,uDry,uWet,uFrost,uEmber,uCaus,uWax,uNS;uniform vec3 uGlow;float gChar,gN;${NOISE}
 vec3 cook(vec3 c,float e,float n){
  float l=dot(c,vec3(.3,.6,.1));
  c=mix(c,vec3(.42,.52,.47)*(l*1.6+.05),uWax*.42);
- c*=mix(vec3(1.),vec3(.6,1.3,.34),uBright);l=dot(c,vec3(.3,.6,.1));
- c=mix(c,l*vec3(1.16,.98,.3),uOlive*.93);
+ c*=mix(vec3(1.),vec3(.6,1.04,.4),uBright);l=dot(c,vec3(.3,.6,.1));
+ c=mix(c,l*vec3(1.08,.95,.36),clamp(uOlive*(.8+.4*n),0.,1.)*.9);
  float b=smoothstep(0.,.6,pow(uBrown,.62)*2.25-(1.-e)*.9-n*.8);
  c=mix(c,mix(vec3(.42,.19,.045),vec3(.16,.06,.016),smoothstep(.3,1.,b))*(.55+.9*n),b*.94);
  gChar=smoothstep(0.,.4,uChar*2.3-(1.-e)*.95-n*.85);
@@ -32,13 +32,14 @@ export function cooked(m, o = {}) {
   const ns = { value: o.noise || 3 };
   m.onBeforeCompile = s => {
     for (const k in U) s.uniforms[k] = U[k]; s.uniforms.uNS = ns;
-    s.vertexShader = VH + '\n' + s.vertexShader
+    s.vertexShader = (o.clump ? 'attribute vec3 aOff;' : '') + VH + '\n' + s.vertexShader
       .replace('#include <begin_vertex>', `#include <begin_vertex>
-        vE=aE;${o.bud ? 'transformed*=1.-uDry*(.12+.3*aE)+uSwell*.05;' : ''}${o.skin ? 'transformed.y*=1.-.72*uFlat;transformed.y+=uDry*.16*(vn(position*2.6)-.5)+uSwell*.03;' : ''}${o.vert || ''}`)
+        ${o.bud ? 'float tip=smoothstep(-.4,.95,position.y);vE=clamp(.7*aE+.34*tip,0.,1.);transformed*=1.-uDry*(.1+.24*aE)+uSwell*.05;' : 'vE=aE;'}${o.clump === 2 ? 'transformed*=1.-uDry*tip*.5*(vn(position*vec3(5.,2.2,5.)+aE*13.)-.25);' : ''}${o.skin ? 'transformed.y*=1.-.72*uFlat;transformed.y+=uDry*.16*(vn(position*2.6)-.5)+uSwell*.03;' : ''}${o.vert || ''}`)
       .replace('#include <project_vertex>', `vec4 mvPosition=vec4(transformed,1.);
         #ifdef USE_INSTANCING
         mvPosition=instanceMatrix*mvPosition;
         #endif
+        ${o.clump ? `mvPosition.xyz+=aOff*uClump*${o.clump === 2 ? '(1.+.3*position.y)' : '1.'};` : ''}
         ${o.sag ? 'mvPosition.xyz=warp(mvPosition.xyz);' : ''}
         vWP=(modelMatrix*mvPosition).xyz;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;`)
       .replace('#include <worldpos_vertex>', 'vec4 worldPosition=vec4(vWP,1.);');
@@ -52,7 +53,7 @@ export function cooked(m, o = {}) {
         normal=normalize(normal-(viewMatrix*vec4(g,0.)).xyz*(${o.bump || '.18'}+uDry*.16+gChar*.3));}`)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         {float f=pow(1.-abs(dot(normal,normalize(vViewPosition))),2.6);
-        totalEmissiveRadiance+=diffuseColor.rgb*(f*(.55+uBright*.35)+.06+uBright*.05)*(1.-gChar)+uGlow*f*.05;
+        totalEmissiveRadiance+=diffuseColor.rgb*(f*(.34+uBright*.08)+.045)*(1.-gChar)+uGlow*f*.05;
         float em=smoothstep(.48,.7,vn(vWP*uNS*2.3+vec3(0,-uTime*.25,uTime*.12)));
         totalEmissiveRadiance+=vec3(3.2,.62,.07)*em*gChar*uEmber*(.6+.4*sin(uTime*5.+gN*30.));
         vec2 c=vWP.xz*2.2+vec2(vWP.y);float ca=abs(sin(c.x*2.+sin(c.y*2.3+uTime*1.3)*1.4)+sin(c.y*2.6-uTime+sin(c.x*1.7)*1.6));
@@ -83,6 +84,23 @@ const O = new THREE.Object3D(), UP = new V(0, 1, 0);
 function inst(geo, m, list, shadow = true) { const x = new THREE.InstancedMesh(geo, m, list.length), e = new Float32Array(list.length); list.forEach((l, i) => { O.position.copy(l.p); O.quaternion.copy(l.q || new THREE.Quaternion()); O.scale.copy(l.s); O.updateMatrix(); x.setMatrixAt(i, O.matrix); if (l.c) x.setColorAt(i, l.c); e[i] = l.e || 0; }); geo.setAttribute('aE', new THREE.InstancedBufferAttribute(e, 1)); x.castShadow = x.receiveShadow = shadow; x.frustumCulled = false; return x; }
 const up = (n, spin = 0) => new THREE.Quaternion().setFromUnitVectors(UP, n).multiply(new THREE.Quaternion().setFromAxisAngle(UP, spin));
 
+// Bunching. Soft stalks let the film of water between buds pull neighbours together (as in wet hair).
+// Groups neighbours, draws each group in until it touches, and keeps every bud at its own distance from the middle, so the crown keeps its size.
+function tufts(pts, rad, ctr, reach, pick, touch, same = () => true) {
+  const n = pts.length, g = new Array(n).fill(-1), q = pts.map(p => p.clone()), R = pts.map(p => p.distanceTo(ctr)), G = [];
+  for (let i = 0; i < n; i++) { if (g[i] >= 0) continue; const near = pts.map((p, j) => [p.distanceTo(pts[i]), j]).filter(([d, j]) => g[j] < 0 && d < reach && same(i, j)).sort((a, b) => a[0] - b[0]).slice(0, pick()); near.forEach(x => g[x[1]] = G.length); G.push(near.map(x => x[1])); }
+  const mid = new V(), d = new V();
+  for (let k = 0; k < 70; k++) {
+    for (const m of G) { mid.set(0, 0, 0); m.forEach(i => mid.add(q[i])); mid.divideScalar(m.length); m.forEach(i => q[i].lerp(mid, .05)); }
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const w = (rad[i] + rad[j]) * (g[i] === g[j] ? touch : 1); d.subVectors(q[j], q[i]); const l = d.length(); if (l < w && l > 1e-6 && (g[i] === g[j] || l < pts[i].distanceTo(pts[j]))) { d.multiplyScalar((w - l) / l * .4); q[j].add(d); q[i].sub(d); } }
+    for (let i = 0; i < n; i++) q[i].sub(ctr).setLength(R[i]).add(ctr);
+  }
+  return { off: q.map((p, i) => p.sub(pts[i])), groups: G };
+}
+const instOff = (geo, offs) => geo.setAttribute('aOff', new THREE.InstancedBufferAttribute(new Float32Array(offs.flatMap(o => [o.x, o.y, o.z])), 3));
+// a stalk bends like a fishing rod: fixed at its base, moving most at its tip
+const bend = (g, a, b, off) => { const p = g.attributes.position, o = new Float32Array(p.count * 3), v = new V(), ab = b && b.clone().sub(a), L = b && ab.lengthSq(); if (off) for (let i = 0; i < p.count; i++) { const w = cl(v.fromBufferAttribute(p, i).sub(a).dot(ab) / L) ** 2; o.set([off.x * w, off.y * w, off.z * w], i * 3); } g.setAttribute('aOff', new THREE.BufferAttribute(o, 3)); return g; };
+
 /* ---------- shared set pieces ---------- */
 function backdrop(scene) { const m = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, uniforms: U, vertexShader: 'void main(){gl_Position=vec4(position.xy,1.,1.);}',
   fragmentShader: `uniform vec3 uBg,uGlow;uniform vec2 uRes,uCtr;uniform float uTime;${NOISE}void main(){vec2 p=gl_FragCoord.xy/uRes;vec2 d=(p-uCtr)*vec2(uRes.x/uRes.y,1.);float r=length(d);
@@ -108,12 +126,12 @@ else{a=exp(-r*r*4.)*f*.6;}
 gl_FragColor=vec4(c,a*uAlpha);
 #include <tonemapping_fragment>
 }`;
-function particles(scene, box, size, n = 700) { const g = new THREE.BufferGeometry(), s = new Float32Array(n * 4); for (let i = 0; i < s.length; i++) s[i] = rnd(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aS', new THREE.BufferAttribute(s, 4));
+function particles(scene, box, size, n = 700, dim = 1) { const g = new THREE.BufferGeometry(), s = new Float32Array(n * 4); for (let i = 0; i < s.length; i++) s[i] = rnd(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3)); g.setAttribute('aS', new THREE.BufferAttribute(s, 4));
   const u = { uTime: U.uTime, uPx: U.uPx, uN: { value: 0 }, uMode: { value: 0 }, uBox: { value: box }, uSize: { value: size }, uSpeed: { value: .3 }, uAlpha: { value: 1 }, uCol: { value: new THREE.Color(1, 1, 1) } };
   const p = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: u, vertexShader: PV, fragmentShader: PF, transparent: true, depthWrite: false })); p.frustumCulled = false; p.renderOrder = 50; scene.add(p);
   // mode, amount, size, speed, alpha, colour
-  return e => { const b = e.boil; const [m, a, z, sp, al, c] = { air: [0, .35 + .4 * e.heat, .035, .2, .5 * e.heat + .1, [2.2, 1.1, .5]], water: [1, .04 + .9 * sm(.6, 1, e.heat), .13, .28 + .3 * e.heat, .9, [.8, .95, 1]], steam: [2, .8, 1.15, .16, .55 + .35 * e.heat, [.95, .98, 1]], oil: [3, .08 + .92 * b, .085, .75, .95, [1, .82, .4]], fire: [4, .7, .05, .55, 1, [1, 1, 1]], high: [5, .8, .045, .35, .75, [.8, .75, 1.3]], low: [6, .06 + .85 * Math.max(b, e.out), .5, .3, .5, [.8, .85, 1]] }[e.tech];
-    u.uMode.value = m; u.uN.value = e.run ? a : a * .5; u.uSize.value = size * z / .13; u.uSpeed.value = sp; u.uAlpha.value = al; u.uCol.value.setRGB(...c); p.material.blending = m === 4 || m === 0 || m === 5 ? THREE.AdditiveBlending : THREE.NormalBlending; };
+  return e => { const b = e.boil; const [m, a, z, sp, al, c] = { plate: [0, 0, .035, .2, 0, [1, 1, 1]], air: [0, .35 + .4 * e.heat, .035, .2, .5 * e.heat + .1, [2.2, 1.1, .5]], water: [1, .04 + .9 * sm(.6, 1, e.heat), .12, .28 + .3 * e.heat, .62, [.8, .95, 1]], steam: [2, .8, 1.15, .16, .55 + .35 * e.heat, [.95, .98, 1]], oil: [3, .08 + .92 * b, .085, .75, .95, [1, .82, .4]], fire: [4, .7, .05, .55, 1, [1, 1, 1]], high: [5, .8, .045, .35, .75, [.8, .75, 1.3]], low: [6, .06 + .85 * Math.max(b, e.out), .5, .3, .5, [.8, .85, 1]] }[e.tech];
+    u.uMode.value = m; u.uN.value = e.run ? a : e.raw ? 0 : a * .5; u.uSize.value = size * z / .13; u.uSpeed.value = sp; u.uAlpha.value = al * (m === 2 || m === 6 ? dim : 1); u.uCol.value.setRGB(...c); p.material.blending = m === 4 || m === 0 || m === 5 ? THREE.AdditiveBlending : THREE.NormalBlending; };
 }
 function flames(scene, R, H, y) { const u = { uTime: U.uTime, uA: { value: 0 } }, L = [];
   for (const [s, o] of [[1, 0], [.72, 3.3], [1.3, 7.1]]) { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { ...u, uO: { value: o } }, vertexShader: `varying vec2 vU;varying vec3 vN,vP;void main(){vU=uv;vN=normalMatrix*normal;vec4 m=modelViewMatrix*vec4(position,1.);vP=m.xyz;gl_Position=projectionMatrix*m;}`,
@@ -135,7 +153,7 @@ const glass = (c, o = {}) => new THREE.ShaderMaterial({ transparent: true, depth
 
 /* ---------- 1. the floret ---------- */
 function floret(lite) {
-  const scene = new THREE.Scene(); backdrop(scene); const L = lights(scene, 4.3), buds = [], lumps = [], parts = [], C = (a, b, c) => new THREE.Color(a, b, c), c1 = C(.33, .47, .15), c2 = C(.12, .24, .07), n1 = lite ? 17 : 21, ctr = new V(0, .1, 0);
+  const scene = new THREE.Scene(); backdrop(scene); const L = lights(scene, 4.3), buds = [], lumps = [], parts = [], C = (a, b, c) => new THREE.Color(a, b, c), c1 = C(.33, .47, .15), c2 = C(.12, .24, .07), n1 = lite ? 17 : 21, ctr = new V(0, .1, 0), twig = [];
   const paintStem = (g, k) => paint(g, v => [c1.clone().lerp(c2, cl(k + sm(.1, 1.1, v.y) * .7)).multiplyScalar(.85 + rnd() * .2), .05 + .25 * sm(0, 1.4, v.y)]);
   parts.push(paintStem(loft([[-.06, -1.95, 0], [-.05, -1.6, 0], [0, -1.1, .02], [.02, -.6, 0], [0, -.15, 0], [0, .2, 0]].map(p => new V(...p)), [.4, .39, .36, .37, .44, .36], 40, .025), 0));
   for (let i = 0; i < n1; i++) {
@@ -143,33 +161,38 @@ function floret(lite) {
     const s = new V(d.x * .22, -.45 + d.y * .25, d.z * .22), mid = s.clone().lerp(c, .5).add(new V(-d.x * .1, -.1, -d.z * .1)); parts.push(paintStem(loft([s, mid, c.clone().addScaledVector(d, -.12)], [.17, .115, .1], 12, .02), .15));
     const n2 = lite ? 11 : 15;
     for (let j = 0; j < n2; j++) { const y2 = 1 - (j + .3) / n2 * 1.35, a2 = j * GA + i, r2 = Math.sqrt(Math.max(0, 1 - y2 * y2)), e = new V(Math.cos(a2) * r2, y2, Math.sin(a2) * r2).applyQuaternion(up(d)), c3 = c.clone().addScaledVector(e, R1 * rr(.82, 1.08)), R2 = rr(.125, .17);
-      const out = cl(c3.clone().sub(ctr).length() / 1.55); lumps.push({ p: c3, s: new V(1, 1, 1).multiplyScalar(R2 * .93), e: .15, c: C(.05, .12, .035) }); parts.push(paintStem(loft([c.clone().addScaledVector(d, -.14), c3], [.05, .036], 6), .45));
+      const out = cl(c3.clone().sub(ctr).length() / 1.55); const root = c.clone().addScaledVector(d, -.14); lumps.push({ p: c3, s: new V(1, 1, 1).multiplyScalar(R2 * .72), e: .15, c: C(.05, .12, .035), R: R2, b: i }); twig.push([paintStem(loft([root, root.clone().lerp(c3, .35), root.clone().lerp(c3, .7), c3], [.05, .046, .04, .036], 6), .45), root, c3]);
       const n3 = lite ? 22 : 46, tone = rr(.8, 1.2);
-      for (let k = 0; k < n3; k++) { const y3 = 1 - (k + .3) / n3 * 1.5, a3 = k * GA + j, r3 = Math.sqrt(Math.max(0, 1 - y3 * y3)), f = new V(Math.cos(a3) * r3, y3, Math.sin(a3) * r3).applyQuaternion(up(e)), z = rr(.024, .034) * (lite ? 1.3 : 1); const v = rr(.8, 1.2) * tone; buds.push({ p: c3.clone().addScaledVector(f, R2 * rr(.96, 1.1)), q: up(f, rnd() * 6), s: new V(z, z * 1.15, z), e: cl(.25 + .75 * f.dot(d) * out * (.7 + .5 * y3)), c: C(.075 * v, .185 * v, .062 * v) }); } } }
-  const sg = merge(parts); sg.computeVertexNormals(); const stem = new THREE.Mesh(sg, mat('#fff', .55, { vc: 1, sag: 1, noise: 4, bumpF: '6.', bump: '.1' }));
+      for (let k = 0; k < n3; k++) { const y3 = 1 - (k + .3) / n3 * 1.5, a3 = k * GA + j, r3 = Math.sqrt(Math.max(0, 1 - y3 * y3)), f = new V(Math.cos(a3) * r3, y3, Math.sin(a3) * r3).applyQuaternion(up(e)), z = rr(.024, .034) * (lite ? 1.3 : 1); const v = rr(.8, 1.2) * tone; buds.push({ p: c3.clone().addScaledVector(f, R2 * rr(.96, 1.1)), q: up(f, rnd() * 6), s: new V(z, z * 1.15, z), e: cl(.25 + .75 * f.dot(d) * out * (.7 + .5 * y3)), c: C(.075 * v, .185 * v, .062 * v), l: lumps.length - 1 }); } } }
+  const tf = tufts(lumps.map(l => l.p), lumps.map(l => l.R), ctr, .75, () => 3 + Math.floor(rnd() * 3), .56, (i, j) => lumps[i].b === lumps[j].b), pull = (p, l) => tf.off[l].clone().addScaledVector(p.clone().sub(lumps[l].p), -.16);
+  parts.forEach(g => bend(g)); twig.forEach(([g, a, b], i) => parts.push(bend(g, a, b, tf.off[i])));
+  const sg = merge(parts); sg.computeVertexNormals(); const stem = new THREE.Mesh(sg, mat('#fff', .55, { vc: 1, sag: 1, clump: 1, noise: 4, bumpF: '6.', bump: '.1' }));
   const cut = new THREE.Mesh(paint(new THREE.CircleGeometry(.385, 40), v => { const r = Math.hypot(v.x, v.y) / .385; const k = Math.exp(-(((r - .72) / .07) ** 2)) * (.6 + .4 * Math.cos(Math.atan2(v.y, v.x) * 14)); return [C(.62, .72, .36).lerp(C(.35, .5, .16), k), .3]; }), mat('#fff', .6, { vc: 1, noise: 6 })); cut.rotation.x = Math.PI / 2; cut.position.set(-.06, -1.955, 0);
-  const geo = budGeo(8, 6), B = inst(geo, mat('#fff', .62, { bud: 1, sag: 1, noise: 5, bump: '.12' }), buds), M = inst(new THREE.IcosahedronGeometry(1, 2), mat('#fff', .8, { bud: 1, sag: 1, noise: 5 }), lumps);
-  for (const [x, o] of [[stem, { sag: 1, d: 1 }], [B, { bud: 1, sag: 1, d: 1 }], [M, { bud: 1, sag: 1, d: 1 }]]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; x.customDepthMaterial = cooked(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), o); }
+  const geo = budGeo(8, 6), B = inst(geo, mat('#fff', .62, { bud: 1, sag: 1, clump: 1, noise: 5, bump: '.12' }), buds), M = inst(new THREE.IcosahedronGeometry(1, 2), mat('#fff', .8, { bud: 1, sag: 1, clump: 1, noise: 5 }), lumps); instOff(geo, buds.map(b => pull(b.p, b.l))); instOff(M.geometry, tf.off);
+  for (const [x, o] of [[stem, { sag: 1, clump: 1, d: 1 }], [B, { bud: 1, sag: 1, clump: 1, d: 1 }], [M, { bud: 1, sag: 1, clump: 1, d: 1 }]]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; x.customDepthMaterial = cooked(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), o); }
   const g = new THREE.Group(); g.add(stem, cut, B, M); scene.add(g);
   const pm = new THREE.MeshPhysicalMaterial({ roughness: .75 }), ped = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, .3, 96), pm); ped.position.y = -2.12; ped.receiveShadow = true; scene.add(ped);
   const P = particles(scene, 1.75, .13, 900), F = flames(scene, 1.75, 4.1, .1);
   return { scene, L, dof: .35, cam: [2.3, 1.5, 6.1], tgt: [0, -.35, 0], min: 3.2, max: 10, update(e) { P(e); F(e.tech === 'fire' ? (e.run ? 1 : .35) : 0); pm.color.copy(U.uBg.value).multiplyScalar(.8); },
-    labels: [{ p: [-.85, 1.0, .75], t: s => s.ice > .3 ? 'Buds: frozen and frosted' : s.char > .3 ? 'Buds: burnt to carbon' : s.mail > .2 ? 'Buds: browning first' : s.chl < .6 ? 'Buds: chlorophyll fading' : s.air < .4 ? 'Buds: vivid green' : 'Buds: thousands, tightly shut' }, { p: [.38, -1.25, .1], t: s => s.ice > .3 ? 'Stalk: ice crystals inside' : s.pect < .5 ? 'Stalk: soft all through' : s.Tc > 70 ? 'Stalk: just giving way' : 'Stalk: still firm' }] };
+    labels: [{ p: [-.85, 1.0, .75], t: s => s.ice > .3 ? 'Buds: frozen and frosted' : s.char > .3 ? 'Buds: burnt to carbon' : s.mail > .2 ? 'Buds: browning first' : U.uClump.value > .45 ? 'Buds: bunched into tufts' : s.chl < .6 ? 'Buds: chlorophyll fading' : s.air < .4 ? 'Buds: vivid green' : 'Buds: thousands, tightly shut' }, { p: [.38, -1.25, .1], t: s => s.ice > .3 ? 'Stalk: ice crystals inside' : s.pect < .5 ? 'Stalk: soft all through' : s.Tc > 70 ? 'Stalk: just giving way' : 'Stalk: still firm' }] };
 }
 
 /* ---------- 2. buds ---------- */
 function budsScene(lite) {
-  const scene = new THREE.Scene(); backdrop(scene); const L = lights(scene, 3.6), list = [], stalks = [], drops = [], petals = [], C = (a, b, c) => new THREE.Color(a, b, c), R = 3.1, c0 = new V(0, -3, 0);
+  const scene = new THREE.Scene(); backdrop(scene); const L = lights(scene, 3.6), list = [], stalks = [], drops = [], C = (a, b, c) => new THREE.Color(a, b, c), R = 3.1, c0 = new V(0, -3, 0);
   for (let i = 0; i < 92; i++) { const y = 1 - i / 92 * .82, a = i * GA, r = Math.sqrt(1 - y * y), d = new V(Math.cos(a) * r, y, Math.sin(a) * r).add(new V(rr(-.03, .03), 0, rr(-.03, .03))).normalize(), z = .27 + .16 * sm(0, 50, i) + rr(-.03, .03), lift = rr(-.1, .14), p = c0.clone().addScaledVector(d, R + lift), v = rr(.8, 1.2);
-    const q = up(d.clone().add(new V(rr(-.15, .15), 0, rr(-.15, .15))).normalize(), rnd() * 6); list.push({ p, q, s: new V(z, z * rr(1.08, 1.25), z), e: cl(.55 + rr(-.3, .45)), c: C(.085 * v, .2 * v, .07 * v) }); stalks.push(paint(loft([c0.clone().addScaledVector(d, R - 1.3), p.clone().addScaledVector(d, -.2)], [.1, .12], 10), () => [C(.22, .36, .12), .1]));
-    if (i % 3 === 0) { const f = new V(rr(-1, 1), rr(.1, 1), rr(-1, 1)).normalize().applyQuaternion(q), w = rr(.03, .085); drops.push({ p: p.clone().addScaledVector(f, z * 1.06), q: up(f), s: new V(w, w * .75, w), k: rnd() }); }
-    if (i === 7 || i === 22) petals.push({ p: p.clone().addScaledVector(d, z * .55), q, s: new V(z * .62, z * .85, z * .62), e: .9, c: C(.85, .62, .06) }); }
-  const B = inst(budGeo(lite ? 36 : 56, lite ? 28 : 44), mat('#fff', .6, { bud: 1, noise: 3.2, bumpF: '9.', bump: '.13' }), list), S = new THREE.Mesh(merge(stalks), mat('#fff', .6, { vc: 1, noise: 3 })), Y = inst(budGeo(24, 18), mat('#fff', .5, { noise: 3 }), petals); S.receiveShadow = true;
-  const core = new THREE.Mesh(new THREE.SphereGeometry(R - .75, 48, 32), new THREE.MeshStandardMaterial({ color: '#0b160a', roughness: 1 })); core.position.copy(c0); scene.add(B, S, Y, core);
+    const q = up(d.clone().add(new V(rr(-.15, .15), 0, rr(-.15, .15))).normalize(), rnd() * 6); list.push({ p, q, s: new V(z, z * rr(1.08, 1.25), z), e: cl(.55 + rr(-.3, .45)), c: C(.085 * v, .2 * v, .07 * v) }); const a0 = c0.clone().addScaledVector(d, R - 1.3), b0 = p.clone().addScaledVector(d, -.2); stalks.push([paint(loft([0, .25, .5, .75, 1].map(k => a0.clone().lerp(b0, k)), [.1, .1, .105, .11, .12], 10), () => [C(.22, .36, .12), .1]), a0, b0]);
+    if (i % 3 === 0) { const f = new V(rr(-1, 1), rr(.1, 1), rr(-1, 1)).normalize().applyQuaternion(q), w = rr(.03, .085); drops.push({ p: p.clone().addScaledVector(f, z * 1.06), q: up(f), s: new V(w, w * .75, w), k: rnd(), i }); } }
+  const tf = tufts(list.map(l => l.p), list.map(l => l.s.x), c0, 1.3, () => 3 + Math.floor(rnd() * 4), .84), bg = budGeo(lite ? 36 : 56, lite ? 28 : 44); instOff(bg, tf.off);
+  const B = inst(bg, mat('#fff', .6, { bud: 1, clump: 2, noise: 3.2, bumpF: '9.', bump: '.13' }), list), S = new THREE.Mesh(merge(stalks.map(([g, a, b], i) => bend(g, a, b, tf.off[i]))), mat('#fff', .6, { vc: 1, clump: 1, noise: 3 })); S.receiveShadow = true; B.customDepthMaterial = cooked(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), { bud: 1, clump: 2, d: 1 });
+  const core = new THREE.Mesh(new THREE.SphereGeometry(R - .75, 48, 32), new THREE.MeshStandardMaterial({ color: '#0b160a', roughness: 1 })); core.position.copy(c0); scene.add(B, S, core);
   const dm = new THREE.MeshPhysicalMaterial({ color: '#dff2ff', roughness: 0, transparent: true, opacity: .34, envMapIntensity: 2.6, specularIntensity: 1, clearcoat: 1 }), D = inst(new THREE.SphereGeometry(1, 20, 14), dm, drops, false); scene.add(D);
-  const P = particles(scene, 1.7, .15, 420), F = flames(scene, 3.3, 5, 0); let was = -1;
-  return { scene, L, dof: 1.5, cam: [1.1, 2.7, 3.7], tgt: [0, .1, .25], min: 2, max: 7, update(e, s) { P(e); F(e.tech === 'fire' ? .55 : 0); const w = e.tech === 'steam' ? cl(s.t / 60) : e.tech === 'low' ? 0 : 0, k = Math.round(w * 40); if (k !== was) { was = k; drops.forEach((d, i) => { O.position.copy(d.p); O.quaternion.copy(d.q); O.scale.copy(d.s).multiplyScalar(sm(d.k * .7, d.k * .7 + .3, w) + 1e-4); O.updateMatrix(); D.setMatrixAt(i, O.matrix); }); D.instanceMatrix.needsUpdate = true; } D.visible = w > 0; },
-    labels: [{ p: [-.55, .42, .75], t: s => s.char > .3 ? 'Sepal: carbon crust' : s.mail > .2 ? 'Sepal: sugars and proteins browning' : s.ice > .3 ? 'Sepal: frosted over' : s.wax < .4 ? 'Sepal: wax melted, now glossy' : 'Sepal: dusty with wax' }, { p: [.62, -.02, 1.25], t: s => s.ms < .3 ? 'Bud: shrivelled as water left' : s.air < .4 ? 'Bud: air pushed out' : 'Bud: a flower that never opened' }] };
+  // the film that does the pulling: a waist of water wherever two buds in a tuft meet
+  const necks = []; tf.groups.forEach(m => m.forEach((i, x) => m.slice(x + 1).forEach(j => { const a = list[i], b = list[j], pa = a.p.clone().add(tf.off[i]), pb = b.p.clone().add(tf.off[j]), l = pa.distanceTo(pb), w = a.s.x + b.s.x; if (l < w * 1.04) { const ax = pb.clone().sub(pa).normalize(), z = Math.min(a.s.x, b.s.x); necks.push({ i, j, p: pa.lerp(pb, a.s.x / w).addScaledVector(pa.clone().sub(c0).normalize(), z * .12), q: up(ax), s: new V(z * .52, z * .2, z * .52) }); } }))); const K = inst(new THREE.SphereGeometry(1, 20, 14), dm, necks, false); scene.add(K);
+  const lt = new V(.62, -.2, 1.05), lo = new V(.05, .12, .2), lp = new V(), lb = list.reduce((b, l, i) => l.p.distanceTo(lt) < list[b].p.distanceTo(lt) ? i : b, 0);
+  const P = particles(scene, 1.7, .15, 420, .5), F = flames(scene, 3.3, 5, 0); let was = -1;
+  return { scene, L, dof: 1.5, cam: [1.1, 2.7, 3.7], tgt: [0, .1, .25], min: 2, max: 7, update(e, s) { P(e); F(e.tech === 'fire' ? .55 : 0); const w = e.film, cu = U.uClump.value, k = Math.round(w * 40) + 100 * Math.round(cu * 60); if (k !== was) { was = k; const f = w * sm(.45, .95, cu); K.visible = f > .01; necks.forEach((d, i) => { O.position.copy(d.p); O.quaternion.copy(d.q); O.scale.copy(d.s).multiplyScalar(f + 1e-4); O.updateMatrix(); K.setMatrixAt(i, O.matrix); }); K.instanceMatrix.needsUpdate = true; drops.forEach((d, i) => { O.position.copy(d.p).addScaledVector(tf.off[d.i], cu); O.quaternion.copy(d.q); O.scale.copy(d.s).multiplyScalar(sm(d.k * .7, d.k * .7 + .3, w) + 1e-4); O.updateMatrix(); D.setMatrixAt(i, O.matrix); }); D.instanceMatrix.needsUpdate = true; } D.visible = w > 0; },
+    labels: [{ p: [-.55, .42, .75], t: s => s.char > .3 ? 'Sepal: carbon crust' : s.mail > .2 ? 'Sepal: sugars and proteins browning' : s.ice > .3 ? 'Sepal: frosted over' : s.wax < .4 ? 'Sepal: wax softened, now glossy' : 'Sepal: dusty with wax' }, { p: () => lp.copy(list[lb].p).addScaledVector(tf.off[lb], U.uClump.value).add(lo), t: s => s.ms < .3 ? 'Bud: shrivelled as water left' : U.uClump.value > .45 ? 'Bud: pulled against its neighbours' : s.air < .4 ? 'Bud: air pushed out' : 'Bud: a flower that never opened' }] };
 }
 
 /* ---------- 3. skin ---------- */
@@ -194,7 +217,7 @@ function skin(lite) {
   return { scene, L, dof: 1.3, cam: [.9, 2.7, 3.5], tgt: [0, 0, .15], min: 1.7, max: 6.5, update(e, s) { jets({ ...e, boil: Math.max(e.boil, 0) }); F(e.tech === 'fire' ? .45 : 0); uM.value = 1 - s.wax;
       const open = cl((s.mem * .5 + (1 - s.air) * .35 + e.out * .3) * (1 - .7 * U.uDry.value)), y = Math.sin(U.uTime.value * .8) * .004; let i = 0; st.forEach((q, j) => { for (let k = 0; k < 2; k++) { const sd = k ? -1 : 1; O.position.set(q[0], .015 + y - Math.max(0, Math.hypot(q[0], q[1]) - 2.4) ** 2 * .22, q[1]); O.rotation.set(0, q[2] + (k ? Math.PI : 0), 0); O.scale.set(1, s.mem * .35 + .65, 1 - U.uDry.value * .2); O.updateMatrix(); O.translateX(-.055 + open * .085); O.updateMatrix(); GC.setMatrixAt(i++, O.matrix); } pores[j].scale.set(.2 + open * .55, 1.15, 1); }); GC.instanceMatrix.needsUpdate = true;
       const w = e.tech === 'steam' ? cl(s.t / 80) : 0; D.visible = w > 0; if (w) { dr.forEach((d, j) => { const k = d.w * (sm(d.k * .6, d.k * .6 + .4, w) + 1e-3), fl = .5 + .45 * s.wax; O.position.set(d.p.x, .1 + k * fl * .8 - U.uFlat.value * .07, d.p.z); O.rotation.set(0, 0, 0); O.scale.set(k * (1.5 - .5 * s.wax), k * fl, k * (1.5 - .5 * s.wax)); O.updateMatrix(); D.setMatrixAt(j, O.matrix); }); D.instanceMatrix.needsUpdate = true; } },
-    labels: [{ p: [st[0][0], .08, st[0][1]], t: s => s.ms < .25 ? 'Stoma: collapsed and dry' : s.mem < .4 ? 'Stoma: stuck open, steam escaping' : 'Stoma: a breathing pore' }, { p: [-1.25, .2, 1.1], t: s => s.wax < .25 ? 'Wax: melted to a clear film' : s.wax < .8 ? 'Wax crystals: melting' : 'Wax crystals: shed water, scatter light' }, { p: [1.7, .1, .9], t: s => s.char > .3 ? 'Skin cells: carbonised' : s.mail > .2 ? 'Skin cells: browning' : s.mem < .4 ? 'Skin cells: deflated' : 'Skin cells: plump with water' }] };
+    labels: [{ p: [st[0][0], .08, st[0][1]], t: s => s.ms < .25 ? 'Stoma: collapsed and dry' : s.mem < .4 ? 'Stoma: guard cells gone limp' : 'Stoma: a breathing pore' }, { p: [-1.25, .2, 1.1], t: s => s.wax < .25 ? 'Wax: softened to a shiny film' : s.wax < .8 ? 'Wax crystals: slumping' : 'Wax crystals: shed water, scatter light' }, { p: [1.7, .1, .9], t: s => s.char > .3 ? 'Skin cells: carbonised' : s.mail > .2 ? 'Skin cells: browning' : s.mem < .4 ? 'Skin cells: deflated' : 'Skin cells: plump with water' }] };
 }
 
 /* ---------- 4. cells ---------- */
@@ -216,11 +239,11 @@ function cells(lite) {
   return { scene, L, dof: .55, cam: [1.1, 1.3, 7.2], tgt: [0, 0, 0], min: 2.6, max: 9.5, update(e, s) { P({ ...e, boil: e.boil }); F(e.tech === 'fire' ? .35 : 0); const lost = 1 - s.mem, soft = 1 - s.pect, dry = U.uDry.value, t = U.uTime.value; uG.value = soft;
       wallM.uniforms.uCr.value = .1 * lost + .26 * dry; wallM.uniforms.uC.value.copy(cW[0]).lerp(cW[1], (1 - s.chl) * .7).lerp(cW[2], s.mail).lerp(cW[3], s.char); wallM.uniforms.uA.value = .62 + s.char * .3 + s.mail * .15; wallM.uniforms.uB.value = .05 + s.char * .3 + s.mail * .12;
       memM.uniforms.uHole.value = lost * .72; memM.uniforms.uA.value = .5 * (1 - lost * .6); memM.uniforms.uCr.value = lost * .3; vacM.uniforms.uA.value = .5 * (1 - lost * .95); vacM.uniforms.uB.value = .1 * (1 - lost * .9); vacM.uniforms.uCr.value = lost * .5;
-      const sep = soft * .3, sh = 1 - dry * .2 - e.squeeze * .14; cs.forEach((c, i) => { c.g.position.copy(c.c).multiplyScalar((1 + sep) * sh); c.g.scale.setScalar(sh); c.g.rotation.set(Math.sin(t * .5 + i) * soft * .1, Math.sin(t * .4 + i * 2) * soft * .1, 0); c.mem.scale.setScalar(1 - lost * .24); c.vac.scale.setScalar(1 - lost * .35); c.nuc.position.copy(c.n0).multiplyScalar(1 - lost * .45); c.nuc.scale.setScalar(1 - lost * .3 - s.char * .3); }); nucM.color.set('#c77bd6').lerp(cW[2], cl(s.mail + (1 - s.chl) * .3)).lerp(cW[3], s.char);
+      const sep = soft * .12, sh = 1 - dry * .2 - e.squeeze * .14; GL.scale.setScalar((1 + sep) * sh); cs.forEach((c, i) => { c.g.position.copy(c.c).multiplyScalar((1 + sep) * sh); c.g.scale.setScalar(sh); c.g.rotation.set(Math.sin(t * .5 + i) * soft * .1, Math.sin(t * .4 + i * 2) * soft * .1, 0); c.mem.scale.setScalar(1 - lost * .24); c.vac.scale.setScalar(1 - lost * .35); c.nuc.position.copy(c.n0).multiplyScalar(1 - lost * .45); c.nuc.scale.setScalar(1 - lost * .3 - s.char * .3); }); nucM.color.set('#c77bd6').lerp(cW[2], cl(s.mail + (1 - s.chl) * .3)).lerp(cW[3], s.char);
       chl.forEach((c, i) => { const g = cs[c.i].g, dr = lost * (.18 + .42 * c.k); tmp.copy(c.d).multiplyScalar(c.r * (1 - dr) * sh); const w = .03 + .05 * e.heat; tmp.x += Math.sin(t * (1 + c.k) + i) * w; tmp.y += Math.sin(t * (1.2 + c.k) + i * 2) * w - lost * .12 * c.k; O.position.copy(g.position).add(tmp); O.quaternion.copy(c.q); O.scale.setScalar(1 + lost * .22 - dry * .3); O.scale.y *= 1 + lost * .5; O.updateMatrix(); CH.setMatrixAt(i, O.matrix); }); CH.instanceMatrix.needsUpdate = true;
       AI.visible = s.air > .02; air.forEach((a, i) => { const k = a.w * sm(a.k * .7, a.k * .7 + .3, s.air) * (1 + e.out * .9 - e.squeeze * .6) + 1e-4; O.position.copy(a.p).multiplyScalar(1 + sep); O.position.y += (1 - s.air) * a.k; O.quaternion.identity(); O.scale.setScalar(k); O.updateMatrix(); AI.setMatrixAt(i, O.matrix); }); AI.instanceMatrix.needsUpdate = true;
       IC.visible = s.ice > .02; if (IC.visible) { ice.forEach((a, i) => { O.position.copy(a.p); O.quaternion.copy(a.q); O.scale.set(1, a.w, 1).multiplyScalar(s.ice); O.updateMatrix(); IC.setMatrixAt(i, O.matrix); }); IC.instanceMatrix.needsUpdate = true; } },
-    labels: [{ p: () => tmp.copy(cs[0].g.position).add(new V(.05, .5, .55)), t: s => s.mem < .35 ? 'Vacuole: burst, juice leaking' : s.mem < .85 ? 'Vacuole: membrane failing' : 'Vacuole: a full water tank' }, { p: () => O.position.setFromMatrixPosition(mtx(CH, 9)).clone(), t: s => s.char > .4 ? 'Chloroplast: carbonised' : s.chl < .6 ? 'Chloroplast: pigment gone olive' : s.mem < .4 ? 'Chloroplast: swollen, adrift' : 'Chloroplast: holds the green' }, { p: () => glue[40].p, t: s => s.pect < .4 ? 'Pectin glue: dissolved, cells drifting apart' : s.pect < .85 ? 'Pectin glue: thinning' : 'Pectin glue: cells held tight' }] };
+    labels: [{ p: () => tmp.copy(cs[0].g.position).add(new V(.05, .5, .55)), t: s => s.mem < .35 ? 'Vacuole: juice leaking out' : s.mem < .85 ? 'Vacuole: membrane failing' : 'Vacuole: a full water tank' }, { p: () => O.position.setFromMatrixPosition(mtx(CH, 9)).clone(), t: s => s.char > .4 ? 'Chloroplast: carbonised' : s.chl < .6 ? 'Chloroplast: pigment gone olive' : s.mem < .4 ? 'Chloroplast: swollen, adrift' : 'Chloroplast: holds the green' }, { p: () => glue[40].p, t: s => s.pect < .4 ? 'Pectin glue: mostly dissolved' : s.pect < .85 ? 'Pectin glue: thinning' : 'Pectin glue: cells held tight' }] };
 }
 const _m = new THREE.Matrix4(), mtx = (x, i) => { x.getMatrixAt(i, _m); return _m; };
 

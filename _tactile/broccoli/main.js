@@ -11,24 +11,24 @@ const sm = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * 
 
 /* ---------- words ---------- */
 const LV = [['Floret', '10 cm'], ['Buds', '3 mm'], ['Skin', '0.1 mm'], ['Cells', '0.05 mm'], ['Molecules', '1 nanometre']];
-const LOOK = { air: ['#a94f33', '#ffb070'], water: ['#0e6f80', '#7fe6ff'], steam: ['#5f8a94', '#e9fbff'], oil: ['#a8700f', '#ffd76a'], fire: ['#4a130c', '#ff7a2a'], high: ['#57469a', '#c9b6ff'], low: ['#252347', '#aab4ff'] };
+const LOOK = { air: ['#a94f33', '#ffb070'], water: ['#0e6f80', '#7fe6ff'], steam: ['#5f8a94', '#e9fbff'], oil: ['#a8700f', '#ffd76a'], fire: ['#4a130c', '#ff7a2a'], high: ['#57469a', '#c9b6ff'], low: ['#252347', '#aab4ff'], plate: ['#3f6673', '#f4fbff'] };
 const ICON = {
   air: '<path d="M3 9h14a4 4 0 1 0-4-4M3 15h20a4 4 0 1 1-4 4M3 21h9a3 3 0 1 1-3 3"/>', water: '<path d="M4 11h20v9a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM1 11h26M10 6c0-2 2-2 2-4M16 6c0-2 2-2 2-4"/>',
   steam: '<path d="M4 20h20l-2 5H6zM8 16c-3-4 3-5 0-10M14 16c-3-4 3-5 0-10M20 16c-3-4 3-5 0-10"/>', oil: '<path d="M14 2c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15zM10 17a4 4 0 0 0 4 4"/>',
   fire: '<path d="M14 26c-5 0-8-3-8-8 0-6 6-8 6-15 5 3 6 7 6 9 1-1 2-2 2-4 2 3 3 6 3 9 0 6-4 9-9 9zM14 26c-2 0-4-2-4-4s2-3 3-5c2 1 5 3 5 5s-2 4-4 4z"/>',
   high: '<path d="M14 2v7M11 6l3 3 3-3M14 26v-7M11 22l3-3 3 3M2 14h7M6 11l3 3-3 3M26 14h-7M22 11l-3 3 3 3"/>', low: '<path d="M14 9V2M11 5l3-3 3 3M14 19v7M11 23l3 3 3-3M9 14H2M5 11l-3 3 3 3M19 14h7M23 11l3 3-3 3"/>' };
 const RECIPES = [
-  ['Crisp steamed, 4 min', 'steam', 100, 1, 240], ['Blanched then stopped, 2 min', 'water', 100, 1, 120], ['School cafeteria, 25 min boil', 'water', 100, 1, 1500], ['Most sulforaphane, 60° water', 'water', 60, 1, 900],
-  ['Air fryer, 14 min', 'air', 210, 1, 840], ['Tempura heat, 3 min', 'oil', 180, 1, 200], ['Campfire, 2 min', 'fire', 650, 1, 120], ['Pressure cooker, 7 min', 'high', 120, 2, 420], ['Squeezed cold at 6,000 atm', 'high', 15, 6000, 300], ['Freeze-dried, 60 min', 'low', -5, .001, 3600]];
+  ['Crisp steamed, 4 min', 'steam', 100, 1, 240], ['Blanched then stopped, 2 min', 'water', 100, 1, 120], ['School cafeteria, 25 min boil', 'water', 100, 1, 1500], ['Low and slow, 60 °C water', 'water', 60, 1, 900],
+  ['Air fryer, 14 min', 'air', 210, 1, 840], ['Tempura heat, 3 min', 'oil', 180, 1, 200], ['Campfire, 2 min', 'fire', 650, 1, 120], ['Pressure cooker, 7 min', 'high', 120, 2, 420], ['Squeezed cold at 6,000 atm', 'high', 15, 6000, 300], ['Frozen in a vacuum, 60 min', 'low', -5, .001, 3600]];
 
 const RX = {
   water: { t: 'Water leaving', eq: 'Dotted lines are hydrogen bonds between neighbouring molecules', p: () => 0, say: (s, e) => e.ice > .3 ? 'Each molecule has locked onto four neighbours. The lattice takes up more room than liquid, so growing ice splits cells open.' : e.gas > .5 ? `At this pressure water boils at ${tf(e.tb)}. Molecules now move fast enough to snap their hydrogen bonds and fly off as steam. The O–H bonds inside each molecule hold.` : e.squeeze > .5 ? 'Thousands of atmospheres push the molecules closer together. That bends hydrogen bonds, which is enough to unfold proteins and burst membranes with no heat at all.' : 'Hydrogen bonds break and re-form constantly. Heat makes the molecules jostle faster, so each bond lasts a shorter time.', lab: [], num: (s, e, v) => ['Hydrogen bonds in view', v.links || 0] },
-  chl: { t: 'Green turns olive', eq: 'Chlorophyll + 2 H⁺ → pheophytin + Mg²⁺', c: s => 1 - s.chl, k: .55, unit: 'of the chlorophyll has lost its magnesium', say: s => s.chl > .93 ? 'A magnesium ion sits in the middle of the ring, held by four nitrogens. This arrangement absorbs red and blue light and leaves the green.' : 'Heat bursts the cells and lets out plant acids. Two hydrogen ions take the magnesium’s seat, and the ring now looks olive-brown.', lab: [['M', 'Magnesium'], ['Ct9', 'Oily tail anchors it in the chloroplast'], ['Ha0', 'Hydrogen ion from acid']] },
+  chl: { t: 'Green turns olive', eq: 'Chlorophyll + 2 H⁺ → pheophytin + Mg²⁺', c: s => 1 - s.chl, k: .55, unit: 'of the chlorophyll has lost its magnesium', say: s => s.chl > .93 ? 'A magnesium ion sits in the middle of the ring, held by four nitrogens. This arrangement absorbs red and blue light and leaves the green.' : 'Heat makes the cells leak, and plant acids get out. Two hydrogen ions take the magnesium’s seat, and the ring now looks olive-brown.', lab: [['M', p => p > .6 ? 'Magnesium, set free' : 'Magnesium'], ['Ct9', 'Oily tail anchors it in the chloroplast'], ['Ha0', p => p > .6 ? 'Hydrogen, now on the ring' : 'Hydrogen ion from acid']] },
   pect: { t: 'Crunch lets go', eq: 'Pectin chain → two shorter chains (beta-elimination)', c: s => 1 - s.pect, k: .55, unit: 'of the pectin glue has dissolved', say: s => s.pect > .9 ? 'Pectin is a long chain of sugar rings that glues cell walls together. The chains are what you crunch through.' : 'Heat pulls a hydrogen off one ring. The oxygen bridge beside it snaps and a carbon double bond forms. Shortened chains wash away and the stalk turns tender.', lab: [['O4_2', 'The bridge that breaks'], ['C7_0', 'Methyl ester']] },
   sulf: { t: 'Sulforaphane is born', eq: 'Glucoraphanin + water → glucose + sulfate + sulforaphane', c: s => s.sf, k: .4, unit: 'of the starting glucoraphanin has become sulforaphane', say: s => s.myro < .1 && s.sf < .25 ? 'The enzyme that makes this cut unfolded before it could finish. Most of the glucoraphanin will stay as it is.' : s.mem > .8 ? 'Glucoraphanin waits in one cell while its enzyme, myrosinase, waits in another. Nothing happens until the cells break.' : 'Broken cells let the enzyme in. It clips off the sugar, then the leftover piece rearranges and drops its sulfate, leaving peppery sulforaphane.', lab: [['Sg', 'Enzyme cuts here'], ['C4', 'Glucose'], ['Sa', 'Sulfate'], ['Sr', 'Sulforaphane end']] },
   enz: { t: 'An enzyme unfolds', eq: 'Folded myrosinase → loose chain', c: s => 1 - s.myro, k: .85, unit: 'of the myrosinase has unfolded', say: s => s.myro > .9 ? 'Myrosinase is a barrel: eight flat strands ringed by eight coils (drawn simplified). Its working pocket sits at the top.' : 'Weak bonds holding the fold let go, so the barrel opens and the pocket is lost. The backbone itself stays in one piece. Around 60 °C keeps enough of it working to make sulforaphane.', lab: [['mid', 'Working pocket'], ['40', 'Coil'], ['3', 'Strand']] },
-  mail: { t: 'Browning begins', eq: 'Glucose + asparagine → Amadori compound + water', c: s => s.mail, k: .5, unit: 'browned on the outer surface', say: s => s.mail < .05 ? (s.ms > .3 ? 'A sugar and an amino acid are close together, but the wet surface is stuck near water’s boiling point. This needs it dry and above about 140 °C.' : 'The surface is dry and heating up. The sugar and amino acid are about to join.') : 'The amino acid’s nitrogen bonds to the sugar, a water molecule leaves, and the atoms reshuffle. Hundreds of later reactions turn this into brown colour and roasted smells.', lab: [['N1', 'Amino acid nitrogen'], ['C1', 'Sugar’s reactive end'], ['O1', 'Leaves as water']] },
-  char: { t: 'Down to carbon', eq: 'Cellulose → carbon sheet + water', c: s => s.char, k: .6, unit: 'of the outer surface has charred', say: s => s.char < .05 ? 'Cellulose, the tough fibre in cell walls, is a chain of glucose rings. It survives boiling and only falls apart above about 300 °C.' : 'Intense heat strips out hydrogen and oxygen as water. The 24 carbons left behind lock into a flat honeycomb like graphite, which is why char is black.', lab: [['O4_2', 'Bridge between glucose units'], ['C3_1', 'Carbon']] }
+  mail: { t: 'Browning begins', eq: 'Glucose + asparagine → Amadori compound + water', c: s => s.mail, k: .5, unit: 'browned on the outer surface', say: s => s.mail < .05 ? (s.ms > .3 ? 'A sugar and an amino acid are close together, but the wet surface is stuck near water’s boiling point. This goes fast only once the surface is dry and above about 140 °C.' : 'The surface is dry and heating up. The sugar and amino acid are about to join.') : 'The amino acid’s nitrogen bonds to the sugar, a water molecule leaves, and the atoms reshuffle. Hundreds of later reactions turn this into brown colour and roasted smells.', lab: [['N1', 'Amino acid nitrogen'], ['C1', 'Sugar’s reactive end'], ['O1', 'Leaves as water']] },
+  char: { t: 'Down to carbon', eq: 'Cellulose → carbon-rich char + water (simplified)', c: s => s.char, k: .6, unit: 'of the outer surface has charred', say: s => s.char < .05 ? 'Cellulose, the tough fibre in cell walls, is a chain of glucose rings. It survives boiling and only falls apart above about 300 °C.' : 'Intense heat strips out hydrogen and oxygen as water. Mostly carbon is left, and it soaks up every colour of light, which is why char is black. We drew one tidy honeycomb. Real char is a jumble of scraps like it.', lab: [['O4_2', 'Bridge between glucose units'], ['C3_1', 'Carbon']] }
 };
 const FIRST = { air: 'mail', water: 'chl', steam: 'sulf', oil: 'mail', fire: 'char', high: 'enz', low: 'water' };
 
@@ -36,27 +36,32 @@ const SAY = [
   s => ice(s) || (s.char > .3 ? ['Carbon at the edges', 'The thinnest, driest parts pass 300 °C first and turn black. The thick stalk is still protected by its own water.']
     : s.mail > .15 ? ['Browning starts at the tips', 'The buds stick out furthest and have dried out, so they climb past boiling and brown while the stalk stays juicy.']
     : s.ms < .35 ? ['Losing its water', 'As water leaves, the crown pulls inward and the buds shrivel.']
-    : s.chl < .6 ? ['Past its best', 'The green pigment is breaking down and the branches are too soft to hold the crown up.']
-    : s.air < .4 ? ['The bright green moment', 'Air trapped between the cells has escaped. Without that haze, the pigment shows through at full strength.']
+    : s.chl < .6 ? ['Past its best', 'The green pigment is breaking down.' + (s.pect < .6 ? ' The branches have softened too, so the crown sags.' : '') + (U.uClump.value > .45 ? ' The buds hang together in wet tufts.' : '')]
+    : U.uClump.value > .45 ? ['Why the bits bunch up', 'Heat lets the pressure out of the cells, so the little stalks go limp. Our best explanation for the rest: the water left between the buds pulls them into tufts, the way wet hair clumps.']
+    : s.air < .4 ? ['The bright green moment', 'Air trapped between the cells has escaped. Without that haze, the green looks deeper and stronger.' + (dunk() ? ' Lift it out and watch the buds.' : '')]
     : s.Ts > 45 ? ['Warming from the outside', `The buds are at ${tf(s.Ts)} and the middle of the stalk is at ${tf(s.Tc)}.`] : ['One raw floret', 'Tiny air pockets and a dusty wax coat make raw broccoli look greyer than it really is.']),
-  s => ice(s) || (s.char > .3 ? ['Black crust', 'The sepals have become carbon. Under direct flame the edges glow as the carbon itself burns.']
+  s => ice(s) || (s.char > .3 ? ['Black crust', 'The sepals have become carbon. Once it passes about 500 °C, the carbon itself starts to glow.']
     : s.mail > .15 ? ['Toasted sepals', 'Each bud browns from its tip, where the surface dried first.']
     : s.ms < .35 ? ['Shrivelled buds', 'The buds have lost most of their water, so their leaves crease and pull in.']
-    : s.wax < .4 ? ['Glossy and tight', 'The wax has melted. Light goes straight into the green layer and the surface shines.'] : ['Flowers in waiting', 'Every bead is a flower bud wrapped in four green sepals. Left in the garden, they would open yellow.']),
+    : U.uClump.value > .45 ? ['Pulled together', 'Water clings to the buds and to itself. Raw stalks are stiff enough to resist that small tug. Cooked ones bend, so neighbours press together and gaps open between the tufts.']
+    : s.wax < .4 && dunk() ? ['Soft, but still spread out', 'Under the surface there is water on every side of a bud, so nothing tugs it either way. Lift it out to see what happens.']
+    : s.wax < .4 ? s.pect < .6 ? ['Soft and shiny', 'The buds are still closed, but their cells are coming unstuck and they squash easily.'] : ['Wet and glossy', 'The dusty wax has softened and water now clings to the buds, so they shine instead of looking powdery.'] : ['Flowers in waiting', 'Every bead is a flower bud wrapped in four green sepals. Left in the garden, they would open yellow.']),
   s => ice(s) || (s.char > .3 ? ['Cracked and carbonised', 'The skin has lost its water and most of its hydrogen and oxygen.']
     : s.mail > .15 ? ['Browning cell by cell', 'Cells dry at different speeds, so colour arrives in patches.']
-    : s.mem < .35 ? ['Deflated skin', 'The skin cells have sprung leaks and gone flat. The guard cells can no longer close the pores, so steam gets out.']
-    : s.wax < .7 ? ['The wax is melting', 'Broccoli wax melts at roughly 65 to 75 °C. The crystals slump and water stops beading.'] : ['A waterproof surface', 'The skin wears a forest of wax crystals. The mouth-shaped openings are stomata, the pores a plant breathes through.']),
+    : s.mem < .35 ? ['Deflated skin', 'The skin cells have sprung leaks and lost the pressure that kept them plump. The guard cells that work the pores have gone limp too.']
+    : s.wax < .7 ? ['The wax is melting', 'The wax crystals soften and slump in the heat, so water stops beading up and starts to cling.'] : ['A waterproof surface', 'The skin wears a forest of wax crystals. The mouth-shaped openings are stomata, the pores a plant breathes through.']),
   s => ice(s) || (s.char > .4 ? ['Empty carbon shells', 'The contents have cooked away and the walls are turning to char.']
     : s.ms < .3 ? ['Crumpled walls', 'With no water inside to push outward, the walls fold in.']
     : s.pect < .55 ? ['Coming unstuck', 'The pectin between cells has dissolved. They slide apart when you bite, which you feel as mush.']
-    : s.mem < .4 ? ['The bags have burst', 'Membranes failed at around 60 °C or under extreme pressure. Juice, acids and enzymes that were kept apart now mix.']
+    : s.mem < .4 ? ['The bags are leaking', 'Heat above about 60 °C, or extreme pressure, makes the membranes leaky. The cells lose the pressure that kept them stiff, and juices that were kept apart now mix.']
     : s.Ts > 45 ? ['Membranes under stress', 'Heat is loosening the thin membranes that keep each cell pumped up.'] : ['Pumped-up cells', 'Each cell is a stiff box holding a bag of water. The pressure inside is what makes raw broccoli snap.'])
 ];
 const ice = s => s.ice > .3 && ['Ice splits it open', 'Water swells by about 9% as it freezes. The crystals tear through membranes, so thawed broccoli goes limp.'];
 
+const dunk = () => !lift && (tech === 'water' || tech === 'high' || tech === 'oil');
+
 /* ---------- state ---------- */
-let s = fresh(), tech = 'steam', T = 100, P = 1, run = !calm, lvl = 0, F = false, mk = 'sulf', demo = -1, hist = [{ ...s }], stopAt = 0, picked = false, spd = 15, showP = 0;
+let s = fresh(), tech = 'steam', T = 100, P = 1, run = !calm, lvl = 0, F = false, mk = 'sulf', demo = -1, hist = [{ ...s }], stopAt = 0, picked = false, spd = 15, showP = 0, lift = false;
 const tf = c => Math.round(F ? c * 1.8 + 32 : c) + (F ? ' °F' : ' °C');
 const pf = p => p >= 1000 ? Math.round(p / 100) * 100 >= 1000 ? (Math.round(p / 100) * 100).toLocaleString('en') + ' atm' : '' : p >= 10 ? Math.round(p) + ' atm' : p >= .1 ? p.toFixed(1) + ' atm' : p.toFixed(p < .01 ? 4 : 2) + ' atm';
 const pos = () => { const [a, b] = TECH[tech].p; return Math.log(P / a) / Math.log(b / a); };
@@ -67,24 +72,25 @@ $('zoom').innerHTML = LV.map(([n, z], i) => `<button data-i="${i}"><i style="wid
 $('mtabs').innerHTML = Object.entries(MOLS).map(([k, m]) => `<button data-k="${k}">${m.tab}</button>`).join('');
 $('preset').innerHTML += RECIPES.map((r, i) => `<option value="${i}">${r[0]}</option>`).join('');
 $('key').innerHTML = Object.values(EL).map(e => `<span style="--c:${e.c}">${e.n}</span>`).join('');
-const MET = [['Outside', '#ff9b5c', s => s.Ts / 200, s => tf(s.Ts)], ['Middle', '#ffc27a', s => s.Tc / 200, s => tf(s.Tc)], ['Green', '#8fe04a', s => s.chl], ['Crunch', '#f3e3a1', s => s.pect * (.68 + .32 * s.mem)], ['Water', '#6fd6f5', s => s.ms * .35 + s.mc * .65], ['Vitamin C', '#ffd23e', s => s.vitc], ['Sulforaphane', '#e9f56a', s => s.sf], ['Browning', '#d08a4a', s => s.mail], ['Char', '#a7a09a', s => s.char]];
+const MET = [['Outside', '#ff9b5c', s => s.Ts / 200, s => tf(s.Ts)], ['Middle', '#ffc27a', s => s.Tc / 200, s => tf(s.Tc)], ['Green', '#8fe04a', s => s.chl], ['Crunch', '#f3e3a1', s => s.pect ** 1.5 * (.25 + .75 * s.mem)], ['Water kept', '#6fd6f5', s => s.ms * .35 + s.mc * .65, s => Math.round((s.ms * .35 + s.mc * .65) * 100) + '%'], ['Vitamin C', '#ffd23e', s => s.vitc], ['Sulforaphane', '#e9f56a', s => s.sf], ['Browning', '#d08a4a', s => s.mail], ['Char', '#a7a09a', s => s.char]];
 $('meters').innerHTML = MET.map(m => `<div class="m"><span>${m[0]}</span><b></b><u><s style="--c:${m[1]}"></s></u></div>`).join('');
 const mb = [...document.querySelectorAll('.m b')], ms = [...document.querySelectorAll('.m s')];
 const press = (q, f) => document.querySelectorAll(q).forEach(b => b.setAttribute('aria-pressed', f(b)));
 function ui() {
   const K = TECH[tech]; press('#tech button', b => b.dataset.k === tech); press('#zoom button', b => +b.dataset.i === lvl); press('#mtabs button', b => b.dataset.k === mk);
   $('temp').min = K.min; $('temp').max = K.max; $('temp').value = T; $('unit').textContent = tf(T); $('pr').hidden = !K.p; if (K.p) { $('pres').value = pos(); $('pout').textContent = pf(P); }
-  $('play').textContent = run ? 'Pause' : 'Cook'; $('mol').hidden = $('key').hidden = lvl !== 4; $('act').hidden = lvl !== 4 || mk === 'water'; document.body.style.setProperty('--bg', LOOK[tech][0]);
+  $('play').textContent = run ? 'Pause' : 'Cook'; $('lift').textContent = lift ? 'Put it back' : 'Lift it out'; $('lift').setAttribute('aria-pressed', lift); $('mol').hidden = $('key').hidden = lvl !== 4; $('act').hidden = lvl !== 4 || mk === 'water'; document.body.style.setProperty('--bg', LOOK[lift ? 'plate' : tech][0]);
 }
-function setTech(k, t, p) { tech = k; T = t ?? TECH[k].def; P = p ?? TECH[k].P; stopAt = 0; if (!picked) mk = FIRST[k]; ui(); }
-function restart() { s = fresh(); hist = [{ ...s }]; stopAt = 0; demo = -1; }
+function setTech(k, t, p) { tech = k; T = t ?? TECH[k].def; P = p ?? TECH[k].P; stopAt = 0; lift = false; if (!picked) mk = FIRST[k]; ui(); }
+function restart() { s = fresh(); hist = [{ ...s }]; stopAt = 0; demo = -1; lift = false; }
 $('tech').onclick = e => { const b = e.target.closest('button'); if (b) { setTech(b.dataset.k); run = true; ui(); } };
 $('zoom').onclick = e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); };
 $('mtabs').onclick = e => { const b = e.target.closest('button'); if (b) { mk = b.dataset.k; picked = true; demo = -1; ui(); } };
 $('temp').oninput = e => { T = +e.target.value; $('unit').textContent = tf(T); };
 $('pres').oninput = e => { const [a, b] = TECH[tech].p; P = a * (b / a) ** +e.target.value; $('pout').textContent = pf(P); };
 $('unit').onclick = () => { F = !F; ui(); };
-$('play').onclick = () => { run = !run; stopAt = 0; ui(); };
+$('play').onclick = () => { run = !run; stopAt = 0; if (run) lift = false; ui(); };
+$('lift').onclick = () => { lift = !lift; run = false; ui(); };
 $('reset').onclick = () => { restart(); run = true; ui(); };
 $('speed').onchange = e => { spd = +e.target.value; };
 $('scrub').oninput = e => { run = false; s = { ...hist[Math.min(hist.length - 1, +e.target.value)] }; ui(); };
@@ -112,9 +118,9 @@ void main(){vec2 p=v;p+=vec2(sin(p.y*21.+uTime*1.7),cos(p.x*17.+uTime*1.4))*.001
  if(uDof>0.)for(int i=1;i<30;i++){float f=float(i);float q=sqrt(f/29.);vec2 o=vec2(cos(f*2.39996),sin(f*2.39996))*q*.017*uAsp;float ds=z(a+o),rs=min(coc(ds),.017);float k=ds<d?rs:min(rs,r);float m=smoothstep(q*.017-.0025,q*.017+.0008,k);vec3 t=texture2D(tA,a+o).rgb;c+=min(t,vec3(6.))*m;w+=m;}
  c/=w;if(uMix>0.){vec2 b=(p-uCtr)/sb+uCtr;c=mix(c,texture2D(tB,b).rgb,smoothstep(.2,.8,uMix));}
  gl_FragColor=vec4(max(c,0.),1.);}`, { tA: { value: A.texture }, dA: { value: A.depthTexture }, tB: { value: B.texture }, uMix: { value: 0 }, uDir: { value: 1 }, uFoc: { value: 5 }, uDof: { value: 0 }, uN: { value: .1 }, uF: { value: 60 }, uTime: U.uTime, uWob: { value: 0 }, uShim: { value: 0 }, uCtr: U.uCtr, uAsp: { value: new THREE.Vector2(1, 1) } });
-const film = sh(`varying vec2 v;uniform sampler2D tA;uniform float uTime;
+const film = sh(`varying vec2 v;uniform sampler2D tA;uniform float uTime,uSat;
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
-void main(){vec3 c=texture2D(tA,v).rgb;vec2 q=v-.5;c*=1.-dot(q,q)*.55;float l=dot(c,vec3(.25,.65,.1));c=max(mix(vec3(l),c,1.22),0.);c=aces(c*.8);c=pow(c,vec3(1./2.2));c+=(fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;gl_FragColor=vec4(c,1.);}`, { tA: { value: Q.texture }, uTime: U.uTime });
+void main(){vec3 c=texture2D(tA,v).rgb;vec2 q=v-.5;c*=1.-dot(q,q)*.55;float l=dot(c,vec3(.25,.65,.1));c=max(mix(vec3(l),c,uSat),0.);c=aces(c*.8);c=pow(c,vec3(1./2.2));c+=(fract(sin(dot(gl_FragCoord.xy+fract(uTime)*61.,vec2(12.9898,78.233)))*43758.5453)-.5)*.014;gl_FragColor=vec4(c,1.);}`, { tA: { value: Q.texture }, uTime: U.uTime, uSat: { value: 1.1 } });
 const bloom = new UnrealBloomPass(new THREE.Vector2(4, 4), .42, .55, 1.15);
 let W = 1, H = 1, dpr = Math.min(devicePixelRatio || 1, lite ? 1.5 : 1.75), offX = 0, offY = 0;
 function size() { const b = $('stage').getBoundingClientRect(); W = Math.max(1, b.width); H = Math.max(1, b.height); R.setPixelRatio(dpr); R.setSize(W, H, false); const w = Math.floor(W * dpr), h = Math.floor(H * dpr); [A, B, Q].forEach(t => t.setSize(w, h)); bloom.setSize(w >> 1, h >> 1);
@@ -131,7 +137,7 @@ R.domElement.addEventListener('wheel', e => { if (from >= 0) return; const S = S
 /* ---------- labels ---------- */
 const tags = $('tags'), ln = $('lines'), tv = new THREE.Vector3(); let tagN = 0;
 function labels(e) {
-  const S = SC[lvl], show = from < 0 || mix > .8, L = !show ? [] : lvl === 4 ? (demo >= 0 || true) && RX[mk].lab.map(([a, t]) => ({ q: S.at(a), x: t })) : S.labels.map(l => ({ q: typeof l.p === 'function' ? l.p() : l.w || (l.w = new THREE.Vector3(...(l.p.toArray ? l.p.toArray() : l.p))), x: l.t(s) }));
+  const S = SC[lvl], show = from < 0 || mix > .8, L = !show ? [] : lvl === 4 ? (demo >= 0 || true) && RX[mk].lab.map(([a, t]) => ({ q: S.at(a), x: t.call ? t(showP) : t })) : S.labels.map(l => ({ q: typeof l.p === 'function' ? l.p() : l.w || (l.w = new THREE.Vector3(...(l.p.toArray ? l.p.toArray() : l.p))), x: l.t(s) }));
   const pts = L.filter(l => l.q).map(l => { tv.copy(l.q).project(S.camera); return { x: (tv.x * .5 + .5) * W, y: (-tv.y * .5 + .5) * H, t: l.x }; }).filter(p => p.x > 0 && p.x < W && p.y > 0 && p.y < H);
   while (tags.children.length < pts.length) tags.append(document.createElement('div')); const cx = U.uCtr.value.x * W, small = W < 761, lo = small ? 8 : 176, hi = W - (small ? 8 : innerWidth > 1080 ? 346 : 300), done = []; let svg = '';
   pts.sort((a, b) => a.y - b.y); [...tags.children].forEach((d, i) => { const p = pts[i]; d.style.opacity = p ? 1 : 0; if (!p) return; if (d.textContent !== p.t) d.textContent = p.t; const w = d.offsetWidth, h = d.offsetHeight, right = i % 2 === (p.x > cx ? 1 : 0) ? p.x > cx : i % 2 === 0, reach = small ? 26 : Math.min(150, W * .1);
@@ -141,25 +147,27 @@ function labels(e) {
 
 /* ---------- loop ---------- */
 const col = new THREE.Color(), e = { tech, heat: 0, boil: 0, out: 0, squeeze: 0, gas: 0, ice: 0, run: true, tb: 100 }; let last = performance.now(), slow = 0, seen = 0, acc = 0;
-function cook(dt) { let n = dt * spd; while (n > 0 && s.t < 7200) { const d = Math.min(.25, n); step(s, tech, T, P, d); n -= d; const k = Math.floor(s.t); if (k >= hist.length) hist.push({ ...s }); } if ((stopAt && s.t >= stopAt) || s.t >= 7200) { run = false; stopAt = 0; ui(); } }
+function cook(dt) { let n = dt * spd; while (n > 0 && s.t < 7200) { const d = Math.min(.25, n); step(s, tech, T, P, d); n -= d; const k = Math.floor(s.t); if (k >= hist.length) hist.push({ ...s }); } if ((stopAt && s.t >= stopAt) || s.t >= 7200) { run = false; lift = !!stopAt; stopAt = 0; ui(); } }
 const ease = (u, v, k) => { u.value += (v - u.value) * k; };
 function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000), raw = (now - last) / 1000; last = now; U.uTime.value += dt * (calm ? .25 : 1);
   if (run) { if (Math.floor(s.t) < hist.length - 1) hist.length = Math.floor(s.t) + 1; cook(dt); }
-  const k = 1 - Math.exp(-dt * 5), Tb = boil(P), wet = tech === 'water' || tech === 'high' || tech === 'steam' || tech === 'oil', Ta = (s.Ts + s.Tc) / 2;
-  Object.assign(e, { tech, run, tb: Tb, ice: s.ice, heat: clamp(((lvl === 4 ? Math.min(s.Ts, 260) : mediumT(tech, T, P)) - 10) / (tech === 'fire' && lvl < 4 ? 900 : lvl === 4 ? 180 : 100)), boil: run ? s.boiling : s.boiling * .4, out: tech === 'low' ? clamp(1 - P * 1.6) : 0, squeeze: tech === 'high' ? clamp(Math.log10(P) / 3.8) ** 3 : 0, gas: s.ice < .3 && (s.boiling > .03 || s.Ts > Tb - 1.2) ? 1 : 0 });
+  const vt = lift ? 'plate' : tech, k = 1 - Math.exp(-dt * 5), Tb = boil(P), wet = tech === 'water' || tech === 'high' || tech === 'steam' || tech === 'oil', Ta = (s.Ts + s.Tc) / 2;
+  Object.assign(e, { tech: vt, film: s.ice < .1 && (lift || !dunk()) ? s.film : 0, raw: s.t < 1, run, tb: Tb, ice: s.ice, heat: clamp(((lvl === 4 ? Math.min(s.Ts, 260) : mediumT(tech, T, P)) - 10) / (tech === 'fire' && lvl < 4 ? 900 : lvl === 4 ? 180 : 100)), boil: run ? s.boiling : s.boiling * .4, out: tech === 'low' ? clamp(1 - P * 1.6) : 0, squeeze: tech === 'high' ? clamp(Math.log10(P) / 3.8) ** 3 : 0, gas: s.ice < .3 && (s.boiling > .03 || s.Ts > Tb - 1.2) ? 1 : 0 });
   ease(U.uBright, clamp((1 - s.air) * 1.05) * (1 - .85 * (1 - s.chl)), k); ease(U.uOlive, clamp((1 - s.chl) * 1.15), k); ease(U.uBrown, s.mail, k); ease(U.uChar, s.char, k); ease(U.uDry, clamp(1 - (s.ms * .55 + s.mc * .45) * 1.02), k); ease(U.uWet, wet && s.ms > .2 && s.ice < .1 ? (tech === 'oil' ? 1 : clamp(s.t / 25) * .85) : tech === 'oil' ? .8 : (1 - s.wax) * .4 * s.ms, k);
-  ease(U.uFrost, s.ice, k); ease(U.uEmber, tech === 'fire' && run ? 1 : 0, k); ease(U.uCaus, tech === 'water' ? .8 : tech === 'oil' ? .55 : 0, k); ease(U.uSag, clamp(1 - s.pect) * (.55 + .45 * clamp(s.mc)) * .75 + (1 - s.mem) * .08, k); ease(U.uWax, s.wax, k); ease(U.uFlat, clamp((1 - s.mem) * .55 + U.uDry.value * .4), k); ease(U.uSwell, e.boil * .8 + e.out * .3 * s.air - e.squeeze * .8, k);
-  U.uBg.value.lerp(col.set(LOOK[tech][0]), k * .5); U.uGlow.value.lerp(col.set(LOOK[tech][1]), k * .5);
+  ease(U.uFrost, s.ice, k); ease(U.uEmber, vt === 'fire' && run ? sm(480, 760, s.Ts) : 0, k); ease(U.uCaus, vt === 'water' ? .8 : vt === 'oil' ? .55 : 0, k);
+  // limp stalks bunch once a film of liquid can pull on them; under the surface there is no film, so they only slacken
+  ease(U.uClump, clamp((1 - s.mem) * .6 + (1 - s.pect) * .7) * (1 - s.wax) * Math.max(sm(.15, .7, e.film), dunk() ? .12 : U.uDry.value * .35), k * .35); ease(U.uSag, (clamp(1 - s.pect) * (.55 + .45 * clamp(s.mc)) * .75 + (1 - s.mem) * .08) * (dunk() ? .6 : 1), k); ease(U.uWax, s.wax, k); ease(U.uFlat, clamp((1 - s.mem) * .55 + U.uDry.value * .4), k); ease(U.uSwell, e.boil * .8 + e.out * .3 * s.air - e.squeeze * .8, k);
+  U.uBg.value.lerp(col.set(LOOK[vt][0]), k * .5); U.uGlow.value.lerp(col.set(LOOK[vt][1]), k * .5);
   if (demo >= 0) { demo += dt / 7; if (demo > 1.35) demo = -1; }
   const rx = RX[mk], real = rx.c ? clamp((rx.c(s) - .02) / rx.k) : 0, want = demo >= 0 ? clamp(demo) : real; showP = demo >= 0 ? want : showP + (want - showP) * k;
   if (SC[4].key !== mk) { SC[4].key = mk; showP = want; }
-  const draw = (S, t) => { S.L.r.color.copy(U.uGlow.value); S.L.h.color.copy(U.uGlow.value).lerp(col.set('#fff'), .6); S.L.h.groundColor.copy(U.uBg.value); S.L.f.intensity = tech === 'fire' && run ? 12 + 5 * Math.sin(now * .013) + 6 * Math.sin(now * .031) : 0; S.L.k.intensity = tech === 'low' ? 2.6 : tech === 'fire' ? 1.9 : 2.9; const d = tech === 'water' ? .035 : tech === 'oil' ? .045 : tech === 'high' ? .02 : tech === 'steam' ? .012 : .008; S.scene.fog.density += (d * (S === SC[4] ? .7 : 1) - S.scene.fog.density) * k; S.scene.fog.color.copy(U.uBg.value).lerp(U.uGlow.value, .12);
+  const draw = (S, t) => { S.L.r.color.copy(U.uGlow.value); S.L.h.color.copy(U.uGlow.value).lerp(col.set('#fff'), .6); S.L.h.groundColor.copy(U.uBg.value); S.L.f.intensity = vt === 'fire' && run ? 12 + 5 * Math.sin(now * .013) + 6 * Math.sin(now * .031) : 0; S.L.k.intensity = tech === 'low' ? 2.6 : tech === 'fire' ? 1.9 : 2.9; const d = vt === 'water' ? .035 : vt === 'oil' ? .045 : vt === 'high' ? .02 : vt === 'steam' ? .012 : .008; S.scene.fog.density += (d * (S === SC[4] ? .7 : 1) - S.scene.fog.density) * k; S.scene.fog.color.copy(U.uBg.value).lerp(U.uGlow.value, .12);
     S.update(e, s, dt, showP); R.setRenderTarget(t); R.render(S.scene, S.camera); };
   const S = SC[lvl]; S.ctl.update(dt); if (from >= 0) { mix += dt / (calm ? .3 : 1.15); if (mix >= 1) { from = -1; mix = 0; } }
   const main = from >= 0 ? SC[from] : S; draw(main, A); if (from >= 0) draw(S, B);
-  const l = lens.uniforms; l.uMix.value = from >= 0 ? mix : 0; l.uDir.value = dir; l.uFoc.value = main.camera.position.distanceTo(main.ctl.target) - (main === SC[0] ? 1.2 : main === SC[3] ? 1 : 0); l.uDof.value = main.dof * .014; ease(l.uWob, tech === 'water' ? 1 : tech === 'oil' ? .7 : 0, k); ease(l.uShim, tech === 'fire' ? 1 : tech === 'air' ? .5 : 0, k);
-  quad.material = lens; R.setRenderTarget(Q); R.render(quadS, quadC); bloom.render(R, null, Q, dt, false); quad.material = film; R.setRenderTarget(null); R.render(quadS, quadC);
+  const l = lens.uniforms; l.uMix.value = from >= 0 ? mix : 0; l.uDir.value = dir; l.uFoc.value = main.camera.position.distanceTo(main.ctl.target) - (main === SC[0] ? 1.2 : main === SC[3] ? 1 : 0); l.uDof.value = main.dof * .014; ease(l.uWob, vt === 'water' ? 1 : vt === 'oil' ? .7 : 0, k); ease(l.uShim, vt === 'fire' ? 1 : vt === 'air' ? .5 : 0, k);
+  quad.material = lens; R.setRenderTarget(Q); R.render(quadS, quadC); bloom.render(R, null, Q, dt, false); film.uniforms.uSat.value = lvl === 4 ? 1.22 : 1.12; quad.material = film; R.setRenderTarget(null); R.render(quadS, quadC);
   labels(e); acc += dt; if (acc > .12) { acc = 0; text(); }
   // drop resolution if this device is struggling
   if (++seen > 40 && raw < .5) { slow = slow * .95 + raw * .05; if (slow > .034 && dpr > .8) { dpr = Math.max(.8, dpr * .82); slow = .016; seen = 0; size(); } }
@@ -175,5 +183,5 @@ function text() {
 /* keep the experiment across a page update */
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ s, tech, T, P, lvl, F, mk, spd }));
 const start = d => { if (d && d.s) { ({ s, tech, T, P, F, mk, spd } = d); hist = Array.from({ length: Math.floor(s.t) + 1 }, () => ({ ...s })); $('speed').value = spd; if (d.lvl) go(d.lvl); } U.uBg.value.set(LOOK[tech][0]); U.uGlow.value.set(LOOK[tech][1]); ui(); text(); requestAnimationFrame(t => { last = t; frame(t); $('load').classList.add('done'); }); };
-window.lab = { set: (o) => { if (o.reset) restart(); if (o.tech) setTech(o.tech, o.T, o.P); if (o.to) { while (s.t < o.to) { step(s, tech, T, P, .25); if (Math.floor(s.t) >= hist.length) hist.push({ ...s }); } } if ('run' in o) run = o.run; if (o.mk) { mk = o.mk; picked = true; } if ('lvl' in o) { go(o.lvl); from = -1; mix = 0; } if ('demo' in o) demo = o.demo; ui(); }, info: () => ({ s, tris: R.info.render.triangles, dpr, slow, W, H }) };
+window.lab = { set: (o) => { if (o.reset) restart(); if (o.tech) setTech(o.tech, o.T, o.P); if (o.to) { while (s.t < o.to) { step(s, tech, T, P, .25); if (Math.floor(s.t) >= hist.length) hist.push({ ...s }); } } if ('run' in o) run = o.run; if ('lift' in o) { lift = o.lift; if (lift) run = false; } if (o.mk) { mk = o.mk; picked = true; } if ('lvl' in o) { go(o.lvl); from = -1; mix = 0; } if ('demo' in o) demo = o.demo; ui(); }, info: () => ({ s, tris: R.info.render.triangles, dpr, slow, W, H }) };
 hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
