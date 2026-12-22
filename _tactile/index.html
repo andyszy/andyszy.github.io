@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tactile Earth — Interactive maps by Andy Szybalski</title>
-  <meta name="description" content="Ride out from Sutro Tower, make it rain or trace a ridgeline. Interactive maps by Andy Szybalski.">
+  <meta name="description" content="Turn raindrops into subway lines, ride out from Sutro Tower, make it rain or trace a ridgeline. Interactive maps by Andy Szybalski.">
   <link rel="canonical" href="https://tactile.earth/">
   <style>
     * { box-sizing: border-box; }
@@ -15,7 +15,7 @@
     a { color: inherit; text-underline-offset: .2em; }
     header, main { border-bottom: 1px solid #18393244; }
     header { padding-bottom: 2rem; }
-    main { display: grid; grid-template-columns: repeat(3, 1fr); gap: min(6vw, 4rem); padding: 3rem 0; }
+    main { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3.5rem min(6vw, 4rem); padding: 3rem 0; }
     main a { text-decoration: none; }
     main a:hover h2, main a:focus-visible h2 { color: #357566; }
     img { display: block; width: min(100%, 12rem); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; margin-bottom: 1.5rem; }
@@ -32,6 +32,11 @@
 <body>
   <header><h1>tactile.earth</h1></header>
   <main>
+    <a href="/subway/">
+      <img src="/raindrop-subway.jpg" alt="" width="196" height="196">
+      <h2>Raindrop Subway</h2>
+      <p>Tap a hill. Your raindrop becomes a subway line, with a transfer wherever two meet.</p>
+    </a>
     <a href="/sutrohenge/">
       <img src="/sutrohenge-clock.svg" alt="" width="196" height="196">
       <h2>Sutrohenge</h2>
