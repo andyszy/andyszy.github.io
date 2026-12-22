@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sutrohenge · Sutrolines</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#deeff3;color:#282630;--cream:#fff1d7;--ink:#282630;font:14px "Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden}
+canvas,#atlas{position:fixed;inset:0;width:100%;height:100%}
+canvas{touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+button,select,input{cursor:pointer;color:inherit;font:inherit;border:none;background:none;padding:0}
+button:hover,select:hover{filter:brightness(1.12);text-decoration:underline}
+#intro{position:fixed;inset:0;overflow:auto;display:grid;justify-items:center;align-content:safe center;text-align:center;padding:24px}
+#intro img{width:clamp(84px,23vmin,180px)}
+#intro h1{font-size:clamp(36px,9vw,72px);letter-spacing:-.05em;text-transform:none;margin:8px 0 0}
+#intro p{font-size:18px;margin:0}
+#start{background:var(--ink);color:var(--cream);font-size:18px;font-weight:600;border-radius:30px;padding:14px 32px;margin:28px 0 16px}
+#intro .source{font-size:14px;line-height:1.6}
+#intro a{color:inherit}
+header,#toggle,#trip,footer,.credit,#status{position:fixed}
+header{left:26px;top:22px;text-shadow:0 1px 6px #fff7df}
+h1,#toggle span,small{font-weight:600;font-size:11px;line-height:1.4;letter-spacing:2.5px;text-transform:uppercase;margin:0 0 10px}
+#title{display:flex;gap:10px;align-items:center}
+#badge,.spoke{display:grid;place-items:center;border-radius:50%;background:var(--route);color:white;font-weight:700;font-size:21px;width:38px;height:38px}
+select{appearance:none;max-width:100%}
+#destination{font-weight:700;font-size:31px;letter-spacing:-.8px;field-sizing:content}
+#title:after{content:'⌄';font-size:18px}
+#station{margin-top:10px;font-size:13px;border-bottom:1px dotted;padding-bottom:3px}
+#toggle{right:23px;top:18px;z-index:3;text-align:center}
+#toggle svg{display:block;width:65px;height:65px;margin:auto}
+#toggle span{font-size:10px;letter-spacing:1.5px}
+#trip{top:127px;left:26px;max-width:270px;text-align:left;background:#fff6e5e8;border-radius:12px;padding:9px 12px;font-size:16px;font-weight:500}
+#trip small{display:block;font-size:10px;letter-spacing:.6px;margin:4px 0 0}
+#wire,.track{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.track{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.stop span{opacity:var(--label-opacity)}
+#badge{transition:background-color .2s}
+#toggle circle{transition:r .2s}
+.stop,#mile{position:absolute;transform:translateY(-50%);font-weight:700;font-size:17px;line-height:1.12;white-space:nowrap;paint-order:stroke fill;-webkit-text-stroke:4px var(--cream);text-shadow:0 1px 4px #28190980}
+.stop{pointer-events:auto;touch-action:none;padding:6px 0 6px 24px;text-align:left}
+.stop:before{content:'';position:absolute;top:50%;transform:translate(-50%,-50%);border-radius:50%;width:8px;height:8px;border:2px solid var(--ink);background:var(--cream);left:10px}
+#mile{right:calc(50% + 16px);bottom:94px;font-size:19px;transform:none}
+footer{bottom:32px;left:50%;transform:translateX(-50%);background:#fff4dff5;border-radius:40px;padding:5px;display:flex;gap:10px;align-items:center;box-shadow:0 3px 16px #13292d40}
+#ride{background:var(--ink);color:var(--cream);font-weight:600;border-radius:30px;min-width:85px;padding:9px}
+#reverse{font-size:23px}
+#travel{accent-color:var(--route);width:min(30vw,230px);margin-right:10px}
+.credit{bottom:4px;left:50%;transform:translateX(-50%);border-radius:14px;background:#fff4dfde;padding:3px 9px;text-align:center;font-size:11px;width:max-content;max-width:98%}
+a{color:inherit}
+#status{left:50%;top:50%;transform:translate(-50%,-50%);background:var(--cream);padding:14px;border-radius:14px}
+#atlas{background:linear-gradient(#071e2db0,#0e253443 40%,#091e2c99);opacity:0;pointer-events:none}
+.overhead #atlas{pointer-events:auto}
+.overhead :is(footer,#mile,#trip,#station,#title){display:none}
+.overhead .stop{pointer-events:none}
+.overhead header,.overhead #toggle{color:var(--cream);text-shadow:0 1px 5px #141623}
+.overhead header{z-index:1;pointer-events:none}
+.overhead h1{font-size:30px;font-weight:700;line-height:1.1;letter-spacing:-1px;text-transform:none}
+#rays{position:absolute;width:100%;height:100%;filter:drop-shadow(0 1px 2px #10192288)}
+.spoke{position:absolute;transform:translate(-50%,-50%);width:clamp(44px,7vmin,58px);height:clamp(44px,7vmin,58px);border:2px solid var(--cream);font-size:clamp(18px,3vmin,24px);box-shadow:0 2px 6px #1115;transition:box-shadow .15s}
+.spoke[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.spoke.preview{box-shadow:0 0 0 3px var(--ink),0 0 0 6px #ffda78;text-decoration:none;filter:brightness(1.12)}
+#preview{position:absolute;transform:translate(-50%,-50%);pointer-events:none;text-align:center;background:#132e37f5;color:var(--cream);padding:9px 13px;border-radius:12px;width:max-content;max-width:calc(100% - 24px);font-size:13px;font-weight:500;box-shadow:0 3px 12px #1114}
+#preview strong{display:block;font-size:16px;margin-bottom:3px;color:#ffda78}
+[hidden]{display:none!important}
+@media(max-width:700px),(max-height:550px){
+  header{left:15px;top:14px}h1{font-size:10px;margin-bottom:6px}
+  #title{gap:6px}#destination{font-size:21px;max-width:calc(100vw - 146px)}
+  #badge{width:29px;height:29px;font-size:15px}
+  #toggle{top:12px;right:14px}#toggle svg{width:44px;height:44px}
+  #toggle span{font-size:9px}#station{font-size:12px;margin-top:7px}
+  #trip{left:12px;top:97px;font-size:14px;padding:6px 9px}
+  #trip small{font-size:9px}
+  .stop,#mile{font-size:14px;-webkit-text-stroke-width:3px}
+  .stop{white-space:normal;max-width:calc(50vw + 3px)}
+  .stop:before{width:6px;height:6px}
+  .credit{font-size:9px}
+  footer{bottom:33px;gap:7px}#ride{min-width:73px;font-size:12px}
+  #preview{font-size:12px;padding:7px 10px}
+  #preview strong{font-size:14px}
+  .overhead h1{font-size:23px}
+}
+@media(max-height:550px){.overhead header,.overhead .credit,#toggle svg{display:none}
+  #toggle span{background:var(--cream);color:var(--ink);padding:6px;border-radius:20px;text-shadow:none}
+  #trip{top:92px}#wire .stop{font-size:12px}
+}
+#wire .stop.dot{width:20px;height:12px;padding:0;font-size:0;-webkit-text-stroke:0}
+</style>
+<main id="intro">
+  <img src="/sutrohenge-clock.svg" alt="">
+  <h1>Sutrohenge</h1>
+  <p>Ride the 12 lines of Sutro Tower</p>
+  <button id="start">Start ride</button>
+  <p class="source">3D scan by <a href="https://vincentwoo.com/3d/sutro_tower/" target="_blank" rel="noopener">Vincent Woo</a><br>~30 MB streamed from vincentwoo.com</p>
+</main>
+<div id="viewer" hidden>
+<canvas aria-label="Drag to orbit and tilt. Scroll to travel."></canvas>
+<header><h1>Sutrohenge</h1>
+  <div id="title"><span id="badge"></span><select id="destination" aria-label="Route"></select></div>
+  <select id="station" aria-label="Jump to station"></select>
+</header>
+<button id="toggle" aria-pressed="false"><svg viewBox="-42 -42 84 84" aria-hidden="true"></svg><span>Clock</span></button>
+<button id="trip" title="Open landmark bearings"></button>
+<div id="wire"><div id="stops"></div><div id="mile"></div></div>
+<div id="atlas" hidden>
+  <svg id="rays" fill="none"></svg>
+  <div id="preview" hidden><strong></strong><span></span></div>
+</div>
+<footer>
+  <button id="ride">Ride out</button><button id="reverse" aria-label="Reverse ride">⇄</button>
+  <input id="travel" aria-label="Travel along line" type="range" min="0" max="1000" value="335">
+</footer>
+<div class="credit">3D scan · <a href="https://vincentwoo.com/3d/sutro_tower/" target="_blank" rel="noopener">Vincent Woo</a> &nbsp; / &nbsp; Andy Szybalski’s Sutrolines · Approximate stops</div>
+<div id="status" role="status">Loading Sutro Tower…</div>
+</div>
+<script type="module">
+const $=id=>document.getElementById(id);
+await new Promise(resolve=>$('start').addEventListener('click',resolve,{once:true}));
+$('intro').hidden=true;
+$('viewer').hidden=false;
+const limit = 7400;
+const inks = ["#dc9510", "#d5432e", "#dc9510", "#007fa0"];
+const lines=[
+  ["Stanyan",[[309,"Clarendon Ave"],[1174,"Stanyan St"],[1561,"Haight St"],[2199,"Fulton St"],[2947,"Geary Blvd"],[3964,"Pacific Ave"],[5343,"Presidio Pkwy"]]],
+  ["Alamo Square",[[690,"Cole St"],[1455,"Masonic Ave"],[1988,"Haight St"],[2859,"Scott St"],[3557,"Fillmore St"],[4430,"California St"],[5210,"Broadway"],[6027,"Lombard St"],[6706,"Beach St"]]],
+  ["Market",[[507,"Twin Peaks Blvd"],[808,"Market St"],[2006,"Noe St"],[2669,"Dolores St"],[3351,"Mission St"],[4269,"Folsom St"],[5774,"Bryant St"],[6603,"The Embarcadero"]]],
+  ["22nd St",[[439,"Twin Peaks Blvd"],[993,"Market St"],[1814,"Noe & Hill"],[2714,"22nd St"],[2930,"CCSF Mission Center"],[4080,"Zuckerberg SF General"],[4900,"Potrero Hill Rec Center"],[5698,"3rd St"]]],
+  ["Cortland",[[506,"Twin Peaks Blvd"],[978,"Market St"],[1469,"Clipper St"],[2191,"Noe St"],[3076,"Mission St"],[3576,"Cortland Ave"],[4388,"Alemany Blvd"],[4876,"Bayshore Blvd"],[6449,"Jennings St"]]],
+  ["McLaren",[[609,"Twin Peaks Blvd"],[1090,"Portola Dr"],[1837,"Islais Creek Trail"],[2311,"Diamond Heights Blvd"],[2699,"Bosworth St"],[3324,"Alemany Blvd"],[4119,"Naples St"],[4750,"Sunnydale Ave"],[6097,"Geneva Ave"]]],
+  ["Mt Davidson",[[448,"Olympia Way"],[1275,"Juanita Way"],[1990,"Mt Davidson"],[2634,"Monterey Blvd"],[3563,"Ocean Ave"],[4871,"Alemany Blvd"],[5689,"Bellevue Ave"]]],
+  ["Lakeside",[[584,"Steep Ravine Trail"],[1059,"Laguna Honda Blvd"],[1865,"Ulloa St"],[3002,"Darien Way"],[3164,"Ocean Ave"],[3882,"19th Ave"],[4416,"Holloway Ave"],[5212,"Brotherhood Way"],[5989,"John Muir Dr"],[7271,"John Daly Blvd"]]],
+  ["Forest Hill",[[248,"Clarendon Ave"],[868,"Laguna Honda Blvd"],[1795,"14th Ave"],[2324,"19th Ave"],[2755,"Taraval St"],[3677,"Vicente St"],[4195,"Sunset Blvd"],[4670,"Sloat Blvd"],[5359,"Zoo Rd"]]],
+  ["Moraga",[[308,"Warren Dr"],[1321,"11th Ave"],[2078,"19th Ave"],[3506,"34th Ave"],[3826,"Moraga St"],[4920,"Great Highway"],[5170,"Ocean Beach"]]],
+  ["Outer Richmond",[[550,"Mt Sutro Forest"],[1576,"11th Ave & Judah"],[1908,"14th Ave & Irving"],[2700,"Golden Gate Park"],[3480,"JFK Drive"],[4556,"Balboa Theatre"],[6100,"Seal Rock Dr"],[7000,"Pacific Ocean"]]],
+  ["Inner Richmond",[[522,"Fairy Gates Trail"],[1172,"Irving St"],[2334,"Fulton St"],[2800,"Balboa St"],[3514,"Clement St"],[3979,"Lake St"],[4905,"Lincoln Blvd"]]]
+];
+const rad=Math.PI/180;
+const wrap=x=>(x%360+360)%360;
+const signed=x=>wrap(x+180)-180;
+const latitude=37.75523*rad,longitude=-122.45284;
+const places=[
+  ['Mount Tamalpais',37.929088,-122.577829],
+  ['Alcatraz Island',37.82667,-122.42278],
+  ['Yerba Buena Island',37.809912,-122.366002],
+  ['Mount Diablo',37.881697781,-121.914154997],
+  ['Islais Creek',37.7475,-122.38778],
+  ['Twin Peaks',37.751586275,-122.447721511],
+  ['Glen Canyon Park',37.739,-122.442],
+  ['Mount Davidson',37.7382594,-122.4546304],
+  ['Mussel Rock',37.66694,-122.49722],
+  ['Lake Merced',37.72,-122.495],
+  ['Farallon Islands',37.7249303,-123.0302779],
+  ['Point Reyes',37.997,-123.02]
+];
+function bearing([,lat,lon]){
+  const b=lat*rad,d=(lon-longitude)*rad;
+  const east=Math.cos(b)*Math.sin(d);
+  const north=Math.cos(latitude)*Math.sin(b)-Math.sin(latitude)*Math.cos(b)*Math.cos(d);
+  const dot=Math.sin(latitude)*Math.sin(b)+Math.cos(latitude)*Math.cos(b)*Math.cos(d);
+  return {az:wrap(Math.atan2(east,north)/rad),km:6371.009*Math.atan2(Math.hypot(east,north),dot)};
+}
+let line=3,target=3,angle=3,drag=null,tilt=0,overhead=false,blend=0;
+const routeIndex=i=>(i%12+12)%12;
+let distance=.42,travel=distance,running=false,speed=1;
+const spoke=i=>wrap(i*30-1);
+const color=i=>inks[i%4];
+const miles=m=>`${(m/1609.344).toFixed(2)} mi`;
+// 977 ft from the base (~0.05) to the mast tips (~1.985) in the scan.
+const metersPerUnit=154;
+let anchors;
+function sampleStops(pc,centers){
+  const samples=lines.map(([,stops],i)=>{
+    const yaw=(150-i*30)*rad;
+    return stops.map(([m])=>({
+      point:new pc.Vec3(Math.sin(yaw)*m/metersPerUnit,0,Math.cos(yaw)*m/metersPerUnit),
+      heights:[[],[],[]]
+    }));
+  });
+  // The scan entity rotates 180° about Z. Bucket centers by nearest spoke.
+  for(let j=0;j<centers.length;j+=3){
+    const x=-centers[j],y=-centers[j+1],z=centers[j+2];
+    if(x*x+z*z<1||y<-2.5||y>.6)continue;
+    const i=(Math.round(5-Math.atan2(x,z)/(30*rad))+12)%12;
+    for(const {point,heights} of samples[i]){
+      const d2=(x-point.x)**2+(z-point.z)**2;
+      if(d2<=1)heights[d2<=.0625?0:d2<=.25?1:2].push(y);
+    }
+  }
+  return samples.map(row=>row.map(({point,heights})=>{
+    const nearby=[];
+    for(const ring of heights){
+      for(const y of ring)nearby.push(y);
+      if(nearby.length>=12)break;
+    }
+    if(nearby.length<8)return null;
+    nearby.sort((a,b)=>a-b);
+    point.y=nearby[nearby.length>>1];
+    return point;
+  }));
+}
+function jump(meters){
+  tilt=0;
+  scrub(meters/limit);
+}
+for(const [i,[name]] of lines.entries()){
+  $('destination').add(new Option(name,i));
+  $('toggle').querySelector('svg').insertAdjacentHTML('beforeend',`<g transform="rotate(${i*30})" stroke="${color(i)}" fill="${color(i)}"><path d="M0 0V-36" stroke-width="2"/><circle cy="-36" r="2.8"/></g>`);
+}
+$('toggle').querySelector('svg').insertAdjacentHTML('beforeend','<circle r="5" fill="#282630"/>');
+const layers=lines.map(([,stations],i)=>{
+  const layer=document.createElement('div');
+  layer.hidden=true;
+  layer.innerHTML=`<svg class="track"><defs><path id="rail${i}"/></defs><use href="#rail${i}" stroke="#282630a0" stroke-width="10"/><use href="#rail${i}" stroke="var(--cream)" stroke-width="8"/><use href="#rail${i}" stroke="${color(i)}" stroke-width="4"/></svg>`;
+  const buttons=stations.map(([meters,name])=>{
+    const stop=document.createElement('button');
+    stop.className='stop';
+    const label=document.createElement('span');
+    label.textContent=name;
+    stop.append(label);
+    stop.title=`${name} · ${miles(meters)}`;
+    stop.hidden=true;
+    stop.onclick=()=>{if(!layer.inert&&line===i&&target===i)jump(meters)};
+    layer.append(stop);
+    return stop;
+  });
+  $('stops').append(layer);
+  return {layer,buttons,rail:layer.querySelector('path')};
+});
+function choose(i){
+  target=routeIndex(i);
+  if(overhead)showDetails(target);
+}
+function showDetails(i){
+  line=i;
+  document.body.style.setProperty('--route',color(line));
+  $('badge').textContent=line||12;
+  $('destination').selectedIndex=line;
+  $('toggle').querySelectorAll('g circle').forEach((dot,j)=>dot.setAttribute('r',line===j?5:2.8));
+  $('station').replaceChildren(new Option('Jump to station ↓',''));
+  for(const [index,[meters,name]] of lines[line][1].entries()){
+    const supported=!!anchors?.[line][index];
+    const option=new Option(`${name} · ${supported?miles(meters):'outside scan'}`,meters);
+    option.disabled=!supported;
+    $('station').add(option);
+  }
+  const {name,az,km}=nearestLandmarks[line];
+  const offset=signed(az-spoke(line));
+  const details=`${az.toFixed(1)}° · ${km.toFixed(2)} km · ${offset>=0?'+':'−'}${Math.abs(offset).toFixed(2)}° vs ${line||12}`;
+  $('trip').textContent=name;
+  const metrics=document.createElement('small');
+  metrics.textContent=details;
+  $('trip').append(metrics);
+}
+$('destination').onchange=()=>{
+  choose($('destination').selectedIndex);
+  $('destination').selectedIndex=line;
+};
+$('station').onchange=()=>{
+  if($('station').value)jump(Number($('station').value));
+  $('station').selectedIndex=0;
+};
+$('trip').onclick=()=>showAtlas(true);
+function showAtlas(open){
+  overhead=open;
+  document.body.classList.toggle('overhead',open);
+  $('toggle').setAttribute('aria-pressed',open);
+  $('toggle').querySelector('span').textContent=open?'Back':'Clock';
+  $('atlas').inert=!open;
+  if(open){
+    if(line!==target)showDetails(target);
+    running=false;updateRide();
+    $('atlas').hidden=false;
+    drawAtlas();
+  }else{
+    previewRoute(null);
+    $('toggle').focus({preventScroll:true});
+  }
+}
+$('toggle').onclick=()=>showAtlas(!overhead);
+const landmarks=places.map(place=>({name:place[0],...bearing(place)}));
+const nearestLandmarks=lines.map((_,i)=>landmarks.reduce((a,b)=>
+  Math.abs(signed(a.az-spoke(i)))<Math.abs(signed(b.az-spoke(i)))?a:b));
+let clockRadius,previewIndex=null;
+const routes=lines.map(([name],i)=>{
+  const b=document.createElement('button');
+  const landmark=nearestLandmarks[i];
+  b.className='spoke';b.textContent=i||12;
+  b.style.background=color(i);
+  b.setAttribute('aria-label',`${i||12} ${name}, ${spoke(i)}°. ${landmark.name}, ${landmark.az.toFixed(1)}°`);
+  b.onclick=()=>{choose(i);showAtlas(false)};
+  b.onpointerenter=e=>{if(e.pointerType!=='touch')previewRoute(i)};
+  b.onfocus=()=>previewRoute(i);
+  b.onpointerleave=b.onblur=()=>{if(previewIndex===i)previewRoute(null)};
+  $('atlas').append(b);
+  return b;
+});
+function previewRoute(i){
+  previewIndex=i;
+  routes.forEach((b,j)=>b.classList.toggle('preview',i===j));
+  const preview=$('preview');
+  preview.hidden=i===null;
+  if(i===null){$('bearing').removeAttribute('d');return}
+  const {name,az}=nearestLandmarks[i];
+  const cx=innerWidth/2,cy=innerHeight/2;
+  const r=clockRadius+routes[i].offsetWidth/2+9;
+  $('bearing').setAttribute('d',`M${cx} ${cy}l${r*Math.sin(az*rad)} ${-r*Math.cos(az*rad)}`);
+  preview.querySelector('strong').textContent=`${lines[i][0]} · ${spoke(i)}°`;
+  preview.querySelector('span').textContent=`${name} · ${az.toFixed(1)}°`;
+  // Keep the preview inside the ring, away from the hovered button.
+  const inset=Math.max(0,clockRadius-routes[i].offsetWidth/2-12-Math.hypot(preview.offsetWidth,preview.offsetHeight)/2);
+  preview.style.left=cx+inset*Math.sin(spoke(i)*rad)+'px';
+  preview.style.top=cy-inset*Math.cos(spoke(i)*rad)+'px';
+}
+function drawAtlas(){
+  const w=innerWidth,h=innerHeight,cx=w/2,cy=h/2;
+  const margin=routes[0].offsetWidth/2+16;
+  clockRadius=Math.min(cx-margin,cy-margin-(h>550?27:0));
+  let svg='';
+  routes.forEach((b,i)=>{
+    const x=cx+clockRadius*Math.sin(spoke(i)*rad),y=cy-clockRadius*Math.cos(spoke(i)*rad);
+    b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-pressed',i===line);
+    const path=`M${cx} ${cy}L${x} ${y}`;
+    svg+=`<path d="${path}" stroke="#fff1d7" stroke-width="7"/><path d="${path}" stroke="${color(i)}" stroke-width="4"/>`;
+  });
+  $('rays').innerHTML=svg+`<g id="clockStops"></g><path id="bearing" stroke="#132e37" stroke-width="3" stroke-dasharray="6 5" style="filter:drop-shadow(0 0 1px #ffda78)"/><circle cx="${cx}" cy="${cy}" r="8" fill="#fff1d7" stroke="#282630" stroke-width="4"/>`;
+  previewRoute(previewIndex);
+}
+window.addEventListener('resize',()=>{if(overhead)drawAtlas()});
+function updateRide(){
+  $('ride').textContent=running?'Pause':speed>0?'Ride out':'Ride in';
+  $('travel').value=Math.round(distance*1000);
+}
+function scrub(value){
+  running=false;distance=Math.min(1,Math.max(0,value));
+  if(distance===1)speed=-1;
+  if(distance===0)speed=1;
+  updateRide();
+}
+$('travel').oninput=()=>scrub($('travel').valueAsNumber/1000);
+$('ride').onclick=()=>{running=!running;updateRide()};
+$('reverse').onclick=()=>{speed=distance===0?1:distance===1?-1:-speed;running=true;updateRide()};
+const canvas=document.querySelector('canvas');
+canvas.onwheel=$('stops').onwheel=e=>{
+  if(e.ctrlKey||overhead)return;
+  e.preventDefault();
+  const delta=Math.abs(e.deltaY)>=Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+  scrub(distance+delta*(e.deltaMode===1?16:e.deltaMode===2?innerHeight:1)/Math.max(650,innerHeight));
+};
+canvas.ondblclick=()=>{tilt=0};
+const touches=new Map();
+let pan=null;
+function midpoint(){
+  const [a,b]=touches.values();
+  return {x:(a.clientX+b.clientX)/2,y:(a.clientY+b.clientY)/2};
+}
+canvas.onpointerdown=$('stops').onpointerdown=e=>{
+  if(e.button!==0||overhead)return;
+  canvas.setPointerCapture(e.pointerId);
+  if(e.pointerType==='touch'){
+    touches.set(e.pointerId,e);
+    if(touches.size===2){pan={...midpoint(),distance};drag=null}
+  }
+  if(pan||drag)return;
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,angle,tilt,stop:e.target.closest('.stop')};
+  running=false;updateRide();
+};
+canvas.onpointermove=e=>{
+  if(touches.has(e.pointerId))touches.set(e.pointerId,e);
+  if(pan&&touches.size===2){
+    const p=midpoint(),dx=pan.x-p.x,dy=pan.y-p.y;
+    if(!pan.axis&&Math.max(Math.abs(dx),Math.abs(dy))>4)pan.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+    if(pan.axis)scrub(pan.distance+(pan.axis==='x'?dx/innerWidth:dy/innerHeight));
+    return;
+  }
+  if(e.pointerId!==drag?.id)return;
+  if(drag.stop&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+  drag.stop=null;
+  angle=drag.angle+(e.clientX-drag.x)/Math.max(72,innerWidth/8);
+  tilt=Math.min(1.15,Math.max(-.32,drag.tilt+(drag.y-e.clientY)*2/innerHeight));
+  choose(Math.round(angle));
+  if(line!==target)showDetails(target);
+};
+canvas.onpointerup=e=>{
+  if(e.pointerId===drag?.id)drag.stop?.click();
+};
+canvas.onlostpointercapture=e=>{
+  touches.delete(e.pointerId);
+  if(!touches.size)pan=null;
+  if(e.pointerId===drag?.id)drag=null;
+};
+window.onkeydown=e=>{
+  if(overhead){if(e.key==='Escape')showAtlas(false);return}
+  if(e.altKey||e.metaKey||e.ctrlKey||e.target.matches('select,input,button,a')&&
+    !(e.target===$('toggle')&&['ArrowLeft','ArrowRight'].includes(e.key)))return;
+  if(e.key==='ArrowLeft')choose(target-1);
+  else if(e.key==='ArrowRight')choose(target+1);
+  else if(e.code==='Space')$('ride').click();
+  else return;
+  e.preventDefault();
+};
+showDetails(line);updateRide();
+let origin,lastClockDots;
+function drawWire(camera){
+  const w=innerWidth,h=innerHeight,meters=travel*limit;
+  const eye=camera.getPosition(),forward=camera.forward;
+  function project(p){
+    if(!p||forward.dot(p)-forward.dot(eye)<=camera.camera.nearClip)return null;
+    return camera.camera.worldToScreen(p);
+  }
+  $('wire').style.opacity=Math.min(1,(1-blend)*4);
+  if(blend>.75){
+    let dots='';
+    for(const row of anchors){
+      let last=10;
+      for(const point of row){
+        const p=project(point);
+        if(!p)continue;
+        const r=Math.hypot(p.x-w/2,p.y-h/2);
+        if(r-last<8||r>clockRadius-routes[0].offsetWidth/2-5)continue;
+        last=r;
+        dots+=`<circle cx="${p.x}" cy="${p.y}" r="3.2" stroke="#282630" stroke-width="1.5" fill="#fff1d7"/>`;
+      }
+    }
+    const group=$('clockStops');
+    if(!group.hasChildNodes()||lastClockDots!==dots){
+      group.innerHTML=dots;
+      lastClockDots=dots;
+    }
+    if(blend===1)return;
+  }
+  $('mile').textContent=miles(meters);
+  const visible=[];
+  const lower=Math.floor(angle),mix=ease(angle-lower);
+  layers.forEach(({layer,buttons,rail},route)=>{
+    const weight=route===routeIndex(lower)?1-mix:route===routeIndex(lower+1)?mix:0;
+    layer.hidden=weight===0;
+    if(layer.hidden)return;
+    layer.inert=overhead||blend>0||route!==target||weight<.7;
+    layer.style.opacity=weight;
+    layer.style.setProperty('--label-opacity',ease(Math.max(0,2*weight-1)));
+    const points=anchors[route].map(project);
+    let path='',command='M';
+    for(const p of [project(origin),...points]){
+      if(!p){command='M';continue}
+      path+=`${command}${p.x} ${p.y}`;
+      command='L';
+    }
+    rail.setAttribute('d',path);
+    const dots=[];
+    points.forEach((p,i)=>{
+      const b=buttons[i];
+      b.hidden=!p||p.x<7||p.x>w-7||p.y<8||p.y>h-86;
+      if(b.hidden)return;
+      b.style.left=p.x-10+'px';
+      b.style.top=p.y+'px';
+      visible.push({b,p,dots,weight,delta:Math.abs(lines[route][1][i][0]-meters)});
+    });
+  });
+  // Give the nearest stop first choice of label space; never nudge the dot.
+  const occupied=[$('trip'),$('toggle'),$('mile'),document.querySelector('header')].map(el=>el.getBoundingClientRect());
+  for(const {b,p,dots,weight} of visible.sort((a,b)=>a.delta-b.delta)){
+    b.hidden=dots.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<11);
+    if(b.hidden)continue;
+    dots.push(p);
+    b.classList.toggle('dot',weight<=.5);
+  }
+  for(const {b} of visible){
+    if(b.hidden||b.classList.contains('dot'))continue;
+    const box=b.getBoundingClientRect();
+    if(box.right>w||box.bottom>h-78||box.top<0||occupied.some(r=>
+      box.left<r.right&&box.right>r.left&&box.top<r.bottom&&box.bottom>r.top))b.classList.add('dot');
+    else occupied.push(box);
+  }
+}
+const ease=t=>t*t*t*(10+t*(-15+6*t));
+let previous=performance.now();
+function frame(camera){
+  const now=performance.now(),dt=Math.min(.1,(now-previous)/1000);previous=now;
+  if(!drag){
+    const remaining=signed((target-angle)*30)/30*Math.exp(-dt*5);
+    angle=Math.abs(remaining)<.002?target:target-remaining;
+    if(angle===target&&running){
+      distance+=dt*speed/30;
+      if(distance>=1||distance<=0)scrub(distance);else updateRide();
+    }
+  }
+  const nearest=routeIndex(Math.round(angle));
+  if(!overhead&&blend===0&&nearest!==line)showDetails(nearest);
+  const clarity=overhead||blend>0?1:ease(Math.min(1,(.5-Math.abs(angle-Math.round(angle)))*3));
+  $('title').style.opacity=$('trip').style.opacity=.15+.85*clarity;
+  $('station').disabled=target!==line||clarity<.25;
+  travel+=(distance-travel)*(1-Math.exp(-dt*8));
+  const stationRadius=travel*limit/metersPerUnit;
+  // Look back from beyond the rider so the current stop stays in the foreground.
+  const lead=.67+3*(1-Math.exp(-stationRadius))+.48*stationRadius;
+  const radius=stationRadius+lead,rise=.065*stationRadius;
+  const fov=57/(1+.042*stationRadius);
+  const foreground=Math.min(.30,.5-121/innerHeight);
+  const aim=Math.max(0,Math.atan2(rise+2.25,lead)-Math.atan2(rise,radius)-foreground*fov*rad);
+  const range=Math.hypot(radius,rise);
+  const pitch=Math.max(Math.asin(-Math.min(.95,.92/range)),Math.atan2(rise,radius)+tilt);
+  // Scan north is about +31°; the original 12 spoke is +30°.
+  blend=Math.max(0,Math.min(1,blend+(overhead?1:-1)*dt/1.6));
+  if(!$('atlas').hidden){
+    $('atlas').style.opacity=ease(Math.max(0,(blend-.75)*4));
+    if(!overhead&&blend===0)$('atlas').hidden=true;
+  }
+  const fly=ease(1-blend);
+  const yaw=(-31+signed(181-angle*30)*ease(Math.min(1,(1-blend)*1.65)))*rad;
+  const elevation=Math.PI/2+(pitch-Math.PI/2)*ease(Math.min(1,(1-blend)*1.28));
+  const altitude=clockRadius?innerHeight*limit/(2*metersPerUnit*clockRadius*Math.tan(24*rad))-2:range;
+  const length=altitude*Math.pow(range/altitude,fly),horizontal=length*Math.cos(elevation);
+  camera.camera.fov=48+(fov-48)*fly;
+  camera.setPosition(horizontal*Math.sin(yaw),1.06+length*Math.sin(elevation),horizontal*Math.cos(yaw));
+  camera.setEulerAngles(-(elevation+aim*fly*Math.exp(-Math.abs(tilt)*4)*Math.min(1,stationRadius))/rad,yaw/rad,0);
+  if(anchors)drawWire(camera);
+}
+try{
+  const pc=await import('https://cdn.jsdelivr.net/npm/playcanvas@2.12.1/build/playcanvas.mjs');
+  const app=new pc.Application(canvas);
+  // WebKit loads WebP through HTMLImageElement, which needs explicit CORS for WebGL.
+  app.loader.getHandler('texture').crossOrigin='anonymous';
+  app.graphicsDevice.maxPixelRatio=Math.min(devicePixelRatio,1.5);
+  app.setCanvasFillMode(pc.FILLMODE_FILL_WINDOW);
+  app.setCanvasResolution(pc.RESOLUTION_AUTO);
+  window.addEventListener('resize',()=>app.resizeCanvas());
+  const camera=new pc.Entity('Camera');
+  camera.addComponent('camera',{nearClip:.01,farClip:1000,horizontalFov:false,clearColor:new pc.Color(.886,.953,.973)});
+  app.root.addChild(camera);
+  app.on('update',()=>frame(camera));
+  app.start();
+  const asset=new pc.Asset('Sutro Tower','gsplat',{url:'https://vincentwoo.com/3d/sutro_tower/data/meta.json'});
+  app.assets.add(asset);
+  await new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>reject(new Error('Scan loading timed out')),60000);
+    const finish=callback=>value=>{clearTimeout(timer);callback(value)};
+    asset.once('load',finish(resolve));asset.once('error',finish(reject));app.assets.load(asset);
+  });
+  const tower=new pc.Entity('Sutro Tower');
+  tower.addComponent('gsplat',{asset});
+  tower.setEulerAngles(0,0,180);
+  app.root.addChild(tower);
+  origin=new pc.Vec3(0,.05,0);
+  anchors=sampleStops(pc,asset.resource.centers);
+  showDetails(line);
+  if(overhead)drawAtlas();
+  $('status').hidden=true;
+}catch(error){
+  console.error(error);
+  $('status').textContent='Could not load the 3D scan. Check your connection and WebGL support, then reload.';
+}
+</script>
+</html>
