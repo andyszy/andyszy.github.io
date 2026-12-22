@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Broccoli cooking lab · Tactile Earth</title>
+<link rel="canonical" href="https://tactile.earth/broccoli/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M12 17h8l1 13H11z' fill='%23a9d46a'/%3E%3Cg fill='%232c8a2e'%3E%3Ccircle cx='9' cy='14' r='7'/%3E%3Ccircle cx='23' cy='14' r='7'/%3E%3Ccircle cx='16' cy='9' r='8'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="description" content="Cook a 3D broccoli with steam, oil, fire or a vacuum, then zoom from the floret down to the molecules and watch the bonds break.">
+<meta property="og:title" content="Broccoli cooking lab">
+<meta property="og:description" content="Cook a 3D broccoli with steam, oil, fire or a vacuum, then zoom from the floret down to the molecules and watch the bonds break.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tactile Earth">
+<meta property="og:url" content="https://tactile.earth/broccoli/">
+<meta property="og:image" content="https://tactile.earth/broccoli/poster.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bright green 3D broccoli floret in bubbling water.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tactile.earth/broccoli/poster.jpg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@500;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#fbfdf4;--dim:#e3e9d9;--leaf:#b8f04a;--panel:rgba(10,20,12,.62);--line:rgba(255,255,255,.2);--bg:#2b5d63}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow:hidden;transition:background .8s}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;min-height:44px}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+h1,h2,b,.num,button{font-family:Gabarito,Figtree,system-ui,sans-serif}
+h1,h2,p{margin:0}
+#stage{position:fixed;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%;cursor:grab}
+#stage canvas:active{cursor:grabbing}
+#load{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:var(--bg);z-index:9;transition:opacity .6s;padding:16px}
+#load.done{opacity:0;pointer-events:none}
+header{text-shadow:0 1px 14px rgba(0,20,10,.55);position:fixed;left:24px;top:20px;pointer-events:none}
+h1{font-size:34px;line-height:1.05;font-weight:700}
+#verdict{font-size:18px;margin-top:4px;color:var(--ink)}
+#zoom{position:fixed;left:20px;top:50%;background:var(--panel);border-radius:20px;padding:6px;transform:translateY(-54%);display:grid;gap:2px}
+#zoom button{display:grid;grid-template-columns:22px auto;gap:10px;align-items:center;text-align:left;padding:4px 14px 4px 4px;border-radius:14px;font-size:17px;line-height:1.1;font-weight:500}
+#zoom button small{display:block;font:500 13px/1.2 Figtree,sans-serif;color:var(--dim)}
+#zoom i{justify-self:center;border-radius:50%;background:var(--ink);opacity:.75}
+#zoom [aria-pressed=true]{background:var(--ink);color:#12210f}
+#zoom [aria-pressed=true] small{color:#3d4f38}
+#zoom [aria-pressed=true] i{background:#2c8a2e;opacity:1}
+#panel{position:fixed;right:20px;top:20px;max-height:calc(100% - 188px);width:312px;overflow:auto;background:var(--panel);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+#panel h2{font-size:21px;line-height:1.15;font-weight:700}
+#say{font-size:16px}
+#mtabs{display:flex;flex-wrap:wrap;gap:6px}
+#mtabs button{padding:0 12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:15px;font-weight:500}
+#mtabs [aria-pressed=true]{background:var(--leaf);color:#12210f}
+#mol{display:grid;gap:12px}
+#eq{font-size:15px;color:var(--dim)}
+#act{width:100%;border-radius:14px;background:var(--ink);color:#12210f;font-size:16px;font-weight:700}
+#key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
+#key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.55);margin-right:6px;vertical-align:-1px}
+#meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
+.m{display:grid;grid-template-columns:1fr auto;font-size:14px;gap:3px 8px}
+.m b{font-size:15px;font-weight:500}
+.m u{grid-column:1/-1;height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.m s{display:block;height:100%;border-radius:3px;background:var(--c);width:0}
+#dock{position:fixed;left:20px;right:20px;bottom:20px;background:var(--panel);border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px 22px;align-items:center}
+#tech{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+#tech button{display:grid;justify-items:center;gap:3px;padding:7px 2px;border-radius:14px;font-size:14px;line-height:1.1;font-weight:500}
+#tech svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tech [aria-pressed=true]{background:var(--ink);color:#12210f}
+#sl{display:grid;gap:2px}
+.r{display:grid;grid-template-columns:92px minmax(0,1fr) 88px;gap:10px;align-items:center;font-size:15px}
+.r output{text-align:right;font:700 18px Gabarito,sans-serif;white-space:nowrap}
+.r[hidden]{display:none}
+#unit{min-height:32px;padding:0 6px;border-radius:8px;text-align:right;font-weight:700;font-size:18px;white-space:nowrap}
+#unit:hover{background:rgba(255,255,255,.15)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--tr,rgba(255,255,255,.28))}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:var(--tr,rgba(255,255,255,.28))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--ink);border:0;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--ink);border:0}
+#temp{--tr:linear-gradient(90deg,#7cc4ff,#ffe27a 45%,#ff5a2c)}
+#time{grid-column:1/-1;display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px}
+#time button,#time select{border-radius:12px;padding:0 14px;background:rgba(255,255,255,.14);font-size:15px;font-weight:500;min-height:44px;border:0;white-space:nowrap}
+#time select option{color:#111;background:#fff}
+#play{background:var(--leaf)!important;color:#12210f;width:88px;font-weight:700!important}
+#clock{font:700 20px Gabarito,sans-serif;width:62px;text-align:right;font-variant-numeric:tabular-nums}
+#scrub{flex:1}
+#tags div{position:fixed;left:0;top:0;pointer-events:none;font-size:14px;font-weight:600;line-height:1.2;max-width:190px;padding:5px 10px;border-radius:10px;background:rgba(10,20,12,.7);transition:opacity .3s}
+#lines{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#lines line{stroke:#fff;stroke-width:1.5;opacity:.85}#lines circle{fill:#fff}
+.sw{font-size:15px}
+@media(max-width:1080px){#dock{grid-template-columns:minmax(0,1fr)}#panel{max-height:calc(100% - 256px);width:270px;padding:14px}#zoom{top:42%}}
+@media(max-width:760px){
+ body{overflow:auto}#stage{position:sticky;top:0;height:52vh;inset:auto;z-index:1;touch-action:pan-y}
+ #tags div{font-size:13px;max-width:140px;padding:3px 7px;z-index:2}#lines{z-index:2;height:52vh}
+ header{left:16px;top:12px;z-index:3}h1{font-size:24px}#verdict{font-size:15px;max-width:60vw}
+ #zoom,#panel,#dock{position:relative;inset:auto;transform:none;width:auto;z-index:4;border-radius:0;background:#142417}
+ #zoom{display:flex;overflow-x:auto;padding:8px 12px;gap:6px;position:sticky;top:52vh}#zoom button{flex:none;display:block;padding:4px 12px}#zoom i{display:none}
+ #dock{padding:10px 14px}#panel{padding:14px 16px 28px}#tech{grid-template-columns:repeat(4,minmax(0,1fr))}#time{flex-wrap:wrap}#scrub{flex:1 1 100%;order:5}#time select{flex:1 1 40%;order:6}.r{grid-template-columns:84px minmax(0,1fr) 80px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<div id="stage"></div><svg id="lines" aria-hidden="true"></svg><div id="tags" aria-hidden="true"></div>
+<header><h1>Broccoli cooking lab</h1><p id="verdict" aria-live="polite">Raw and crunchy</p></header>
+<nav id="zoom" aria-label="Zoom level"></nav>
+<section id="dock" aria-label="Cooking controls">
+ <div id="tech" role="group" aria-label="Cooking technique"></div>
+ <div id="sl">
+  <div class="r"><label for="temp">Temperature</label><input id="temp" type="range" step="1"><button id="unit" aria-label="Switch between Celsius and Fahrenheit"></button></div>
+  <div class="r" id="pr" hidden><label for="pres">Pressure</label><input id="pres" type="range" min="0" max="1" step=".002"><output id="pout" for="pres"></output></div>
+ </div>
+ <div id="time"><button id="play">Pause</button><button id="reset">New floret</button><span id="clock">0:00</span><input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Rewind cooking time">
+  <select id="speed" aria-label="Simulation speed"><option value="1">Real time</option><option value="5">5× speed</option><option value="15" selected>15× speed</option><option value="60">60× speed</option></select>
+  <select id="preset" aria-label="Recipes to try"><option value="">Try a recipe</option></select></div>
+</section>
+<aside id="panel"><h2 id="ttl"></h2>
+ <div id="mol" hidden><div id="mtabs" role="group" aria-label="Reaction"></div><p id="eq"></p></div>
+ <p id="say"></p><button id="act" hidden>Play this reaction</button><div id="key" hidden></div>
+ <div id="meters"></div></aside>
+<div id="load"><div><h2 style="font-size:34px;line-height:1.05">Growing a broccoli</h2><p id="lmsg">Loading the 3D engine</p></div></div>
+<script type="module">
+import('./main.js').catch(e => { document.getElementById('lmsg').textContent = 'The 3D view could not start in this browser: ' + e.message; });
+</script>
+</body></html>

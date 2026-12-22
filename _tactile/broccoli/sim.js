@@ -1,0 +1,90 @@
+// Cooking model. Two thermal nodes (outside, middle) plus first-order kinetics.
+// Rates are rounded from food-science literature and tuned for plausibility, not for lab use.
+const R = 8.314, clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const arr = (k, Tref, Ea, T) => k * Math.exp(-Ea * 1000 / R * (1 / (T + 273.15) - 1 / (Tref + 273.15)));
+const sig = x => 1 / (1 + Math.exp(-x));
+
+// Boiling (or sublimation) point of water in C at a pressure in atmospheres.
+export function boil(P) {
+  if (P >= 1) return Math.min(374, 1 / (1 / 373.15 - R * Math.log(P) / 40660) - 273.15);
+  const l = Math.log(P * 1013.25 / 6.112);
+  return 243.12 * l / (17.62 - l) + 0.75 * P;
+}
+const psat = T => 6.112 * Math.exp(17.62 * T / (243.12 + T)) / 1013.25;
+
+export const TECH = {
+  air:   { name: 'Hot air',       min: 60,  max: 280,  def: 210, h: .013, P: 1 },
+  water: { name: 'Hot water',     min: 30,  max: 100,  def: 100, h: .1,   P: 1 },
+  steam: { name: 'Steam',         min: 70,  max: 180,  def: 100, h: .11,  P: 1 },
+  oil:   { name: 'Hot oil',       min: 90,  max: 220,  def: 180, h: .075, P: 1 },
+  fire:  { name: 'Fire',          min: 350, max: 1100, def: 700, h: .02,  P: 1 },
+  high:  { name: 'High pressure', min: 5,   max: 135,  def: 120, h: .09,  P: 2,   p: [1.2, 6000] },
+  low:   { name: 'Low pressure',  min: -40, max: 100,  def: 45,  h: .02,  P: .03, p: [.0008, .9] }
+};
+
+export const fresh = () => ({ t: 0, Ts: 20, Tc: 20, ms: 1, mc: 1, air: 1, mem: 1, pect: 1, chl: 1, myro: 1, esp: 1,
+  gr: 1, sf: 0, vitc: 1, wax: 1, mail: 0, char: 0, ice: 0, boiling: 0 });
+
+export const mediumT = (tech, T, P) => tech === 'water' ? Math.min(T, 100) : tech === 'high' ? Math.min(T, boil(P)) : T;
+
+export function step(s, tech, T, P, dt) {
+  const K = TECH[tech], Tb = boil(P), Tm = mediumT(tech, T, P), wet = tech === 'water' || tech === 'high' || (tech === 'steam' && T <= 101);
+  // heat in, and conduction to the middle
+  const dry = 1 - s.ms;
+  s.Ts += (Tm - s.Ts) * (1 - Math.exp(-K.h * (1 - .35 * dry) * dt));
+  const q = (s.Ts - s.Tc) * (1 - Math.exp(-.014 * dt));
+  s.Ts -= q * .45; s.Tc += q * .55;
+  // boiling holds wet tissue at the boiling point until the water has gone
+  s.boiling = 0;
+  for (const [a, m, cap] of [['Ts', 'ms', 564], ['Tc', 'mc', 900]]) {
+    const over = s[a] - Tb;
+    if (over > 0 && s[m] > 0) {
+      const g = over * clamp(s[m] * 4);
+      s[a] -= g;
+      if (!wet) s[m] = Math.max(0, s[m] - g / cap);
+      if (a === 'Ts') s.boiling = clamp(g / dt / 1.5);
+    }
+  }
+  if (tech === 'air') s.ms = Math.max(0, s.ms - 1.2e-4 * Math.min(1, psat(s.Ts)) * dt * 3);
+  const mv = (s.mc - s.ms) * 6e-4 * dt; s.ms += mv; s.mc -= mv * .5;
+  if (wet) { s.ms += (1 - s.ms) * .01 * dt; s.mc += (1 - s.mc) * .004 * dt; }
+
+  const Ta = s.Ts * .55 + s.Tc * .45, aq = clamp((s.ms + s.mc) * .7), min = dt / 60;
+  const dec = (k, x) => x * Math.exp(-k);
+  s.ice = clamp((-1.5 - s.Ts) / 8);
+  const squeeze = P > 500 ? .02 * (P / 3000) ** 2 : 0;
+  s.air = dec((.05 * sig((Ta - 62) / 3) + (P < .3 ? .03 : 0) + squeeze) * dt, s.air);
+  s.mem = dec((.035 * sig((Ta - 61) / 2.5) + squeeze + (s.ice > .3 ? .02 : 0) + (P < .2 && s.boiling > .05 ? .006 : 0)) * dt, s.mem);
+  s.wax = dec((.05 * sig((s.Ts - 69) / 2.5) + (tech === 'oil' ? .03 : 0)) * dt, s.wax);
+  s.chl = dec(arr(.075, 100, 70, Ta) * min * (.25 + .75 * aq), s.chl);
+  s.pect = dec(arr(.11, 100, 105, Ta) * min * (.15 + .85 * aq), s.pect);
+  const kp = P > 2500 ? .15 * Math.exp((P - 4500) / 700) : 0;
+  s.esp = dec((arr(.5, 55, 190, Math.min(Ta, 110)) + kp * 2) * min, s.esp);
+  s.myro = dec((arr(.35, 66, 210, Math.min(Ta, 110)) + kp) * min, s.myro);
+  const hyd = s.gr * (1 - Math.exp(-.8 * s.myro * (1 - s.mem) * aq * Math.min(2.5, 2 ** ((Math.min(Ta, 60) - 25) / 15)) * min));
+  s.gr -= hyd; s.sf += hyd * (1 - .8 * s.esp);
+  s.vitc = dec((arr(.045, 100, 55, Ta) + (tech === 'water' ? .06 * (1 - s.mem) : 0)) * min, s.vitc);
+  const d2 = clamp(1 - s.ms * 1.15) ** 1.5, Tq = Math.min(s.Ts, 600);
+  s.mail = 1 - dec(arr(.0045, 150, 85, Math.min(Tq, 330)) * d2 * dt, 1 - s.mail);
+  s.char = 1 - dec(arr(.012, 270, 95, Tq) * d2 * dt, 1 - s.char);
+  s.t += dt;
+  return s;
+}
+
+export function verdict(s) {
+  if (s.char > .55) return 'Charcoal';
+  if (s.char > .2) return 'Charred, smoky, bitter at the tips';
+  if (s.ms < .2 && s.mc < .35 && s.mail < .2) return s.chl > .7 ? 'Dried and brittle, still green' : 'Leathery and dry';
+  if (s.mail > .5) return 'Deeply browned and nutty';
+  if (s.mail > .15) return 'Toasted, sweet, crisp edges';
+  if (s.ice > .3) return 'Frozen solid';
+  if (s.chl < .45 && s.pect < .45) return 'Grey-green mush';
+  if (s.chl < .62) return 'Soft and turning olive';
+  if (s.pect < .55) return 'Very tender';
+  if (s.air < .35 && s.Tc > 68) return 'Crisp-tender and vivid green';
+  if (s.air < .4 && s.Ts > 88) return 'Bright outside, raw in the middle';
+  if (s.mem < .5) return 'Leaky and limp, barely cooked';
+  if (s.Ts > 40) return 'Warm and raw inside';
+  return 'Raw, crunchy, dusty green';
+}
+export { clamp };
