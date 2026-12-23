@@ -1,11 +1,12 @@
 // Four tissue scales, each normalised to a few units across, sharing one set of "cooked" uniforms.
 import * as THREE from 'three';
 import { MolView, MOLS } from './mol.js';
+import { grain } from './sim.js';
 const V = THREE.Vector3, TAU = Math.PI * 2, GA = Math.PI * (3 - Math.sqrt(5));
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
 const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), sm = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 
-export const U = { uTime: 0, uBright: 0, uOlive: 0, uBrown: 0, uChar: 0, uDry: 0, uWet: 0, uFrost: 0, uEmber: 0, uCaus: 0, uSag: 0, uWax: 1, uFlat: 0, uSwell: 0, uClump: 0 };
+export const U = { uTime: 0, uBright: 0, uOlive: 0, uBrown: 0, uChar: 0, uDry: 0, uWet: 0, uFrost: 0, uEmber: 0, uCaus: 0, uSag: 0, uWax: 1, uFlat: 0, uSwell: 0, uClump: 0, uCrack: 0, uDrop: 0, uPale: 0 };
 for (const k in U) U[k] = { value: U[k] };
 U.uMed = { value: new THREE.Color() }; U.uBg = { value: new THREE.Color() }; U.uGlow = { value: new THREE.Color() }; U.uPx = { value: 800 }; U.uRes = { value: new THREE.Vector2(1, 1) }; U.uCtr = { value: new THREE.Vector2(.5, .5) };
 
@@ -14,25 +15,34 @@ float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.
 float vn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
 return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+1.),f.x),f.y),f.z);}
 float fbm(vec3 p){return .5*vn(p)+.27*vn(p*2.1+3.)+.14*vn(p*4.3+7.)+.09*vn(p*8.7+1.);}`;
-const VH = `attribute float aE;varying vec3 vWP;varying float vE;uniform float uSag,uDry,uTime,uFlat,uSwell,uClump;${NOISE}
+const VH = `attribute float aE;varying vec3 vWP;varying float vE;uniform float uSag,uDry,uTime,uFlat,uSwell,uClump,uDrop;${NOISE}
+mat3 rot(vec3 a,float t){float c=cos(t),s=sin(t),k=1.-c;return mat3(c+a.x*a.x*k,a.x*a.y*k+a.z*s,a.x*a.z*k-a.y*s,a.x*a.y*k-a.z*s,c+a.y*a.y*k,a.y*a.z*k+a.x*s,a.x*a.z*k+a.y*s,a.y*a.z*k-a.x*s,c+a.z*a.z*k);}
+// dropping a frozen floret: up, down, then every clump flies as its own solid piece. c = middle of the piece, w = its radius (below 0 for the stalk)
+vec3 shat(vec3 p,vec4 c,out mat3 R){R=mat3(1.);if(uDrop<=0.)return p;float g=11.,t=uDrop,tf=.405;
+if(t<.35){p.y+=.9*smoothstep(0.,.35,t);return p;}t-=.35;if(t<tf){p.y+=.9-.5*g*t*t;return p;}t-=tf;
+if(c.w<0.){float a=min(t*t*4.,1.52);R=rot(vec3(0.,0.,1.),a);vec3 b=vec3(0.,-1.95,0.);return R*(p-b)+b+vec3(a*.55,.4*sin(a),0.);}
+vec3 h=vec3(h31(c.xyz*7.1),h31(c.xyz*9.3+4.),h31(c.xyz*5.7+8.));vec2 v=normalize(c.xz+(h.xz-.5)*.6+1e-3)*(.3+2.6*h.y);float vy=.3+2.6*h.z;
+float fl=-1.95+c.w+h.x*h.x*.22,tl=(vy+sqrt(max(0.,vy*vy+2.*g*(c.y-fl))))/g;vec2 e=c.xz+v*tl;float ta=length(e)>2.1?t:min(t,tl);
+R=rot(normalize(h-.5+1e-3),(2.+7.*h.x)*ta);return R*(p-c.xyz)+vec3(c.x+v.x*ta,c.y+vy*ta-.5*g*ta*ta,c.z+v.y*ta);}
 vec3 warp(vec3 p){float r=dot(p.xz,p.xz);float up=smoothstep(-1.6,1.,p.y);p.y-=uSag*r*.17*up;p.xz*=1.+uSag*.05*up-uDry*.13*up;p.y-=uDry*.12*up*p.y;return p;}`;
-const FH = `varying vec3 vWP;varying float vE;uniform float uTime,uBright,uOlive,uBrown,uChar,uDry,uWet,uFrost,uEmber,uCaus,uWax,uNS;uniform vec3 uGlow;float gChar,gN;${NOISE}
+const FH = `varying vec3 vWP;varying float vE;uniform float uTime,uBright,uOlive,uBrown,uChar,uDry,uWet,uFrost,uEmber,uCaus,uWax,uNS,uCrack,uPale;uniform vec3 uGlow;float gChar,gN;${NOISE}
 vec3 cook(vec3 c,float e,float n){
  float l=dot(c,vec3(.3,.6,.1));
  c=mix(c,vec3(.42,.52,.47)*(l*1.6+.05),uWax*.42);
  c*=mix(vec3(1.),vec3(.6,1.04,.4),uBright);l=dot(c,vec3(.3,.6,.1));
  c=mix(c,l*vec3(1.08,.95,.36),clamp(uOlive*(.8+.4*n),0.,1.)*.9);
+ c=mix(c,mix(c,vec3(l),.25)*1.7+vec3(.018,.022,.012),uPale);
  float b=smoothstep(0.,.6,pow(uBrown,.62)*2.25-(1.-e)*.9-n*.8);
  c=mix(c,mix(vec3(.42,.19,.045),vec3(.16,.06,.016),smoothstep(.3,1.,b))*(.55+.9*n),b*.94);
  gChar=smoothstep(0.,.4,uChar*2.3-(1.-e)*.95-n*.85);
  c=mix(c,vec3(.012,.011,.01)*(.5+1.6*n),gChar);
- return mix(c,vec3(.78,.9,1.),uFrost*smoothstep(.25,.75,n+e*.35)*.85);}`;
+ float fr=uFrost*smoothstep(.36,.74,n*.8+e*.3+(vn(vWP*uNS*7.)-.5)*.3);return mix(mix(c,vec3(l)*vec3(.95,1.1,1.05),uFrost*.3),vec3(.6,.71,.78),fr*FROST);}`;
 
 export function cooked(m, o = {}) {
   const ns = { value: o.noise || 3 };
   m.onBeforeCompile = s => {
     for (const k in U) s.uniforms[k] = U[k]; s.uniforms.uNS = ns;
-    s.vertexShader = (o.clump ? 'attribute vec3 aOff;' : '') + VH + '\n' + s.vertexShader
+    s.vertexShader = (o.clump ? 'attribute vec3 aOff;' : '') + (o.pc ? 'attribute vec4 aPc;' : '') + VH + '\n' + s.vertexShader
       .replace('#include <begin_vertex>', `#include <begin_vertex>
         ${o.bud ? 'float tip=smoothstep(-.4,.95,position.y);vE=clamp(.7*aE+.34*tip,0.,1.);transformed*=1.-uDry*(.1+.24*aE)+uSwell*.05;' : 'vE=aE;'}${o.clump === 2 ? 'transformed*=1.-uDry*tip*.5*(vn(position*vec3(5.,2.2,5.)+aE*13.)-.25);' : ''}${o.skin ? 'transformed.y*=1.-.72*uFlat;transformed.y+=uDry*.16*(vn(position*2.6)-.5)+uSwell*.03;' : ''}${o.vert || ''}`)
       .replace('#include <project_vertex>', `vec4 mvPosition=vec4(transformed,1.);
@@ -41,12 +51,13 @@ export function cooked(m, o = {}) {
         #endif
         ${o.clump ? `mvPosition.xyz+=aOff*uClump*${o.clump === 2 ? '(1.+.3*position.y)' : '1.'};` : ''}
         ${o.sag ? 'mvPosition.xyz=warp(mvPosition.xyz);' : ''}
+        ${o.pc ? `mat3 pR;vec3 pW=mvPosition.xyz;mvPosition.xyz=shat(pW,aPc,pR);${o.d ? '' : 'vNormal=normalize((viewMatrix*vec4(pR*(vNormal*mat3(viewMatrix)),0.)).xyz);'}` : ''}
         vWP=(modelMatrix*mvPosition).xyz;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;`)
       .replace('#include <worldpos_vertex>', 'vec4 worldPosition=vec4(vWP,1.);');
     if (m.isMeshDepthMaterial) return;
-    s.fragmentShader = FH + '\n' + s.fragmentShader
+    s.fragmentShader = `#define FROST ${(o.frost ?? .6).toFixed(2)}\n` + FH + '\n' + s.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-        gN=fbm(vWP*uNS);diffuseColor.rgb=cook(diffuseColor.rgb*(.72+.56*gN),vE,gN);`)
+        gN=fbm(vWP*uNS);diffuseColor.rgb=cook(diffuseColor.rgb*(.72+.56*gN),vE,gN);{float ck=abs(vn(vWP*2.1+fbm(vWP*5.)*.7)-.5);diffuseColor.rgb*=1.-.8*uCrack*smoothstep(.022,.004,ck)*(1.-smoothstep(.22,.4,vE));}`)
       .replace('#include <roughnessmap_fragment>', `float roughnessFactor=mix(mix(roughness,.16+.2*gN,uWet*(1.-uWax*.6)),.93,max(gChar,uFrost*.6));`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {vec3 q=vWP*uNS*${o.bumpF || '5.'};float e=.12;float a=vn(q);vec3 g=vec3(vn(q+vec3(e,0,0))-a,vn(q+vec3(0,e,0))-a,vn(q+vec3(0,0,e))-a)/e;
@@ -115,6 +126,7 @@ if(m<.5){float g=a+uTime*(.9+aS.w);p=vec3(cos(g)*(1.+r*1.1),(aS.z-.5)*2.4+sin(uT
 else if(m<1.5||(m>2.5&&m<3.5)){p=vec3(cos(a)*r,-1.15+l*2.6,sin(a)*r)*uBox;p.x+=sin(uTime*3.+a*5.)*.05*uBox;p.z+=cos(uTime*2.6+a*3.)*.05*uBox;sz=(.35+l*.8)*(.4+aS.z*aS.z*1.3);}
 else if(m<2.5){p=vec3(cos(a)*r*1.1,-1.2+l*2.9,sin(a)*r*1.1)*uBox;p.x+=(vn(vec3(p.xy*.8,uTime*.2+aS.w*4.))-.5)*1.4*uBox*l;sz=(.5+l*1.6);}
 else if(m<4.5){p=vec3(cos(a)*r*.95,-1.1+l*3.,sin(a)*r*.95)*uBox;p.x+=(vn(vec3(p*1.4+uTime*.6))-.5)*1.5*uBox*l;p.z+=(vn(vec3(p.zyx*1.4+uTime*.7))-.5)*1.5*uBox*l;sz=(.25+aS.z*.4)*(1.-l*.5);}
+else if(m>6.5){p=vec3(cos(a)*(r*.9+l*l*1.3),.75-l*2.1-l*l*.5,sin(a)*(r*.9+l*l*1.3))*uBox;p.x+=(vn(vec3(p.xy*.9,uTime*.2+aS.w*4.))-.5)*.7*uBox*l;sz=.6+l*1.3;}
 else {float ph=acos(1.-2.*aS.y);vec3 d=vec3(sin(ph)*cos(a),cos(ph),sin(ph)*sin(a));p=d*uBox*(m<5.5?mix(2.5,.95,l*l):mix(.7,2.7,l));sz=m<5.5?.4+.3*aS.z:.5+l*1.5;}
 vec4 mv=modelViewMatrix*vec4(p,1.);vD=-mv.z;gl_Position=projectionMatrix*mv;if(aS.z*.999>uN)gl_Position=vec4(2,2,2,1);gl_PointSize=min(uSize*sz*uPx/-mv.z,uPx*.6);}`;
 const PF = `varying float vL,vD;varying vec4 vS;uniform float uMode,uAlpha,uTime;uniform vec3 uCol;${NOISE}
@@ -130,8 +142,8 @@ function particles(scene, box, size, n = 700, dim = 1) { const g = new THREE.Buf
   const u = { uTime: U.uTime, uPx: U.uPx, uN: { value: 0 }, uMode: { value: 0 }, uBox: { value: box }, uSize: { value: size }, uSpeed: { value: .3 }, uAlpha: { value: 1 }, uCol: { value: new THREE.Color(1, 1, 1) } };
   const p = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: u, vertexShader: PV, fragmentShader: PF, transparent: true, depthWrite: false })); p.frustumCulled = false; p.renderOrder = 50; scene.add(p);
   // mode, amount, size, speed, alpha, colour
-  return e => { const b = e.boil; const [m, a, z, sp, al, c] = { plate: [0, 0, .035, .2, 0, [1, 1, 1]], air: [0, .35 + .4 * e.heat, .035, .2, .5 * e.heat + .1, [2.2, 1.1, .5]], water: [1, .04 + .9 * sm(.6, 1, e.heat), .12, .28 + .3 * e.heat, .62, [.8, .95, 1]], steam: [2, .8, 1.15, .16, .55 + .35 * e.heat, [.95, .98, 1]], oil: [3, .08 + .92 * b, .085, .75, .95, [1, .82, .4]], fire: [4, .7, .05, .55, 1, [1, 1, 1]], high: [5, .8, .045, .35, .75, [.8, .75, 1.3]], low: [6, .06 + .85 * Math.max(b, e.out), .5, .3, .5, [.8, .85, 1]] }[e.tech];
-    u.uMode.value = m; u.uN.value = e.run ? a : e.raw ? 0 : a * .5; u.uSize.value = size * z / .13; u.uSpeed.value = sp; u.uAlpha.value = al * (m === 2 || m === 6 ? dim : 1); u.uCol.value.setRGB(...c); p.material.blending = m === 4 || m === 0 || m === 5 ? THREE.AdditiveBlending : THREE.NormalBlending; };
+  return e => { const b = e.boil; const [m, a, z, sp, al, c] = { plate: [0, 0, .035, .2, 0, [1, 1, 1]], air: [0, .35 + .4 * e.heat, .035, .2, .5 * e.heat + .1, [2.2, 1.1, .5]], water: [1, .04 + .9 * sm(.6, 1, e.heat), .12, .28 + .3 * e.heat, .62, [.8, .95, 1]], steam: [2, .8, 1.15, .16, .55 + .35 * e.heat, [.95, .98, 1]], oil: [3, .08 + .92 * b, .085, .75, .95, [1, .82, .4]], fire: [4, .7, .05, .55, 1, [1, 1, 1]], high: [5, .8, .045, .35, .75, [.8, .75, 1.3]], ln2: [1, .06 + .94 * b, .1, .5 + .5 * b, .8, [.92, .98, 1]], mist: [7, .9 * e.mist, 1.05, .16, .62, [.95, .98, 1]], low: [6, .06 + .85 * Math.max(b, e.out), .5, .3, .5, [.8, .85, 1]] }[e.tech];
+    u.uMode.value = m; u.uN.value = e.run ? a : e.raw ? 0 : a * .5; u.uSize.value = size * z / .13; u.uSpeed.value = sp; u.uAlpha.value = al * (m === 2 || m > 5.5 ? dim : 1); u.uCol.value.setRGB(...c); p.material.blending = m === 4 || m === 0 || m === 5 ? THREE.AdditiveBlending : THREE.NormalBlending; };
 }
 function flames(scene, R, H, y) { const u = { uTime: U.uTime, uA: { value: 0 } }, L = [];
   for (const [s, o] of [[1, 0], [.72, 3.3], [1.3, 7.1]]) { const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { ...u, uO: { value: o } }, vertexShader: `varying vec2 vU;varying vec3 vN,vP;void main(){vU=uv;vN=normalMatrix*normal;vec4 m=modelViewMatrix*vec4(position,1.);vP=m.xyz;gl_Position=projectionMatrix*m;}`,
@@ -165,16 +177,17 @@ function floret(lite) {
       const n3 = lite ? 22 : 46, tone = rr(.8, 1.2);
       for (let k = 0; k < n3; k++) { const y3 = 1 - (k + .3) / n3 * 1.5, a3 = k * GA + j, r3 = Math.sqrt(Math.max(0, 1 - y3 * y3)), f = new V(Math.cos(a3) * r3, y3, Math.sin(a3) * r3).applyQuaternion(up(e)), z = rr(.024, .034) * (lite ? 1.3 : 1); const v = rr(.8, 1.2) * tone; buds.push({ p: c3.clone().addScaledVector(f, R2 * rr(.96, 1.1)), q: up(f, rnd() * 6), s: new V(z, z * 1.15, z), e: cl(.25 + .75 * f.dot(d) * out * (.7 + .5 * y3)), c: C(.075 * v, .185 * v, .062 * v), l: lumps.length - 1 }); } } }
   const tf = tufts(lumps.map(l => l.p), lumps.map(l => l.R), ctr, .75, () => 3 + Math.floor(rnd() * 3), .56, (i, j) => lumps[i].b === lumps[j].b), pull = (p, l) => tf.off[l].clone().addScaledVector(p.clone().sub(lumps[l].p), -.16);
-  parts.forEach(g => bend(g)); twig.forEach(([g, a, b], i) => parts.push(bend(g, a, b, tf.off[i])));
-  const sg = merge(parts); sg.computeVertexNormals(); const stem = new THREE.Mesh(sg, mat('#fff', .55, { vc: 1, sag: 1, clump: 1, noise: 4, bumpF: '6.', bump: '.1' }));
-  const cut = new THREE.Mesh(paint(new THREE.CircleGeometry(.385, 40), v => { const r = Math.hypot(v.x, v.y) / .385; const k = Math.exp(-(((r - .72) / .07) ** 2)) * (.6 + .4 * Math.cos(Math.atan2(v.y, v.x) * 14)); return [C(.62, .72, .36).lerp(C(.35, .5, .16), k), .3]; }), mat('#fff', .6, { vc: 1, noise: 6 })); cut.rotation.x = Math.PI / 2; cut.position.set(-.06, -1.955, 0);
-  const geo = budGeo(8, 6), B = inst(geo, mat('#fff', .62, { bud: 1, sag: 1, clump: 1, noise: 5, bump: '.12' }), buds), M = inst(new THREE.IcosahedronGeometry(1, 2), mat('#fff', .8, { bud: 1, sag: 1, clump: 1, noise: 5 }), lumps); instOff(geo, buds.map(b => pull(b.p, b.l))); instOff(M.geometry, tf.off);
-  for (const [x, o] of [[stem, { sag: 1, clump: 1, d: 1 }], [B, { bud: 1, sag: 1, clump: 1, d: 1 }], [M, { bud: 1, sag: 1, clump: 1, d: 1 }]]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; x.customDepthMaterial = cooked(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), o); }
-  const g = new THREE.Group(); g.add(stem, cut, B, M); scene.add(g);
+  const pc = (g, c, w) => { const n = g.attributes.position.count, a = new Float32Array(n * 4); for (let i = 0; i < n; i++) a.set([c.x, c.y, c.z, w], i * 4); g.setAttribute('aPc', new THREE.BufferAttribute(a, 4)); return g; }, pcs = l => new THREE.InstancedBufferAttribute(new Float32Array(l.flatMap(i => [...lumps[i].p.toArray(), lumps[i].R])), 4);
+  parts.forEach((g, i) => { bend(g); g.computeBoundingSphere(); pc(g, g.boundingSphere.center, i ? .12 : -1); }); twig.forEach(([g, a, b], i) => parts.push(pc(bend(g, a, b, tf.off[i]), lumps[i].p, lumps[i].R)));
+  const face = paint(new THREE.CircleGeometry(.385, 40).rotateX(Math.PI / 2).translate(-.06, -1.955, 0), v => { const x = v.x + .06, r = Math.hypot(x, v.z) / .385; const k = Math.exp(-(((r - .72) / .07) ** 2)) * (.6 + .4 * Math.cos(Math.atan2(v.z, x) * 14)); return [C(.62, .72, .36).lerp(C(.35, .5, .16), k), .3]; }); face.deleteAttribute('uv'); parts.push(pc(bend(face), ctr, -1));
+  const sg = merge(parts); sg.computeVertexNormals(); const stem = new THREE.Mesh(sg, mat('#fff', .55, { vc: 1, sag: 1, clump: 1, pc: 1, noise: 4, bumpF: '6.', bump: '.1' }));
+  const geo = budGeo(8, 6), B = inst(geo, mat('#fff', .62, { bud: 1, sag: 1, clump: 1, pc: 1, noise: 5, bump: '.12' }), buds), M = inst(new THREE.IcosahedronGeometry(1, 2), mat('#fff', .8, { bud: 1, sag: 1, clump: 1, pc: 1, noise: 5 }), lumps); instOff(geo, buds.map(b => pull(b.p, b.l))); instOff(M.geometry, tf.off); geo.setAttribute('aPc', pcs(buds.map(b => b.l))); M.geometry.setAttribute('aPc', pcs(lumps.map((_, i) => i)));
+  for (const [x, o] of [[stem, { sag: 1, clump: 1, pc: 1, d: 1 }], [B, { bud: 1, sag: 1, clump: 1, pc: 1, d: 1 }], [M, { bud: 1, sag: 1, clump: 1, pc: 1, d: 1 }]]) { x.castShadow = x.receiveShadow = true; x.frustumCulled = false; x.customDepthMaterial = cooked(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }), o); }
+  const g = new THREE.Group(); g.add(stem, B, M); scene.add(g);
   const pm = new THREE.MeshPhysicalMaterial({ roughness: .75 }), ped = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, .3, 96), pm); ped.position.y = -2.12; ped.receiveShadow = true; scene.add(ped);
-  const P = particles(scene, 1.75, .13, 900), F = flames(scene, 1.75, 4.1, .1);
-  return { scene, L, dof: .35, cam: [2.3, 1.5, 6.1], tgt: [0, -.35, 0], min: 3.2, max: 10, update(e) { P(e); F(e.tech === 'fire' ? (e.run ? 1 : .35) : 0); pm.color.copy(U.uBg.value).multiplyScalar(.8); },
-    labels: [{ p: [-.85, 1.0, .75], t: s => s.ice > .3 ? 'Buds: frozen and frosted' : s.char > .3 ? 'Buds: burnt to carbon' : s.mail > .2 ? 'Buds: browning first' : U.uClump.value > .45 ? 'Buds: bunched into tufts' : s.chl < .6 ? 'Buds: chlorophyll fading' : s.air < .4 ? 'Buds: vivid green' : 'Buds: thousands, tightly shut' }, { p: [.38, -1.25, .1], t: s => s.ice > .3 ? 'Stalk: ice crystals inside' : s.pect < .5 ? 'Stalk: soft all through' : s.Tc > 70 ? 'Stalk: just giving way' : 'Stalk: still firm' }] };
+  const P = particles(scene, 1.75, .13, 900), F = flames(scene, 1.75, 4.1, .1), MI = particles(scene, 1.6, .13, 300), at = (...p) => { const v = new V(...p); return () => U.uDrop.value > 0 ? null : v; };
+  return { scene, L, dof: .35, cam: [2.3, 1.5, 6.1], tgt: [0, -.35, 0], min: 3.2, max: 10, update(e) { P(e); MI({ ...e, tech: 'mist', run: true }); F(e.tech === 'fire' ? (e.run ? 1 : .35) : 0); pm.color.copy(U.uBg.value).multiplyScalar(.8); },
+    labels: [{ p: at(-.85, 1.0, .75), t: s => s.fz > .5 && s.ms < .1 ? 'Buds: dry, but still their full size' : s.ice > .3 ? 'Buds: frozen and frosted' : s.char > .3 ? 'Buds: burnt to carbon' : s.mail > .2 ? 'Buds: browning first' : U.uClump.value > .45 ? 'Buds: bunched into tufts' : s.chl < .6 ? 'Buds: chlorophyll fading' : s.air < .4 ? 'Buds: vivid green' : 'Buds: thousands, tightly shut' }, { p: at(.38, -1.25, .1), t: s => s.ic < .9 && s.is > .9 && s.fz < .99 ? 'Stalk: ice outside, still soft inside' : s.ic > .5 && s.mc > .2 ? s.crack > .5 ? 'Stalk: frozen through, with cracks' : 'Stalk: ice crystals inside' : s.fz > .5 && s.mc < .2 ? 'Stalk: a dry sponge' : s.fz > .5 && s.Ts < 45 ? 'Stalk: thawed and floppy' : s.pect < .5 ? 'Stalk: soft all through' : s.Tc > 70 ? 'Stalk: just giving way' : 'Stalk: still firm' }] };
 }
 
 /* ---------- 2. buds ---------- */
@@ -192,7 +205,7 @@ function budsScene(lite) {
   const lt = new V(.62, -.2, 1.05), lo = new V(.05, .12, .2), lp = new V(), lb = list.reduce((b, l, i) => l.p.distanceTo(lt) < list[b].p.distanceTo(lt) ? i : b, 0);
   const P = particles(scene, 1.7, .15, 420, .5), F = flames(scene, 3.3, 5, 0); let was = -1;
   return { scene, L, dof: 1.5, cam: [1.1, 2.7, 3.7], tgt: [0, .1, .25], min: 2, max: 7, update(e, s) { P(e); F(e.tech === 'fire' ? .55 : 0); const w = e.film, cu = U.uClump.value, k = Math.round(w * 40) + 100 * Math.round(cu * 60); if (k !== was) { was = k; const f = w * sm(.45, .95, cu); K.visible = f > .01; necks.forEach((d, i) => { O.position.copy(d.p); O.quaternion.copy(d.q); O.scale.copy(d.s).multiplyScalar(f + 1e-4); O.updateMatrix(); K.setMatrixAt(i, O.matrix); }); K.instanceMatrix.needsUpdate = true; drops.forEach((d, i) => { O.position.copy(d.p).addScaledVector(tf.off[d.i], cu); O.quaternion.copy(d.q); O.scale.copy(d.s).multiplyScalar(sm(d.k * .7, d.k * .7 + .3, w) + 1e-4); O.updateMatrix(); D.setMatrixAt(i, O.matrix); }); D.instanceMatrix.needsUpdate = true; } D.visible = w > 0; },
-    labels: [{ p: [-.55, .42, .75], t: s => s.char > .3 ? 'Sepal: carbon crust' : s.mail > .2 ? 'Sepal: sugars and proteins browning' : s.ice > .3 ? 'Sepal: frosted over' : s.wax < .4 ? 'Sepal: wax softened, now glossy' : 'Sepal: dusty with wax' }, { p: () => lp.copy(list[lb].p).addScaledVector(tf.off[lb], U.uClump.value).add(lo), t: s => s.ms < .3 ? 'Bud: shrivelled as water left' : U.uClump.value > .45 ? 'Bud: pulled against its neighbours' : s.air < .4 ? 'Bud: air pushed out' : 'Bud: a flower that never opened' }] };
+    labels: [{ p: [-.55, .42, .75], t: s => s.char > .3 ? 'Sepal: carbon crust' : s.mail > .2 ? 'Sepal: sugars and proteins browning' : s.ice > .3 ? 'Sepal: frosted over' : s.wax < .4 ? 'Sepal: wax softened, now glossy' : 'Sepal: dusty with wax' }, { p: () => lp.copy(list[lb].p).addScaledVector(tf.off[lb], U.uClump.value).add(lo), t: s => s.fz > .5 && s.ms < .1 && U.uPale.value > .3 ? 'Bud: dry, with its shape intact' : s.ms < .3 ? 'Bud: shrivelled as water left' : U.uClump.value > .45 ? 'Bud: pulled against its neighbours' : s.air < .4 ? 'Bud: air pushed out' : 'Bud: a flower that never opened' }] };
 }
 
 /* ---------- 3. skin ---------- */
@@ -217,7 +230,7 @@ function skin(lite) {
   return { scene, L, dof: 1.3, cam: [.9, 2.7, 3.5], tgt: [0, 0, .15], min: 1.7, max: 6.5, update(e, s) { jets({ ...e, boil: Math.max(e.boil, 0) }); F(e.tech === 'fire' ? .45 : 0); uM.value = 1 - s.wax;
       const open = cl((s.mem * .5 + (1 - s.air) * .35 + e.out * .3) * (1 - .7 * U.uDry.value)), y = Math.sin(U.uTime.value * .8) * .004; let i = 0; st.forEach((q, j) => { for (let k = 0; k < 2; k++) { const sd = k ? -1 : 1; O.position.set(q[0], .015 + y - Math.max(0, Math.hypot(q[0], q[1]) - 2.4) ** 2 * .22, q[1]); O.rotation.set(0, q[2] + (k ? Math.PI : 0), 0); O.scale.set(1, s.mem * .35 + .65, 1 - U.uDry.value * .2); O.updateMatrix(); O.translateX(-.055 + open * .085); O.updateMatrix(); GC.setMatrixAt(i++, O.matrix); } pores[j].scale.set(.2 + open * .55, 1.15, 1); }); GC.instanceMatrix.needsUpdate = true;
       const w = e.tech === 'steam' ? cl(s.t / 80) : 0; D.visible = w > 0; if (w) { dr.forEach((d, j) => { const k = d.w * (sm(d.k * .6, d.k * .6 + .4, w) + 1e-3), fl = .5 + .45 * s.wax; O.position.set(d.p.x, .1 + k * fl * .8 - U.uFlat.value * .07, d.p.z); O.rotation.set(0, 0, 0); O.scale.set(k * (1.5 - .5 * s.wax), k * fl, k * (1.5 - .5 * s.wax)); O.updateMatrix(); D.setMatrixAt(j, O.matrix); }); D.instanceMatrix.needsUpdate = true; } },
-    labels: [{ p: [st[0][0], .08, st[0][1]], t: s => s.ms < .25 ? 'Stoma: collapsed and dry' : s.mem < .4 ? 'Stoma: guard cells gone limp' : 'Stoma: a breathing pore' }, { p: [-1.25, .2, 1.1], t: s => s.wax < .25 ? 'Wax: softened to a shiny film' : s.wax < .8 ? 'Wax crystals: slumping' : 'Wax crystals: shed water, scatter light' }, { p: [1.7, .1, .9], t: s => s.char > .3 ? 'Skin cells: carbonised' : s.mail > .2 ? 'Skin cells: browning' : s.mem < .4 ? 'Skin cells: deflated' : 'Skin cells: plump with water' }] };
+    labels: [{ p: [st[0][0], .08, st[0][1]], t: s => s.ms < .25 ? 'Stoma: collapsed and dry' : s.ice > .3 ? 'Stoma: frozen in place' : s.mem < .4 ? 'Stoma: guard cells gone limp' : 'Stoma: a breathing pore' }, { p: [-1.25, .2, 1.1], t: s => s.wax < .25 ? 'Wax: softened to a shiny film' : s.wax < .8 ? 'Wax crystals: slumping' : 'Wax crystals: shed water, scatter light' }, { p: [1.7, .1, .9], t: s => s.ice > .3 ? 'Skin cells: full of ice' : s.fz > .5 && s.ms < .1 ? 'Skin cells: hollow and dry' : s.char > .3 ? 'Skin cells: carbonised' : s.mail > .2 ? 'Skin cells: browning' : s.mem < .4 ? 'Skin cells: deflated' : 'Skin cells: plump with water' }] };
 }
 
 /* ---------- 4. cells ---------- */
@@ -231,19 +244,19 @@ function cells(lite) {
     vac.position.copy(nd).multiplyScalar(-.05); wall.renderOrder = 6; mem.renderOrder = 5; vac.renderOrder = 4; g.add(wall, mem, vac, nuc); scene.add(g); cs.push({ c, g, mem, vac, nuc, n0: nuc.position.clone() });
     for (let j = 0; j < 30; j++) { const y = 1 - (j + .5) / 15, a = j * GA + i, r = Math.sqrt(1 - y * y), d = new V(Math.cos(a) * r, y, Math.sin(a) * r).add(new V(rr(-.15, .15), rr(-.15, .15), rr(-.15, .15))).normalize(); if (d.dot(nd) > .93) continue; chl.push({ i, d, r: h.r(d) * .77, q: up(d, rnd() * 6), k: rnd(), p: new V(), s: new V(1, 1, 1), e: rnd(), c: new THREE.Color(.09, .3, .05).multiplyScalar(rr(.85, 1.2)) }); }
     for (const [d, hh, q] of h.nb) { const j = cen.indexOf(q); if (j < i || j >= N) continue; const t1 = new V(d.y, d.z, -d.x).cross(d).normalize(), t2 = new V().crossVectors(d, t1); for (let k = 0; k < 26; k++) { const a = k * GA, r = Math.sqrt(k / 26) * .5, o = d.clone().multiplyScalar(hh).addScaledVector(t1, Math.cos(a) * r).addScaledVector(t2, Math.sin(a) * r), l = o.length(); if (h.r(o.clone().normalize()) < l * .955) continue; glue.push({ p: c.clone().add(o), q: up(d), s: new V(1, 1, 1), e: rnd() }); } } }
-  const cg = new THREE.SphereGeometry(1, 16, 12); cg.scale(.082, .042, .072); const CH = inst(cg, mat('#fff', .4, { noise: 4, bump: '.1' }), chl); scene.add(CH);
+  const cg = new THREE.SphereGeometry(1, 16, 12); cg.scale(.082, .042, .072); const CH = inst(cg, mat('#fff', .4, { noise: 4, bump: '.1', frost: 0 }), chl); scene.add(CH);
   const uG = { value: 0 }, gm = new THREE.MeshPhysicalMaterial({ color: '#ff8a2a', roughness: .3, clearcoat: .6 }); gm.onBeforeCompile = s => { s.uniforms.uG = uG; s.vertexShader = 'attribute float aE;uniform float uG;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=position*(1.-smoothstep(aE*.8,aE*.8+.2,uG));'); }; const gg = new THREE.SphereGeometry(.026, 10, 8); gg.scale(1, .55, 1); const GL = inst(gg, gm, glue, false); scene.add(GL);
   const air = []; for (let i = 0; i < 34; i++) { const d = new V(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(), a = cen[Math.floor(rnd() * N)], b = cen.filter(q => q !== a && q.distanceTo(a) < S * 1.2)[i % 6] || cen[1]; air.push({ p: a.clone().lerp(b, .5).addScaledVector(d, .42), s: new V(1, 1, 1), w: rr(.07, .17), k: rnd() }); } const airM = glass('#ffffff', { a: .9, b: .12, p: 1.6 }), AI = inst(new THREE.SphereGeometry(1, 24, 16), airM, air, false); AI.renderOrder = 7; scene.add(AI);
-  const ice = []; for (let i = 0; i < 90; i++) { const d = new V(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(); ice.push({ p: new V(rr(-1.6, 1.6), rr(-1.6, 1.6), rr(-1.6, 1.6)), q: up(d), s: new V(1, 1, 1), w: rr(.4, 1.1) }); } const icg = new THREE.ConeGeometry(.06, 1, 6); const IC = inst(icg, glass('#c9ecff', { a: .8, b: .22, p: 1.4 }), ice, false); IC.renderOrder = 8; scene.add(IC);
+  const ice = []; for (let i = 0; i < 420; i++) { const d = new V(rr(-1, 1), rr(-1, 1), rr(-1, 1)).normalize(); ice.push({ p: new V(rr(-1.6, 1.6), rr(-1.6, 1.6), rr(-1.6, 1.6)), k: rnd(), q: up(d), s: new V(1, 1, 1), w: rr(.4, 1.1) }); ice[i].p.clampLength(0, 1.75); } const icg = new THREE.ConeGeometry(.06, 1, 6); const IC = inst(icg, glass('#c9ecff', { a: .8, b: .22, p: 1.4 }), ice, false); IC.renderOrder = 8; scene.add(IC);
   const P = particles(scene, 1.9, .11, 380), F = flames(scene, 3.4, 5.5, 0), cW = [new THREE.Color('#b9e08a'), new THREE.Color('#b9a24e'), new THREE.Color('#a8622a'), new THREE.Color('#1a1512')], tmp = new V(), cV = new THREE.Color();
-  return { scene, L, dof: .55, cam: [1.1, 1.3, 7.2], tgt: [0, 0, 0], min: 2.6, max: 9.5, update(e, s) { P({ ...e, boil: e.boil }); F(e.tech === 'fire' ? .35 : 0); const lost = 1 - s.mem, soft = 1 - s.pect, dry = U.uDry.value, t = U.uTime.value; uG.value = soft;
+  return { scene, L, dof: .55, cam: [1.1, 1.3, 7.2], tgt: [0, 0, 0], min: 2.6, max: 9.5, update(e, s) { P({ ...e, boil: e.boil }); F(e.tech === 'fire' ? .35 : 0); const lost = (1 - s.mem) * (1 - .75 * s.ice), soft = 1 - s.pect, dry = U.uDry.value, t = U.uTime.value; uG.value = soft;
       wallM.uniforms.uCr.value = .1 * lost + .26 * dry; wallM.uniforms.uC.value.copy(cW[0]).lerp(cW[1], (1 - s.chl) * .7).lerp(cW[2], s.mail).lerp(cW[3], s.char); wallM.uniforms.uA.value = .62 + s.char * .3 + s.mail * .15; wallM.uniforms.uB.value = .05 + s.char * .3 + s.mail * .12;
       memM.uniforms.uHole.value = lost * .72; memM.uniforms.uA.value = .5 * (1 - lost * .6); memM.uniforms.uCr.value = lost * .3; vacM.uniforms.uA.value = .5 * (1 - lost * .95); vacM.uniforms.uB.value = .1 * (1 - lost * .9); vacM.uniforms.uCr.value = lost * .5;
       const sep = soft * .12, sh = 1 - dry * .2 - e.squeeze * .14; GL.scale.setScalar((1 + sep) * sh); cs.forEach((c, i) => { c.g.position.copy(c.c).multiplyScalar((1 + sep) * sh); c.g.scale.setScalar(sh); c.g.rotation.set(Math.sin(t * .5 + i) * soft * .1, Math.sin(t * .4 + i * 2) * soft * .1, 0); c.mem.scale.setScalar(1 - lost * .24); c.vac.scale.setScalar(1 - lost * .35); c.nuc.position.copy(c.n0).multiplyScalar(1 - lost * .45); c.nuc.scale.setScalar(1 - lost * .3 - s.char * .3); }); nucM.color.set('#c77bd6').lerp(cW[2], cl(s.mail + (1 - s.chl) * .3)).lerp(cW[3], s.char);
       chl.forEach((c, i) => { const g = cs[c.i].g, dr = lost * (.18 + .42 * c.k); tmp.copy(c.d).multiplyScalar(c.r * (1 - dr) * sh); const w = .03 + .05 * e.heat; tmp.x += Math.sin(t * (1 + c.k) + i) * w; tmp.y += Math.sin(t * (1.2 + c.k) + i * 2) * w - lost * .12 * c.k; O.position.copy(g.position).add(tmp); O.quaternion.copy(c.q); O.scale.setScalar(1 + lost * .22 - dry * .3); O.scale.y *= 1 + lost * .5; O.updateMatrix(); CH.setMatrixAt(i, O.matrix); }); CH.instanceMatrix.needsUpdate = true;
       AI.visible = s.air > .02; air.forEach((a, i) => { const k = a.w * sm(a.k * .7, a.k * .7 + .3, s.air) * (1 + e.out * .9 - e.squeeze * .6) + 1e-4; O.position.copy(a.p).multiplyScalar(1 + sep); O.position.y += (1 - s.air) * a.k; O.quaternion.identity(); O.scale.setScalar(k); O.updateMatrix(); AI.setMatrixAt(i, O.matrix); }); AI.instanceMatrix.needsUpdate = true;
-      IC.visible = s.ice > .02; if (IC.visible) { ice.forEach((a, i) => { O.position.copy(a.p); O.quaternion.copy(a.q); O.scale.set(1, a.w, 1).multiplyScalar(s.ice); O.updateMatrix(); IC.setMatrixAt(i, O.matrix); }); IC.instanceMatrix.needsUpdate = true; } },
-    labels: [{ p: () => tmp.copy(cs[0].g.position).add(new V(.05, .5, .55)), t: s => s.mem < .35 ? 'Vacuole: juice leaking out' : s.mem < .85 ? 'Vacuole: membrane failing' : 'Vacuole: a full water tank' }, { p: () => O.position.setFromMatrixPosition(mtx(CH, 9)).clone(), t: s => s.char > .4 ? 'Chloroplast: carbonised' : s.chl < .6 ? 'Chloroplast: pigment gone olive' : s.mem < .4 ? 'Chloroplast: swollen, adrift' : 'Chloroplast: holds the green' }, { p: () => glue[40].p, t: s => s.pect < .4 ? 'Pectin glue: mostly dissolved' : s.pect < .85 ? 'Pectin glue: thinning' : 'Pectin glue: cells held tight' }] };
+      IC.visible = s.ice > .02; if (IC.visible) { const G = grain(s); IC.count = Math.round(420 - 350 * G); ice.forEach((a, i) => { O.position.copy(a.p); O.quaternion.copy(a.q); const z = sm(a.k * .6, a.k * .6 + .4, s.ice); O.scale.set(.5 + .9 * G, a.w * (.3 + 1.1 * G), .5 + .9 * G).multiplyScalar(z + 1e-4); O.updateMatrix(); IC.setMatrixAt(i, O.matrix); }); IC.instanceMatrix.needsUpdate = true; } },
+    labels: [{ p: () => tmp.copy(cs[0].g.position).add(new V(.05, .5, .55)), t: s => s.ice > .3 ? 'Vacuole: turning to ice' : s.fz > .5 && s.ms < .1 ? 'Empty space where ice used to be' : s.mem < .35 ? 'Vacuole: juice leaking out' : s.mem < .85 ? 'Vacuole: membrane failing' : 'Vacuole: a full water tank' }, { p: () => O.position.setFromMatrixPosition(mtx(CH, 9)).clone(), t: s => s.ice > .3 ? 'Chloroplast: green, on pause' : s.fz > .5 && s.ms < .1 ? 'Chloroplast: dry, still green' : s.char > .4 ? 'Chloroplast: carbonised' : s.chl < .6 ? 'Chloroplast: pigment gone olive' : s.mem < .4 ? 'Chloroplast: swollen, adrift' : 'Chloroplast: holds the green' }, { p: () => glue[40].p, t: s => s.pect < .4 ? 'Pectin glue: mostly dissolved' : s.pect < .85 ? 'Pectin glue: thinning' : 'Pectin glue: cells held tight' }] };
 }
 const _m = new THREE.Matrix4(), mtx = (x, i) => { x.getMatrixAt(i, _m); return _m; };
 

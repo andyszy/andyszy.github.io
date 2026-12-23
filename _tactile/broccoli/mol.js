@@ -245,6 +245,8 @@ class Water {
       for (let i = 0; i < n; i++) { const k = P[i].length(); if (k > Rw) F[i].addScaledVector(P[i], -6 * (k - Rw) / k); if (ice > .3) { d.subVectors(this.home[i], P[i]); F[i].addScaledVector(d, 9 * ice); }
         const g = Math.exp(-(ice > .3 ? 4 : 1.2) * h0), z = Math.sqrt(Ts * (1 - g * g)) * 1.9; Q[i].addScaledVector(F[i], h0).multiplyScalar(g); Q[i].x += z * gauss(); Q[i].y += z * gauss(); Q[i].z += z * gauss(); if (Q[i].length() > 14) Q[i].setLength(14); P[i].addScaledVector(Q[i], h0); }
     }
+    // sublimation: molecules at the edge of the ice leave one by one, without melting first
+    if (env.sub) for (let i = n - 14; i < n; i++) { const k = (t * .16 + (i * .618) % 1) % 1; P[i].copy(this.home[i]).multiplyScalar(1 + k * k * 1.5); Q[i].set(0, 0, 0); }
     const taken = new Uint8Array(n); this.links = 0; const cO = v.col.O, cH = v.col.H, a = new V(), dc = Water.dc;
     for (let i = 0; i < n; i++) { const near = []; for (let j = 0; j < n; j++) if (j !== i) { const r = P[i].distanceTo(P[j]); if (r < 3.9) near.push([r, j]); } near.sort((x, y) => x[0] - y[0]); const used = [];
       for (let k = 0; k < 2; k++) { const H = h[i][k]; let best = null, bs = -.2; for (const [r, j] of near.slice(0, 5)) { if (used.includes(j) || taken[j] > 1) continue; d.subVectors(P[j], P[i]).normalize(); const sc = d.dot(H) - r * .1; if (sc + .35 > bs) { bs = sc + .35; best = j; } }
