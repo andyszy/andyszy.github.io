@@ -4,8 +4,10 @@
     { "source": "/onion/", "destination": "https://onionmap-rose.vercel.app/" },
     { "source": "/cloudburst/", "destination": "https://cloudburst-map.vercel.app/" },
     { "source": "/broccoli/", "destination": "https://broccoli-cooking-lab.vercel.app/" },
+    { "source": "/subway/", "destination": "https://raindrop-subway.vercel.app/" },
     { "source": "/onion/:path*", "destination": "https://onionmap-rose.vercel.app/:path*" },
     { "source": "/cloudburst/:path*", "destination": "https://cloudburst-map.vercel.app/:path*" },
-    { "source": "/broccoli/:path*", "destination": "https://broccoli-cooking-lab.vercel.app/:path*" }
+    { "source": "/broccoli/:path*", "destination": "https://broccoli-cooking-lab.vercel.app/:path*" },
+    { "source": "/subway/:path*", "destination": "https://raindrop-subway.vercel.app/:path*" }
   ]
 }
