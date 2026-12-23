@@ -51,7 +51,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 #mtabs [aria-pressed=true]{background:var(--leaf);color:#12210f}
 #mol{display:grid;gap:12px}
 #eq{font-size:15px;color:var(--dim)}
-#act{width:100%;border-radius:14px;background:var(--ink);color:#12210f;font-size:16px;font-weight:700}
+#act,#swap{width:100%;border-radius:14px;background:var(--ink);color:#12210f;font-size:16px;font-weight:700}
 #key{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px}
 #key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(255,255,255,.55);margin-right:6px;vertical-align:-1px}
 #meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}
@@ -61,7 +61,7 @@ h1{font-size:34px;line-height:1.05;font-weight:700}
 .m s{display:block;height:100%;border-radius:3px;background:var(--c);width:0}
 #est{font-size:14px;line-height:1.3;color:var(--dim)}
 #dock{position:fixed;left:20px;right:20px;bottom:20px;background:var(--panel);border-radius:22px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px 22px;align-items:center}
-#tech{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+#tech{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px}
 #tech button{display:grid;justify-items:center;gap:3px;padding:7px 2px;border-radius:14px;font-size:14px;line-height:1.1;font-weight:500}
 #tech svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #tech [aria-pressed=true]{background:var(--ink);color:#12210f}
@@ -98,7 +98,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
  header{left:16px;top:12px;z-index:3}h1{font-size:24px}#verdict{font-size:15px;max-width:60vw}
  #zoom,#panel,#dock{position:relative;inset:auto;transform:none;width:auto;z-index:4;border-radius:0;background:#142417}
  #zoom{display:flex;overflow-x:auto;padding:8px 12px;gap:6px;position:sticky;top:52vh}#zoom button{flex:none;display:block;padding:4px 12px}#zoom i{display:none}
- #dock{padding:10px 14px}#panel{padding:14px 16px 28px}#tech{grid-template-columns:repeat(4,minmax(0,1fr))}#time{flex-wrap:wrap}#scrub{flex:1 1 100%;order:5}#time select{flex:1 1 40%;order:6}.r{grid-template-columns:84px minmax(0,1fr) 80px}
+ #dock{padding:10px 14px}#panel{padding:14px 16px 28px}#tech{grid-template-columns:repeat(5,minmax(0,1fr))}#time{flex-wrap:wrap}#scrub{flex:1 1 100%;order:5}#time select{flex:1 1 40%;order:6}.r{grid-template-columns:84px minmax(0,1fr) 80px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -114,12 +114,12 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
   <div class="r" id="pr" hidden><label for="pres">Pressure</label><input id="pres" type="range" min="0" max="1" step=".002"><output id="pout" for="pres"></output></div>
  </div>
  <div id="time"><button id="play">Pause</button><button id="lift" aria-pressed="false">Lift it out</button><button id="drop" aria-pressed="false" hidden>Drop it</button><button id="reset">New floret</button><span id="clock">0:00</span><input id="scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Rewind cooking time">
-  <select id="speed" aria-label="Simulation speed"><option value="1">Real time</option><option value="5">5× speed</option><option value="15" selected>15× speed</option><option value="60">60× speed</option><option value="300">300× speed</option><option value="3600">1 hour a second</option></select>
+  <select id="speed" aria-label="Simulation speed"><option value="1">Real time</option><option value="5">5× speed</option><option value="15" selected>15× speed</option><option value="60">60× speed</option><option value="300">300× speed</option><option value="1800">30 min a second</option><option value="3600">1 hour a second</option></select>
   <select id="preset" aria-label="Recipes to try"><option value="">Try a recipe</option></select></div>
 </section>
 <aside id="panel"><h2 id="ttl"></h2>
  <div id="mol" hidden><div id="mtabs" role="group" aria-label="Reaction"></div><p id="eq"></p></div>
- <p id="say"></p><button id="act" hidden>Play this reaction</button><div id="key" hidden></div>
+ <p id="say"></p><button id="act" hidden>Play this reaction</button><button id="swap" hidden></button><div id="key" hidden></div>
  <div id="meters"></div><p id="est">An illustrative model: times and percentages are estimates.</p></aside>
 <div id="load"><div><h2 style="font-size:34px;line-height:1.05">Growing a broccoli</h2><p id="lmsg">Loading the 3D engine</p></div></div>
 <script type="module">

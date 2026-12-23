@@ -20,6 +20,7 @@ export const TECH = {
   oil:   { name: 'Hot oil',       min: 90,  max: 220,  def: 180, h: .075, P: 1 },
   fire:  { name: 'Fire',          min: 350, max: 1100, def: 700, h: .02,  P: 1 },
   ln2:   { name: 'Liquid nitrogen', min: -196, max: -196, def: -196, h: .022, P: 1 },
+  cold:  { name: 'Home freezer',  min: -30, max: -5,  def: -18, h: .0009, P: 1 },
   high:  { name: 'High pressure', min: 5,   max: 135,  def: 120, h: .09,  P: 2,   p: [1.2, 6000] },
   low:   { name: 'Low pressure',  min: -40, max: 100,  def: 45,  h: .02,  P: .03, p: [.0008, .9] }
 };
@@ -36,7 +37,7 @@ export function step(s, tech, T, P, dt) {
   const K = TECH[tech], Tb = boil(P), Tm = mediumT(tech, T, P), wet = tech === 'water' || tech === 'high' || (tech === 'steam' && T <= 101);
   // heat in, and conduction to the middle
   const dry = 1 - s.ms, w0 = water(s); let h = K.h * (1 - .35 * Math.max(0, dry)), flux = 0;
-  if (tech === 'air' && T < 60) h *= .4; // still room air, no fan
+  if (tech === 'air' && T < 60) h = TECH.cold.h * 1.2; // still room air, no fan; a little dew on the cold floret adds heat
   if (tech === 'low' && P < .01) h *= .028; // hardly any gas left to carry heat, so freeze-drying takes about a day
   // a blanket of gas insulates warm broccoli in liquid nitrogen until the surface is below about -150 C
   if (tech === 'ln2') h *= 1 + 5 * clamp((-135 - s.Ts) / 25);
@@ -65,7 +66,7 @@ export function step(s, tech, T, P, dt) {
     }
   }
   if (tech === 'ln2') s.boiling = clamp(-flux / dt / 5);
-  if (tech === 'air') s.ms = Math.max(0, s.ms - 1.2e-4 * Math.min(1, psat(s.Ts)) * dt * 3);
+  if (tech === 'air') s.ms = Math.max(0, s.ms - 1.2e-4 * Math.min(1, psat(s.Ts)) * dt * (T < 60 ? .5 : 3));
   const mv = (s.mc - s.ms) * 6e-4 * dt * (1 - Math.max(s.is, s.ic)); s.ms += mv; s.mc -= mv * .5;
   // food tables put boiled, drained broccoli at about 111% of its raw weight
   if (wet) { const full = tech === 'steam' ? 1.02 : 1 + .13 * (1 - s.mem); s.ms += (full - s.ms) * .01 * dt; s.mc += (full - s.mc) * .004 * dt; }
