@@ -10,6 +10,7 @@
     { "source": "/cloudburst/:path*", "destination": "https://cloudburst-map.vercel.app/:path*" },
     { "source": "/broccoli/:path*", "destination": "https://broccoli-cooking-lab.vercel.app/:path*" },
     { "source": "/subway/:path*", "destination": "https://raindrop-subway.vercel.app/:path*" },
+    { "source": "/born-here/:path*/", "destination": "https://born-here.vercel.app/:path*/" },
     { "source": "/born-here/:path*", "destination": "https://born-here.vercel.app/:path*" }
   ]
 }
