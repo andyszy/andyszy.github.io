@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign Maker · Tactile Earth</title>
+  <meta name="description" content="Put your street on a sign from San Francisco, Paris, Tokyo and nine more places. Save your sign as a PNG.">
+  <script type="module" crossorigin src="./assets/index-DIuByrXJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ca3rEn7d.css">
+</head>
+<body>
+  <header>
+    <a href="https://tactile.earth/">← tactile.earth</a>
+    <h1>Sign Maker</h1>
+    <button id="sample">Try a sample</button>
+  </header>
+  <main>
+    <div class="sky">
+      <canvas hidden></canvas>
+      <p role="alert"></p>
+    </div>
+    <div class="controls">
+      <div class="fields">
+        <label>Street name<input id="street" maxlength="60" autocomplete="off" placeholder="Enter a street name"></label>
+        <label hidden><span></span><input id="detail" autocomplete="off"></label>
+        <button id="save" disabled>↓ Download PNG</button>
+      </div>
+      <fieldset>
+        <legend>Sign style</legend>
+        <div id="styles"></div>
+      </fieldset>
+      <footer>Made with <a href="./LICENSE">sheetmetalsigns</a></footer>
+    </div>
+  </main>
+</body>
+</html>
