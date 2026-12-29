@@ -3,16 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign Maker · Tactile Earth</title>
-  <meta name="description" content="See your street on signs from around the world. Pick a favorite and download a PNG.">
-  <script type="module" crossorigin src="./assets/index-ilPXigGw.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-NwPBv9sJ.css">
+  <title>Street Sign Maker – Free PNG Generator | Tactile Earth</title>
+  <meta name="description" content="Make a custom street name sign in the style of London, Tokyo, Oakland and more. Compare city lettering, edit your street name and download a free transparent PNG.">
+  <link rel="canonical" href="https://tactile.earth/signs/">
+  <link rel="alternate" type="application/json" title="Street sign catalog" href="./catalog.json">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Street Sign Maker · Tactile Earth">
+  <meta property="og:description" content="Type one street name, compare designs from around the world and download a transparent PNG.">
+  <meta property="og:url" content="https://tactile.earth/signs/">
+  <meta property="og:image" content="https://tactile.earth/signs/street-signs.png">
+  <meta property="og:image:alt" content="Street signs from London, Tokyo, Oakland, Stanford, Paris and New York">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Street Sign Maker",
+      "url": "https://tactile.earth/signs/",
+      "description": "Design a city-style street name sign and download a transparent PNG.",
+      "image": "https://tactile.earth/signs/street-signs.png",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and Canvas",
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" },
+      "isBasedOn": {
+        "@type": "SoftwareSourceCode",
+        "name": "sheetmetalsigns",
+        "codeRepository": "https://github.com/andyszy/sheetmetalsigns",
+        "programmingLanguage": "TypeScript",
+        "license": "https://github.com/andyszy/sheetmetalsigns/blob/main/LICENSE"
+      }
+    }
+  </script>
+  <script type="module" crossorigin src="./assets/index-D709wdLG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CJeWxO_U.css">
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <header>
     <a href="https://tactile.earth/">← tactile.earth</a>
-    <h1>Sign Maker</h1>
+    <h1>Street Sign Maker</h1>
     <button id="sample">Try a sample</button>
   </header>
   <main>
@@ -39,7 +69,178 @@
         <p id="warning" role="status"></p>
         <div id="styles"></div>
       </fieldset>
-      <footer>Made with <a href="https://github.com/andyszy/sheetmetalsigns">sheetmetalsigns</a> · <a href="./LICENSE">License</a></footer>
+      <details class="guide">
+        <summary>Browse 136 street sign designs and 301 examples</summary>
+        <p>Choose a city, type your street name and download a free transparent PNG. Clear the name to restore local examples. Some cities share a design. These illustrations are not official road signs.</p>
+        <ul id="directory"><li><a href="#adelaide">Adelaide</a></li>
+<li><a href="#ahmedabad">Ahmedabad · અમદાવાદ</a></li>
+<li><a href="#alexandria">Alexandria · الإسكندرية</a></li>
+<li><a href="#amsterdam">Amsterdam</a></li>
+<li><a href="#athens">Athens</a></li>
+<li><a href="#auckland">Auckland</a></li>
+<li><a href="#bandung">Bandung</a></li>
+<li><a href="#bangkok">Bangkok</a></li>
+<li><a href="#barcelona">Barcelona</a></li>
+<li><a href="#san-jose">Bay Area · Overhead</a></li>
+<li><a href="#beijing">Beijing · 北京</a></li>
+<li><a href="#belo-horizonte">Belo Horizonte</a></li>
+<li><a href="#bengaluru">Bengaluru</a></li>
+<li><a href="#berkeley">Berkeley</a></li>
+<li><a href="#berlin">Berlin</a></li>
+<li><a href="#beverly-hills">Beverly Hills</a></li>
+<li><a href="#birmingham">Birmingham</a></li>
+<li><a href="#bogota">Bogotá</a></li>
+<li><a href="#boston">Boston</a></li>
+<li><a href="#brasilia">Brasília</a></li>
+<li><a href="#brisbane">Brisbane</a></li>
+<li><a href="#brussels">Brussels</a></li>
+<li><a href="#budapest">Budapest</a></li>
+<li><a href="#buenos-aires">Buenos Aires</a></li>
+<li><a href="#busan">Busan · 부산</a></li>
+<li><a href="#cairo">Cairo</a></li>
+<li><a href="#calgary">Calgary</a></li>
+<li><a href="#cape-town">Cape Town</a></li>
+<li><a href="#chennai">Chennai</a></li>
+<li><a href="#chicago">Chicago</a></li>
+<li><a href="#beijing">China · 中国</a></li>
+<li><a href="#chongqing">Chongqing · 重庆</a></li>
+<li><a href="#christchurch">Christchurch</a></li>
+<li><a href="#sydney">City of Sydney Council</a></li>
+<li><a href="#copenhagen">Copenhagen</a></li>
+<li><a href="#daegu">Daegu · 대구</a></li>
+<li><a href="#daejeon">Daejeon · 대전</a></li>
+<li><a href="#dar-es-salaam">Dar es Salaam</a></li>
+<li><a href="#dhaka">Dhaka</a></li>
+<li><a href="#dubai">Dubai</a></li>
+<li><a href="#dubai-zaabeel">Dubai · Zaa’beel 1 rollout</a></li>
+<li><a href="#dublin">Dublin</a></li>
+<li><a href="#edinburgh">Edinburgh</a></li>
+<li><a href="#edmonton">Edmonton</a></li>
+<li><a href="#florence">Florence</a></li>
+<li><a href="#fortaleza">Fortaleza</a></li>
+<li><a href="#fukuoka-tenjin">Fukuoka · Tenjin 2006</a></li>
+<li><a href="#fukuoka">Fukuoka · 福岡</a></li>
+<li><a href="#gimpo">Gimpo · 김포</a></li>
+<li><a href="#glasgow">Glasgow</a></li>
+<li><a href="#guangzhou">Guangzhou</a></li>
+<li><a href="#gwangju">Gwangju · 광주</a></li>
+<li><a href="#hajipur">Hajipur · हाजीपुर</a></li>
+<li><a href="#hamilton-nz">Hamilton, NZ</a></li>
+<li><a href="#hangzhou">Hangzhou · 杭州</a></li>
+<li><a href="#havana">Havana</a></li>
+<li><a href="#helsinki">Helsinki</a></li>
+<li><a href="#los-angeles-historic">Historic LA</a></li>
+<li><a href="#ho-chi-minh-city">Ho Chi Minh City · Hồ Chí Minh</a></li>
+<li><a href="#hong-kong">Hong Kong</a></li>
+<li><a href="#honolulu">Honolulu</a></li>
+<li><a href="#honolulu-chinatown">Honolulu Chinatown</a></li>
+<li><a href="#houston">Houston</a></li>
+<li><a href="#hyderabad">Hyderabad</a></li>
+<li><a href="#incheon">Incheon · 인천</a></li>
+<li><a href="#ahmedabad">India · Bilingual blue</a></li>
+<li><a href="#istanbul">Istanbul</a></li>
+<li><a href="#jakarta">Jakarta</a></li>
+<li><a href="#japan">Japan · 日本 (119-B)</a></li>
+<li><a href="#jerusalem">Jerusalem</a></li>
+<li><a href="#johannesburg">Johannesburg</a></li>
+<li><a href="#karachi">Karachi</a></li>
+<li><a href="#kinshasa">Kinshasa</a></li>
+<li><a href="#kolkata">Kolkata</a></li>
+<li><a href="#kuala-lumpur">Kuala Lumpur</a></li>
+<li><a href="#lagos">Lagos</a></li>
+<li><a href="#lahore">Lahore</a></li>
+<li><a href="#leeds">Leeds</a></li>
+<li><a href="#lima">Lima · Historic centre</a></li>
+<li><a href="#lisbon">Lisbon</a></li>
+<li><a href="#liverpool">Liverpool</a></li>
+<li><a href="#london">London · Westminster</a></li>
+<li><a href="#london-banglatown">London Banglatown</a></li>
+<li><a href="#london-chinatown">London Chinatown</a></li>
+<li><a href="#los-angeles">Los Angeles</a></li>
+<li><a href="#los-angeles-chinatown">Los Angeles Chinatown</a></li>
+<li><a href="#luanda">Luanda · Cazenga</a></li>
+<li><a href="#macau">Macao</a></li>
+<li><a href="#madrid">Madrid</a></li>
+<li><a href="#manchester">Manchester</a></li>
+<li><a href="#manila">Manila</a></li>
+<li><a href="#melbourne">Melbourne</a></li>
+<li><a href="#melrose">Melrose, MA</a></li>
+<li><a href="#mexico-city">Mexico City</a></li>
+<li><a href="#miami-beach">Miami Beach</a></li>
+<li><a href="#montreal">Montréal</a></li>
+<li><a href="#moscow">Moscow</a></li>
+<li><a href="#mountain-view">Mountain View</a></li>
+<li><a href="#mumbai">Mumbai · Bombay</a></li>
+<li><a href="#nagoya">Nagoya · 名古屋</a></li>
+<li><a href="#new-delhi">New Delhi</a></li>
+<li><a href="#new-orleans">New Orleans</a></li>
+<li><a href="#new-york">New York</a></li>
+<li><a href="#new-york-chinatown">New York Chinatown</a></li>
+<li><a href="#north-andover">North Andover, MA</a></li>
+<li><a href="#oakland">Oakland</a></li>
+<li><a href="#osaka">Osaka · 大阪</a></li>
+<li><a href="#ottawa">Ottawa</a></li>
+<li><a href="#palo-alto">Palo Alto</a></li>
+<li><a href="#palo-alto-overhead">Palo Alto overhead</a></li>
+<li><a href="#paris">Paris</a></li>
+<li><a href="#perth">Perth</a></li>
+<li><a href="#philadelphia">Philadelphia</a></li>
+<li><a href="#phoenix">Phoenix</a></li>
+<li><a href="#generic">Plain street signs</a></li>
+<li><a href="#portland">Portland</a></li>
+<li><a href="#prague">Prague</a></li>
+<li><a href="#massachusetts-maroon">Reading, MA</a></li>
+<li><a href="#redwood-city">Redwood City</a></li>
+<li><a href="#rio-de-janeiro">Rio de Janeiro</a></li>
+<li><a href="#rio-corner">Rio de Janeiro · Wall plaque</a></li>
+<li><a href="#riyadh">Riyadh · الرياض</a></li>
+<li><a href="#rome">Rome</a></li>
+<li><a href="#salvador">Salvador</a></li>
+<li><a href="#san-francisco">San Francisco</a></li>
+<li><a href="#san-francisco-chinatown">San Francisco Chinatown</a></li>
+<li><a href="#san-jose">San José</a></li>
+<li><a href="#san-juan">San Juan</a></li>
+<li><a href="#santa-fe">Santa Fe</a></li>
+<li><a href="#sao-paulo">São Paulo</a></li>
+<li><a href="#sapporo">Sapporo · 札幌</a></li>
+<li><a href="#massachusetts-red">Saugus, MA</a></li>
+<li><a href="#savannah">Savannah</a></li>
+<li><a href="#seattle">Seattle</a></li>
+<li><a href="#seoul">Seoul · 서울</a></li>
+<li><a href="#shanghai">Shanghai</a></li>
+<li><a href="#sheffield">Sheffield</a></li>
+<li><a href="#shenzhen">Shenzhen · 深圳</a></li>
+<li><a href="#singapore">Singapore</a></li>
+<li><a href="#cape-town">South Africa</a></li>
+<li><a href="#korea">South Korea · 대한민국</a></li>
+<li><a href="#stanford">Stanford University</a></li>
+<li><a href="#stockholm">Stockholm</a></li>
+<li><a href="#suzhou">Suzhou · 苏州</a></li>
+<li><a href="#szczecin">Szczecin</a></li>
+<li><a href="#taipei">Taipei</a></li>
+<li><a href="#tauranga">Tauranga</a></li>
+<li><a href="#tehran">Tehran · تهران</a></li>
+<li><a href="#tianjin">Tianjin · 天津</a></li>
+<li><a href="#tokyo">Tokyo</a></li>
+<li><a href="#toronto">Toronto</a></li>
+<li><a href="#toronto-legacy">Toronto · Legacy</a></li>
+<li><a href="#toronto-koreatown">Toronto Koreatown</a></li>
+<li><a href="#vancouver">Vancouver</a></li>
+<li><a href="#vancouver-chinatown">Vancouver Chinatown</a></li>
+<li><a href="#venice">Venice</a></li>
+<li><a href="#vienna">Vienna</a></li>
+<li><a href="#waikiki">Waikīkī</a></li>
+<li><a href="#warsaw">Warsaw · Warszawa</a></li>
+<li><a href="#washington-dc">Washington, DC</a></li>
+<li><a href="#wellington">Wellington</a></li>
+<li><a href="#wuhan">Wuhan · 武汉</a></li>
+<li><a href="#yokohama">Yokohama · 横浜</a></li>
+<li><a href="#zurich">Zürich</a></li></ul>
+      </details>
+      <footer>
+        <a href="https://github.com/andyszy/sheetmetalsigns">Open-source TypeScript street sign library for SVG and Canvas</a>
+        · <a href="./catalog.json">JSON catalog</a> · <a href="./llms.txt">Agent guide</a> · <a href="./LICENSE">License</a>
+      </footer>
     </div>
   </main>
 </body>

@@ -1,0 +1,2820 @@
+{
+  "styles": [
+    {
+      "id": "san-francisco",
+      "label": "San Francisco",
+      "url": "https://tactile.earth/signs/#san-francisco",
+      "examples": [
+        {
+          "sign": {
+            "name": "Lombard Street",
+            "block": 1000,
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Leavenworth Street",
+            "block": 2300,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Hyde Street",
+            "block": 2100,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "19th Avenue"
+          }
+        },
+        {
+          "sign": {
+            "name": "Mason Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Geary Boulevard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-york",
+      "label": "New York",
+      "url": "https://tactile.earth/signs/#new-york",
+      "examples": [
+        {
+          "sign": {
+            "name": "West 43rd Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Broadway"
+          }
+        },
+        {
+          "sign": {
+            "name": "Lexington Avenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "los-angeles",
+      "label": "Los Angeles",
+      "url": "https://tactile.earth/signs/#los-angeles",
+      "examples": [
+        {
+          "sign": {
+            "name": "Hollywood Boulevard",
+            "block": 6700,
+            "suffixDirection": "W"
+          }
+        },
+        {
+          "sign": {
+            "name": "Sepulveda Boulevard",
+            "block": 1100,
+            "suffixDirection": "S",
+            "outer": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Figueroa Street",
+            "block": 800,
+            "suffixDirection": "S"
+          }
+        }
+      ]
+    },
+    {
+      "id": "los-angeles-historic",
+      "label": "Historic LA",
+      "url": "https://tactile.earth/signs/#los-angeles-historic",
+      "examples": [
+        {
+          "sign": {
+            "name": "Melrose Avenue",
+            "block": 7600,
+            "suffixDirection": "W"
+          }
+        },
+        {
+          "sign": {
+            "name": "Nordhoff Street",
+            "block": 18000,
+            "suffixDirection": "W",
+            "outer": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "label": "London · Westminster",
+      "url": "https://tactile.earth/signs/#london",
+      "examples": [
+        {
+          "sign": {
+            "name": "Oxford Street",
+            "district": "W1"
+          }
+        },
+        {
+          "sign": {
+            "name": "Pall Mall",
+            "district": "SW1"
+          }
+        },
+        {
+          "sign": {
+            "name": "Charing Cross Road",
+            "district": "WC2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-orleans",
+      "label": "New Orleans",
+      "url": "https://tactile.earth/signs/#new-orleans",
+      "examples": [
+        {
+          "sign": {
+            "name": "St Ann Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Chartres Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Bourbon Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "birmingham",
+      "label": "Birmingham",
+      "url": "https://tactile.earth/signs/#birmingham",
+      "examples": [
+        {
+          "sign": {
+            "name": "Livery Street",
+            "district": 3
+          }
+        },
+        {
+          "sign": {
+            "name": "George Road",
+            "district": 15
+          }
+        }
+      ]
+    },
+    {
+      "id": "manchester",
+      "label": "Manchester",
+      "url": "https://tactile.earth/signs/#manchester",
+      "examples": [
+        {
+          "sign": {
+            "name": "Balloon Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Deansgate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glasgow",
+      "label": "Glasgow",
+      "url": "https://tactile.earth/signs/#glasgow",
+      "examples": [
+        {
+          "sign": {
+            "name": "Hope Street",
+            "district": "City Centre"
+          }
+        },
+        {
+          "sign": {
+            "name": "Byres Road",
+            "district": "Hillhead"
+          }
+        }
+      ]
+    },
+    {
+      "id": "leeds",
+      "label": "Leeds",
+      "url": "https://tactile.earth/signs/#leeds",
+      "examples": [
+        {
+          "sign": {
+            "name": "Commercial Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Bishopgate Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sheffield",
+      "label": "Sheffield",
+      "url": "https://tactile.earth/signs/#sheffield",
+      "examples": [
+        {
+          "sign": {
+            "name": "Barker’s Pool"
+          }
+        },
+        {
+          "sign": {
+            "name": "Fargate"
+          }
+        }
+      ]
+    },
+    {
+      "id": "korea",
+      "label": "South Korea · 대한민국",
+      "url": "https://tactile.earth/signs/#korea",
+      "examples": [
+        {
+          "city": "Gimpo · 김포",
+          "url": "https://tactile.earth/signs/#gimpo",
+          "sign": {
+            "name": "풍무로69번길",
+            "name2": "Pungmu-ro 69beon-gil",
+            "range": {
+              "from": 86,
+              "to": 1
+            }
+          }
+        },
+        {
+          "city": "Busan · 부산",
+          "url": "https://tactile.earth/signs/#busan",
+          "sign": {
+            "name": "중앙대로",
+            "name2": "Jungang-daero"
+          }
+        },
+        {
+          "city": "Incheon · 인천",
+          "url": "https://tactile.earth/signs/#incheon",
+          "sign": {
+            "name": "정각로",
+            "name2": "Jeonggak-ro",
+            "outer": "right"
+          }
+        },
+        {
+          "city": "Daegu · 대구",
+          "url": "https://tactile.earth/signs/#daegu",
+          "sign": {
+            "name": "동성로",
+            "name2": "Dongseong-ro"
+          }
+        },
+        {
+          "city": "Daejeon · 대전",
+          "url": "https://tactile.earth/signs/#daejeon",
+          "sign": {
+            "name": "둔산로",
+            "name2": "Dunsan-ro",
+            "outer": "right"
+          }
+        },
+        {
+          "city": "Gwangju · 광주",
+          "url": "https://tactile.earth/signs/#gwangju",
+          "sign": {
+            "name": "내방로",
+            "name2": "Naebang-ro"
+          }
+        },
+        {
+          "city": "Seoul · 서울",
+          "url": "https://tactile.earth/signs/#seoul",
+          "sign": {
+            "name": "세종대로",
+            "name2": "Sejong-daero",
+            "outer": "right"
+          }
+        },
+        {
+          "city": "Seoul · 서울",
+          "url": "https://tactile.earth/signs/#seoul-2",
+          "sign": {
+            "name": "올림픽로35가길",
+            "name2": "Olympic-ro 35ga-gil"
+          }
+        }
+      ]
+    },
+    {
+      "id": "paris",
+      "label": "Paris",
+      "url": "https://tactile.earth/signs/#paris",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rue de Rivoli",
+            "district": 4
+          }
+        },
+        {
+          "sign": {
+            "name": "Rue du Bac"
+          }
+        },
+        {
+          "sign": {
+            "name": "Avenue des Champs-Élysées",
+            "district": 8
+          }
+        }
+      ]
+    },
+    {
+      "id": "berlin",
+      "label": "Berlin",
+      "url": "https://tactile.earth/signs/#berlin",
+      "examples": [
+        {
+          "sign": {
+            "name": "Lüderitzstraße"
+          }
+        },
+        {
+          "sign": {
+            "name": "Unter den Linden"
+          }
+        },
+        {
+          "sign": {
+            "name": "Kurfürstendamm"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tokyo",
+      "label": "Tokyo",
+      "url": "https://tactile.earth/signs/#tokyo",
+      "examples": [
+        {
+          "sign": {
+            "name": "永代通り",
+            "name2": "Eitai-dori Ave."
+          }
+        },
+        {
+          "sign": {
+            "name": "青山通り",
+            "name2": "Aoyama-dori Ave.",
+            "outer": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "明治通り",
+            "name2": "Meiji-dori Ave."
+          }
+        }
+      ]
+    },
+    {
+      "id": "japan",
+      "label": "Japan · 日本 (119-B)",
+      "url": "https://tactile.earth/signs/#japan",
+      "examples": [
+        {
+          "city": "Yokohama · 横浜",
+          "url": "https://tactile.earth/signs/#yokohama",
+          "sign": {
+            "name": "日本大通り",
+            "name2": "Nihon-ōdōri"
+          }
+        },
+        {
+          "city": "Yokohama · 横浜",
+          "url": "https://tactile.earth/signs/#yokohama-2",
+          "sign": {
+            "name": "馬車道",
+            "name2": "Bashamichi"
+          }
+        },
+        {
+          "city": "Osaka · 大阪",
+          "url": "https://tactile.earth/signs/#osaka",
+          "sign": {
+            "name": "御堂筋",
+            "name2": "Midōsuji"
+          }
+        },
+        {
+          "city": "Osaka · 大阪",
+          "url": "https://tactile.earth/signs/#osaka-2",
+          "sign": {
+            "name": "中央大通",
+            "name2": "Chūō-ōdōri"
+          }
+        },
+        {
+          "city": "Nagoya · 名古屋",
+          "url": "https://tactile.earth/signs/#nagoya",
+          "sign": {
+            "name": "空港線",
+            "name2": "Kūkō-sen"
+          }
+        },
+        {
+          "city": "Nagoya · 名古屋",
+          "url": "https://tactile.earth/signs/#nagoya-2",
+          "sign": {
+            "name": "瓦通",
+            "name2": "Kawara-dōri"
+          }
+        },
+        {
+          "city": "Sapporo · 札幌",
+          "url": "https://tactile.earth/signs/#sapporo",
+          "sign": {
+            "name": "手稲駅西通",
+            "name2": "Teine-eki-nishi-dōri"
+          }
+        },
+        {
+          "city": "Sapporo · 札幌",
+          "url": "https://tactile.earth/signs/#sapporo-2",
+          "sign": {
+            "name": "樽川通",
+            "name2": "Tarukawa-dōri"
+          }
+        },
+        {
+          "city": "Fukuoka · 福岡",
+          "url": "https://tactile.earth/signs/#fukuoka",
+          "sign": {
+            "name": "国体道路",
+            "name2": "Kokutai Dōro"
+          }
+        },
+        {
+          "city": "Fukuoka · 福岡",
+          "url": "https://tactile.earth/signs/#fukuoka-2",
+          "sign": {
+            "name": "明治通り",
+            "name2": "Meiji-dōri"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fukuoka-tenjin",
+      "label": "Fukuoka · Tenjin 2006",
+      "url": "https://tactile.earth/signs/#fukuoka-tenjin",
+      "examples": [
+        {
+          "sign": {
+            "name": "雁林町通り",
+            "name2": "Ganrinnocho-dori",
+            "block": "#0"
+          }
+        },
+        {
+          "sign": {
+            "name": "大名紺屋町通り",
+            "name2": "Daimyo Koyamachi-dori",
+            "block": "#16"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hong-kong",
+      "label": "Hong Kong",
+      "url": "https://tactile.earth/signs/#hong-kong",
+      "examples": [
+        {
+          "sign": {
+            "name": "Hing Wah Street",
+            "name2": "興華街"
+          }
+        },
+        {
+          "sign": {
+            "name": "Queen’s Road Central",
+            "name2": "皇后大道中",
+            "outer": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Nathan Road",
+            "name2": "彌敦道"
+          }
+        }
+      ]
+    },
+    {
+      "id": "honolulu",
+      "label": "Honolulu",
+      "url": "https://tactile.earth/signs/#honolulu",
+      "examples": [
+        {
+          "sign": {
+            "name": "King Street",
+            "block": 500,
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Nuʻuanu Avenue",
+            "block": 1200,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Kapiʻolani Boulevard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "waikiki",
+      "label": "Waikīkī",
+      "url": "https://tactile.earth/signs/#waikiki",
+      "examples": [
+        {
+          "sign": {
+            "name": "ʻŌhua Avenue",
+            "block": 200,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Kalākaua Avenue",
+            "block": 2440,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Kūhiō Avenue",
+            "block": 2300,
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Ala Wai Boulevard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chicago",
+      "label": "Chicago",
+      "url": "https://tactile.earth/signs/#chicago",
+      "examples": [
+        {
+          "sign": {
+            "name": "North Michigan Avenue"
+          }
+        },
+        {
+          "sign": {
+            "name": "West Lake Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "South Lake Shore Drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "warsaw",
+      "label": "Warsaw · Warszawa",
+      "url": "https://tactile.earth/signs/#warsaw",
+      "examples": [
+        {
+          "sign": {
+            "name": "Marszałkowska",
+            "range": {
+              "from": 105,
+              "to": 107
+            },
+            "district": "Śródmieście Północne"
+          }
+        },
+        {
+          "sign": {
+            "name": "Aleje Jerozolimskie",
+            "range": {
+              "from": 54,
+              "to": 50
+            },
+            "district": "Śródmieście Północne"
+          }
+        },
+        {
+          "sign": {
+            "name": "Ulica VIII Poprzeczna",
+            "range": {
+              "from": 6,
+              "to": 4
+            },
+            "district": "Anin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "szczecin",
+      "label": "Szczecin",
+      "url": "https://tactile.earth/signs/#szczecin",
+      "examples": [
+        {
+          "sign": {
+            "name": "Lipowa",
+            "district": "Golęcino-Gocław",
+            "range": {
+              "from": 8,
+              "to": 4
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Szkolna",
+            "district": "Golęcino-Gocław"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lisbon",
+      "label": "Lisbon",
+      "url": "https://tactile.earth/signs/#lisbon",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rua Augusta"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua da Prata"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "label": "Rome",
+      "url": "https://tactile.earth/signs/#rome",
+      "examples": [
+        {
+          "sign": {
+            "name": "Via del Corso"
+          }
+        },
+        {
+          "sign": {
+            "name": "Piazza Navona"
+          }
+        }
+      ]
+    },
+    {
+      "id": "venice",
+      "label": "Venice",
+      "url": "https://tactile.earth/signs/#venice",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle Larga"
+          }
+        },
+        {
+          "sign": {
+            "name": "Ponte de Rialto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "florence",
+      "label": "Florence",
+      "url": "https://tactile.earth/signs/#florence",
+      "examples": [
+        {
+          "sign": {
+            "name": "Via dei Calzaiuoli"
+          }
+        },
+        {
+          "sign": {
+            "name": "Ponte Vecchio"
+          }
+        }
+      ]
+    },
+    {
+      "id": "madrid",
+      "label": "Madrid",
+      "url": "https://tactile.earth/signs/#madrid",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle del Sol"
+          }
+        },
+        {
+          "sign": {
+            "name": "Gran Vía"
+          }
+        }
+      ]
+    },
+    {
+      "id": "barcelona",
+      "label": "Barcelona",
+      "url": "https://tactile.earth/signs/#barcelona",
+      "examples": [
+        {
+          "sign": {
+            "name": "Plaça de Catalunya"
+          }
+        },
+        {
+          "sign": {
+            "name": "Carrer de Mallorca"
+          }
+        },
+        {
+          "sign": {
+            "name": "La Rambla"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amsterdam",
+      "label": "Amsterdam",
+      "url": "https://tactile.earth/signs/#amsterdam",
+      "examples": [
+        {
+          "sign": {
+            "name": "Prinsengracht"
+          }
+        },
+        {
+          "sign": {
+            "name": "Damrak"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vienna",
+      "label": "Vienna",
+      "url": "https://tactile.earth/signs/#vienna",
+      "examples": [
+        {
+          "sign": {
+            "name": "Graben",
+            "district": "1"
+          }
+        },
+        {
+          "sign": {
+            "name": "Ringstraße"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prague",
+      "label": "Prague",
+      "url": "https://tactile.earth/signs/#prague",
+      "examples": [
+        {
+          "sign": {
+            "name": "Karlova",
+            "district": "Praha 1"
+          }
+        },
+        {
+          "sign": {
+            "name": "Nerudova"
+          }
+        }
+      ]
+    },
+    {
+      "id": "budapest",
+      "label": "Budapest",
+      "url": "https://tactile.earth/signs/#budapest",
+      "examples": [
+        {
+          "sign": {
+            "name": "Váci utca",
+            "district": "V"
+          }
+        },
+        {
+          "sign": {
+            "name": "Andrássy út"
+          }
+        }
+      ]
+    },
+    {
+      "id": "copenhagen",
+      "label": "Copenhagen",
+      "url": "https://tactile.earth/signs/#copenhagen",
+      "examples": [
+        {
+          "sign": {
+            "name": "Nyhavn"
+          }
+        },
+        {
+          "sign": {
+            "name": "Nørrebrogade"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stockholm",
+      "label": "Stockholm",
+      "url": "https://tactile.earth/signs/#stockholm",
+      "examples": [
+        {
+          "sign": {
+            "name": "Drottninggatan",
+            "block": "1–15"
+          }
+        },
+        {
+          "sign": {
+            "name": "Storgatan"
+          }
+        }
+      ]
+    },
+    {
+      "id": "helsinki",
+      "label": "Helsinki",
+      "url": "https://tactile.earth/signs/#helsinki",
+      "examples": [
+        {
+          "sign": {
+            "name": "Kauppatori",
+            "name2": "Salutorget"
+          }
+        },
+        {
+          "sign": {
+            "name": "Esplanadi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brussels",
+      "label": "Brussels",
+      "url": "https://tactile.earth/signs/#brussels",
+      "examples": [
+        {
+          "sign": {
+            "name": "Grand-Place",
+            "name2": "Grote Markt"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rue Royale",
+            "name2": "Koningsstraat"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dublin",
+      "label": "Dublin",
+      "url": "https://tactile.earth/signs/#dublin",
+      "examples": [
+        {
+          "sign": {
+            "name": "Sráid na Life",
+            "name2": "Liffey Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Grafton Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edinburgh",
+      "label": "Edinburgh",
+      "url": "https://tactile.earth/signs/#edinburgh",
+      "examples": [
+        {
+          "sign": {
+            "name": "Princes Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Royal Mile"
+          }
+        }
+      ]
+    },
+    {
+      "id": "liverpool",
+      "label": "Liverpool",
+      "url": "https://tactile.earth/signs/#liverpool",
+      "examples": [
+        {
+          "sign": {
+            "name": "Penny Lane",
+            "district": "L18"
+          }
+        },
+        {
+          "sign": {
+            "name": "Mathew Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "athens",
+      "label": "Athens",
+      "url": "https://tactile.earth/signs/#athens",
+      "examples": [
+        {
+          "sign": {
+            "name": "Ερμού",
+            "name2": "Ermou"
+          }
+        },
+        {
+          "sign": {
+            "name": "Athinas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "istanbul",
+      "label": "Istanbul",
+      "url": "https://tactile.earth/signs/#istanbul",
+      "examples": [
+        {
+          "sign": {
+            "name": "İstiklal Caddesi",
+            "district": "Beyoğlu"
+          }
+        },
+        {
+          "sign": {
+            "name": "Bağdat Caddesi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "zurich",
+      "label": "Zürich",
+      "url": "https://tactile.earth/signs/#zurich",
+      "examples": [
+        {
+          "sign": {
+            "name": "Bahnhofstrasse"
+          }
+        },
+        {
+          "sign": {
+            "name": "Limmatquai"
+          }
+        }
+      ]
+    },
+    {
+      "id": "moscow",
+      "label": "Moscow",
+      "url": "https://tactile.earth/signs/#moscow",
+      "examples": [
+        {
+          "sign": {
+            "name": "Тверская улица",
+            "name2": "Tverskaya ulitsa",
+            "block": 13
+          }
+        },
+        {
+          "sign": {
+            "name": "Улица Арбат",
+            "block": 53
+          }
+        }
+      ]
+    },
+    {
+      "id": "houston",
+      "label": "Houston",
+      "url": "https://tactile.earth/signs/#houston",
+      "examples": [
+        {
+          "sign": {
+            "name": "Westheimer Road",
+            "block": 5000
+          }
+        },
+        {
+          "sign": {
+            "name": "Main Street",
+            "block": 900
+          }
+        }
+      ]
+    },
+    {
+      "id": "phoenix",
+      "label": "Phoenix",
+      "url": "https://tactile.earth/signs/#phoenix",
+      "examples": [
+        {
+          "sign": {
+            "name": "North Central Avenue",
+            "block": 100
+          }
+        },
+        {
+          "sign": {
+            "name": "East Camelback Road",
+            "block": 2400
+          }
+        }
+      ]
+    },
+    {
+      "id": "calgary",
+      "label": "Calgary",
+      "url": "https://tactile.earth/signs/#calgary",
+      "examples": [
+        {
+          "sign": {
+            "name": "17 Avenue",
+            "district": "SW"
+          }
+        },
+        {
+          "sign": {
+            "name": "Centre Street",
+            "district": "N"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ottawa",
+      "label": "Ottawa",
+      "url": "https://tactile.earth/signs/#ottawa",
+      "examples": [
+        {
+          "sign": {
+            "name": "Bank Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Riverside Drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edmonton",
+      "label": "Edmonton",
+      "url": "https://tactile.earth/signs/#edmonton",
+      "examples": [
+        {
+          "sign": {
+            "name": "Jasper Avenue",
+            "district": "NW"
+          }
+        },
+        {
+          "sign": {
+            "name": "104 Street",
+            "district": "NW"
+          }
+        }
+      ]
+    },
+    {
+      "id": "oakland",
+      "label": "Oakland",
+      "url": "https://tactile.earth/signs/#oakland",
+      "examples": [
+        {
+          "sign": {
+            "name": "Broadway",
+            "block": 800,
+            "arrow": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "berkeley",
+      "label": "Berkeley",
+      "url": "https://tactile.earth/signs/#berkeley",
+      "examples": [
+        {
+          "sign": {
+            "name": "Telegraph Avenue",
+            "block": 2300,
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "palo-alto",
+      "label": "Palo Alto",
+      "url": "https://tactile.earth/signs/#palo-alto",
+      "examples": [
+        {
+          "sign": {
+            "name": "University Avenue",
+            "block": 100
+          }
+        },
+        {
+          "sign": {
+            "name": "Emerson Street",
+            "block": 400
+          }
+        }
+      ]
+    },
+    {
+      "id": "san-jose",
+      "label": "Bay Area · Overhead",
+      "url": "https://tactile.earth/signs/#san-jose",
+      "examples": [
+        {
+          "city": "San José",
+          "url": "https://tactile.earth/signs/#san-jose",
+          "sign": {
+            "name": "Tenth Street"
+          }
+        },
+        {
+          "city": "San José",
+          "url": "https://tactile.earth/signs/#san-jose-2",
+          "sign": {
+            "name": "Charlotte Drive"
+          }
+        },
+        {
+          "city": "Palo Alto overhead",
+          "url": "https://tactile.earth/signs/#palo-alto-overhead",
+          "sign": {
+            "name": "Homer Avenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mountain-view",
+      "label": "Mountain View",
+      "url": "https://tactile.earth/signs/#mountain-view",
+      "examples": [
+        {
+          "sign": {
+            "name": "Castro Street",
+            "block": 200,
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "redwood-city",
+      "label": "Redwood City",
+      "url": "https://tactile.earth/signs/#redwood-city",
+      "examples": [
+        {
+          "sign": {
+            "name": "Alameda De Las Pulgas"
+          }
+        }
+      ]
+    },
+    {
+      "id": "stanford",
+      "label": "Stanford University",
+      "url": "https://tactile.earth/signs/#stanford",
+      "examples": [
+        {
+          "sign": {
+            "name": "Museum Way",
+            "block": 400,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Lomita Drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "boston",
+      "label": "Boston",
+      "url": "https://tactile.earth/signs/#boston",
+      "examples": [
+        {
+          "sign": {
+            "name": "Beacon Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Newbury Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "philadelphia",
+      "label": "Philadelphia",
+      "url": "https://tactile.earth/signs/#philadelphia",
+      "examples": [
+        {
+          "sign": {
+            "name": "Market St",
+            "block": 1200
+          }
+        },
+        {
+          "sign": {
+            "name": "Broad St"
+          }
+        }
+      ]
+    },
+    {
+      "id": "washington-dc",
+      "label": "Washington, DC",
+      "url": "https://tactile.earth/signs/#washington-dc",
+      "examples": [
+        {
+          "sign": {
+            "name": "Pennsylvania Ave",
+            "district": "NW"
+          }
+        },
+        {
+          "sign": {
+            "name": "East Capitol St"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seattle",
+      "label": "Seattle",
+      "url": "https://tactile.earth/signs/#seattle",
+      "examples": [
+        {
+          "sign": {
+            "name": "Pike St"
+          }
+        },
+        {
+          "sign": {
+            "name": "45th St",
+            "district": "NE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "portland",
+      "label": "Portland",
+      "url": "https://tactile.earth/signs/#portland",
+      "examples": [
+        {
+          "sign": {
+            "name": "Burnside St",
+            "district": "W"
+          }
+        },
+        {
+          "sign": {
+            "name": "Hawthorne Blvd",
+            "district": "SE"
+          }
+        }
+      ]
+    },
+    {
+      "id": "miami-beach",
+      "label": "Miami Beach",
+      "url": "https://tactile.earth/signs/#miami-beach",
+      "examples": [
+        {
+          "sign": {
+            "name": "Ocean Drive"
+          }
+        },
+        {
+          "sign": {
+            "name": "Collins Avenue"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beverly-hills",
+      "label": "Beverly Hills",
+      "url": "https://tactile.earth/signs/#beverly-hills",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rodeo Drive",
+            "block": 400,
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Canon Drive"
+          }
+        }
+      ]
+    },
+    {
+      "id": "santa-fe",
+      "label": "Santa Fe",
+      "url": "https://tactile.earth/signs/#santa-fe",
+      "examples": [
+        {
+          "sign": {
+            "name": "Old Santa Fe Trail",
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Canyon Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "savannah",
+      "label": "Savannah",
+      "url": "https://tactile.earth/signs/#savannah",
+      "examples": [
+        {
+          "sign": {
+            "name": "W Jones Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "River Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "north-andover",
+      "label": "North Andover, MA",
+      "url": "https://tactile.earth/signs/#north-andover",
+      "examples": [
+        {
+          "sign": {
+            "name": "Bingham Way"
+          }
+        },
+        {
+          "sign": {
+            "name": "Main Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "melrose",
+      "label": "Melrose, MA",
+      "url": "https://tactile.earth/signs/#melrose",
+      "examples": [
+        {
+          "sign": {
+            "name": "Gooch St"
+          }
+        },
+        {
+          "sign": {
+            "name": "Main Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "massachusetts-red",
+      "label": "Saugus, MA",
+      "url": "https://tactile.earth/signs/#massachusetts-red",
+      "examples": [
+        {
+          "sign": {
+            "name": "Hanson Rd"
+          }
+        },
+        {
+          "sign": {
+            "name": "Main Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "massachusetts-maroon",
+      "label": "Reading, MA",
+      "url": "https://tactile.earth/signs/#massachusetts-maroon",
+      "examples": [
+        {
+          "sign": {
+            "name": "South St"
+          }
+        },
+        {
+          "sign": {
+            "name": "West St"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toronto",
+      "label": "Toronto",
+      "url": "https://tactile.earth/signs/#toronto",
+      "examples": [
+        {
+          "sign": {
+            "name": "Queen St W",
+            "district": "Queen West",
+            "block": 250
+          }
+        },
+        {
+          "sign": {
+            "name": "Yonge St"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toronto-legacy",
+      "label": "Toronto · Legacy",
+      "url": "https://tactile.earth/signs/#toronto-legacy",
+      "examples": [
+        {
+          "sign": {
+            "name": "Queen St W"
+          }
+        },
+        {
+          "sign": {
+            "name": "Yonge St"
+          }
+        }
+      ]
+    },
+    {
+      "id": "montreal",
+      "label": "Montréal",
+      "url": "https://tactile.earth/signs/#montreal",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rue Saint-Paul",
+            "district": "Ville-Marie"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rue Saint-Denis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vancouver",
+      "label": "Vancouver",
+      "url": "https://tactile.earth/signs/#vancouver",
+      "examples": [
+        {
+          "sign": {
+            "name": "Water Street",
+            "district": "Gastown"
+          }
+        },
+        {
+          "sign": {
+            "name": "Granville Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mexico-city",
+      "label": "Mexico City",
+      "url": "https://tactile.earth/signs/#mexico-city",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle de Madero"
+          }
+        },
+        {
+          "sign": {
+            "name": "Calle de Tacuba"
+          }
+        }
+      ]
+    },
+    {
+      "id": "havana",
+      "label": "Havana",
+      "url": "https://tactile.earth/signs/#havana",
+      "examples": [
+        {
+          "sign": {
+            "name": "Obispo"
+          }
+        },
+        {
+          "sign": {
+            "name": "Malecón"
+          }
+        }
+      ]
+    },
+    {
+      "id": "san-juan",
+      "label": "San Juan",
+      "url": "https://tactile.earth/signs/#san-juan",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle del Cristo"
+          }
+        },
+        {
+          "sign": {
+            "name": "Calle Fortaleza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "singapore",
+      "label": "Singapore",
+      "url": "https://tactile.earth/signs/#singapore",
+      "examples": [
+        {
+          "sign": {
+            "name": "Orchard Road"
+          }
+        },
+        {
+          "sign": {
+            "name": "Beach Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jakarta",
+      "label": "Jakarta",
+      "url": "https://tactile.earth/signs/#jakarta",
+      "examples": [
+        {
+          "sign": {
+            "name": "Jl. Mpok Nori"
+          }
+        },
+        {
+          "sign": {
+            "name": "Jl. Jenderal Sudirman"
+          }
+        }
+      ]
+    },
+    {
+      "id": "manila",
+      "label": "Manila",
+      "url": "https://tactile.earth/signs/#manila",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rizal Ave."
+          }
+        },
+        {
+          "sign": {
+            "name": "Escolta Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bangkok",
+      "label": "Bangkok",
+      "url": "https://tactile.earth/signs/#bangkok",
+      "examples": [
+        {
+          "sign": {
+            "name": "สุขุมวิท 11",
+            "name2": "Sukhumvit 11"
+          }
+        },
+        {
+          "sign": {
+            "name": "Soi Ari"
+          }
+        }
+      ]
+    },
+    {
+      "id": "taipei",
+      "label": "Taipei",
+      "url": "https://tactile.earth/signs/#taipei",
+      "examples": [
+        {
+          "sign": {
+            "name": "信義路",
+            "name2": "Xinyi Rd."
+          }
+        },
+        {
+          "sign": {
+            "name": "Dihua St."
+          }
+        }
+      ]
+    },
+    {
+      "id": "shanghai",
+      "label": "Shanghai",
+      "url": "https://tactile.earth/signs/#shanghai",
+      "examples": [
+        {
+          "sign": {
+            "name": "南京东路",
+            "name2": "Nanjing Rd.(E)",
+            "range": {
+              "from": 112,
+              "to": 114
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "南京西路",
+            "name2": "Nanjing Rd.(W)",
+            "range": {
+              "from": 1168,
+              "to": 1168
+            },
+            "outer": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "beijing",
+      "label": "China · 中国",
+      "url": "https://tactile.earth/signs/#beijing",
+      "examples": [
+        {
+          "city": "Beijing · 北京",
+          "url": "https://tactile.earth/signs/#beijing",
+          "sign": {
+            "name": "王府井大街",
+            "name2": "Wangfujing Dajie"
+          }
+        },
+        {
+          "city": "Beijing · 北京",
+          "url": "https://tactile.earth/signs/#beijing-2",
+          "sign": {
+            "name": "Gulou Dongdajie",
+            "suffixDirection": "E"
+          }
+        },
+        {
+          "city": "Shenzhen · 深圳",
+          "url": "https://tactile.earth/signs/#shenzhen",
+          "sign": {
+            "name": "深南大道",
+            "name2": "Shennan Dadao",
+            "suffixDirection": "E"
+          }
+        },
+        {
+          "city": "Suzhou · 苏州",
+          "url": "https://tactile.earth/signs/#suzhou",
+          "sign": {
+            "name": "观前街",
+            "name2": "Guanqian Jie",
+            "suffixDirection": "E"
+          }
+        },
+        {
+          "city": "Hangzhou · 杭州",
+          "url": "https://tactile.earth/signs/#hangzhou",
+          "sign": {
+            "name": "延安路",
+            "name2": "Yan'an Lu"
+          }
+        },
+        {
+          "city": "Wuhan · 武汉",
+          "url": "https://tactile.earth/signs/#wuhan",
+          "sign": {
+            "name": "江汉路",
+            "name2": "Jianghan Lu"
+          }
+        },
+        {
+          "city": "Tianjin · 天津",
+          "url": "https://tactile.earth/signs/#tianjin",
+          "sign": {
+            "name": "东马路",
+            "name2": "Dongma Lu"
+          }
+        },
+        {
+          "city": "Chongqing · 重庆",
+          "url": "https://tactile.earth/signs/#chongqing",
+          "sign": {
+            "name": "民权路",
+            "name2": "Minquan Lu",
+            "suffixDirection": "E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ho-chi-minh-city",
+      "label": "Ho Chi Minh City · Hồ Chí Minh",
+      "url": "https://tactile.earth/signs/#ho-chi-minh-city",
+      "examples": [
+        {
+          "sign": {
+            "name": "Nguyễn Huệ",
+            "name2": "Đường"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bandung",
+      "label": "Bandung",
+      "url": "https://tactile.earth/signs/#bandung",
+      "examples": [
+        {
+          "sign": {
+            "name": "Jl. Braga",
+            "name2": "ᮏ᮪ᮜ᮪ ᮘᮢᮌ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kuala-lumpur",
+      "label": "Kuala Lumpur",
+      "url": "https://tactile.earth/signs/#kuala-lumpur",
+      "examples": [
+        {
+          "sign": {
+            "name": "Jalan Tuanku Abdul Rahman",
+            "name2": "Jalan Batu Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tehran",
+      "label": "Tehran · تهران",
+      "url": "https://tactile.earth/signs/#tehran",
+      "examples": [
+        {
+          "sign": {
+            "name": "خیابان ولیعصر",
+            "name2": "Valiasr St."
+          }
+        }
+      ]
+    },
+    {
+      "id": "riyadh",
+      "label": "Riyadh · الرياض",
+      "url": "https://tactile.earth/signs/#riyadh",
+      "examples": [
+        {
+          "sign": {
+            "name": "طريق الملك فهد",
+            "name2": "King Fahd Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guangzhou",
+      "label": "Guangzhou",
+      "url": "https://tactile.earth/signs/#guangzhou",
+      "examples": [
+        {
+          "sign": {
+            "name": "北京路",
+            "name2": "Beijing Lu",
+            "name3": "沿江中路 Yanjiang Zhonglu",
+            "name4": "广卫路 Guangwei Lu"
+          }
+        },
+        {
+          "sign": {
+            "name": "天河路",
+            "name2": "Tianhe Lu",
+            "suffixDirection": "E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "macau",
+      "label": "Macao",
+      "url": "https://tactile.earth/signs/#macau",
+      "examples": [
+        {
+          "sign": {
+            "name": "Avenida Doutor Stanley Ho",
+            "name2": "何鴻燊博士大馬路"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua da Felicidade",
+            "name2": "福隆新街"
+          }
+        },
+        {
+          "sign": {
+            "name": "Largo do Senado",
+            "name2": "議事亭前地"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mumbai",
+      "label": "Mumbai · Bombay",
+      "url": "https://tactile.earth/signs/#mumbai",
+      "examples": [
+        {
+          "sign": {
+            "name": "कार्टर रोड",
+            "name2": "Carter Road",
+            "name3": "वांद्रे (प)",
+            "district": "Bandra (W)",
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "मरीन ड्राइव्ह",
+            "name2": "Marine Drive",
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dhaka",
+      "label": "Dhaka",
+      "url": "https://tactile.earth/signs/#dhaka",
+      "examples": [
+        {
+          "sign": {
+            "name": "মিরপুর রোড",
+            "name2": "Mirpur Road"
+          }
+        },
+        {
+          "sign": {
+            "name": "বনানী",
+            "name2": "Banani"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-delhi",
+      "label": "New Delhi",
+      "url": "https://tactile.earth/signs/#new-delhi",
+      "examples": [
+        {
+          "sign": {
+            "name": "अकबर रोड",
+            "name2": "Akbar Road",
+            "name3": "ਅਕਬਰ ਰੋਡ",
+            "name4": "اکبر روڈ",
+            "block": "110011"
+          }
+        },
+        {
+          "sign": {
+            "name": "जनपथ",
+            "name2": "Janpath",
+            "name3": "ਜਨਪਥ",
+            "name4": "جن پتھ",
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "kolkata",
+      "label": "Kolkata",
+      "url": "https://tactile.earth/signs/#kolkata",
+      "examples": [
+        {
+          "sign": {
+            "name": "কলেজ স্ট্রিট",
+            "name2": "College Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "মাদার টেরেজা সরণি",
+            "name2": "Mother Teresa Sarani"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bengaluru",
+      "label": "Bengaluru",
+      "url": "https://tactile.earth/signs/#bengaluru",
+      "examples": [
+        {
+          "sign": {
+            "name": "ಮಹಾತ್ಮ ಗಾಂಧಿ ರಸ್ತೆ",
+            "name2": "Mahatma Gandhi Road"
+          }
+        },
+        {
+          "sign": {
+            "name": "ಚರ್ಚ್ ಸ್ಟ್ರೀಟ್",
+            "name2": "Church Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hyderabad",
+      "label": "Hyderabad",
+      "url": "https://tactile.earth/signs/#hyderabad",
+      "examples": [
+        {
+          "sign": {
+            "name": "లాడ్ బజార్",
+            "name2": "Laad Bazaar",
+            "name3": "لاڈ بازار"
+          }
+        },
+        {
+          "sign": {
+            "name": "నెక్లెస్ రోడ్",
+            "name2": "Necklace Road",
+            "name3": "نیکلس روڈ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chennai",
+      "label": "Chennai",
+      "url": "https://tactile.earth/signs/#chennai",
+      "examples": [
+        {
+          "sign": {
+            "name": "காவேரி தெரு",
+            "name2": "Kauveri Street",
+            "district": 15,
+            "block": 197,
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "அண்ணா சாலை",
+            "name2": "Anna Salai"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ahmedabad",
+      "label": "India · Bilingual blue",
+      "url": "https://tactile.earth/signs/#ahmedabad",
+      "examples": [
+        {
+          "city": "Ahmedabad · અમદાવાદ",
+          "url": "https://tactile.earth/signs/#ahmedabad",
+          "sign": {
+            "name": "ગાંધી રોડ",
+            "name2": "Gandhi Road"
+          }
+        },
+        {
+          "city": "Ahmedabad · અમદાવાદ",
+          "url": "https://tactile.earth/signs/#ahmedabad-2",
+          "sign": {
+            "name": "માણેક ચોક",
+            "name2": "Manek Chowk"
+          }
+        },
+        {
+          "city": "Hajipur · हाजीपुर",
+          "url": "https://tactile.earth/signs/#hajipur",
+          "sign": {
+            "name": "सिनेमा रोड",
+            "name2": "Cinema Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "karachi",
+      "label": "Karachi",
+      "url": "https://tactile.earth/signs/#karachi",
+      "examples": [
+        {
+          "sign": {
+            "name": "شاہراہ فیصل",
+            "name2": "Shahrah-e-Faisal"
+          }
+        },
+        {
+          "sign": {
+            "name": "طارق روڈ",
+            "name2": "Tariq Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lahore",
+      "label": "Lahore",
+      "url": "https://tactile.earth/signs/#lahore",
+      "examples": [
+        {
+          "sign": {
+            "name": "مال روڈ",
+            "name2": "Mall Road",
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "جیل روڈ",
+            "name2": "Jail Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cairo",
+      "label": "Cairo",
+      "url": "https://tactile.earth/signs/#cairo",
+      "examples": [
+        {
+          "sign": {
+            "name": "شارع طلعت حرب",
+            "name2": "Talaat Harb Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "شارع المعز",
+            "name2": "Al-Muizz Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dubai",
+      "label": "Dubai",
+      "url": "https://tactile.earth/signs/#dubai",
+      "examples": [
+        {
+          "sign": {
+            "name": "Al Hamriya",
+            "name2": "الحمرية"
+          }
+        },
+        {
+          "sign": {
+            "name": "Al Majles St",
+            "name2": "شارع المجلس"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dubai-zaabeel",
+      "label": "Dubai · Zaa’beel 1 rollout",
+      "url": "https://tactile.earth/signs/#dubai-zaabeel",
+      "examples": [
+        {
+          "sign": {
+            "name": "Al Majles St",
+            "name2": "شارع المجلس"
+          }
+        },
+        {
+          "sign": {
+            "name": "Zaa’beel St",
+            "name2": "شارع زعبيل"
+          }
+        }
+      ]
+    },
+    {
+      "id": "jerusalem",
+      "label": "Jerusalem",
+      "url": "https://tactile.earth/signs/#jerusalem",
+      "examples": [
+        {
+          "sign": {
+            "name": "רחוב יפו",
+            "name2": "شارع يافا",
+            "name3": "Jaffa Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "King George Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "buenos-aires",
+      "label": "Buenos Aires",
+      "url": "https://tactile.earth/signs/#buenos-aires",
+      "examples": [
+        {
+          "sign": {
+            "name": "Av. Corrientes",
+            "block": "900–1000"
+          }
+        },
+        {
+          "sign": {
+            "name": "Florida"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sao-paulo",
+      "label": "São Paulo",
+      "url": "https://tactile.earth/signs/#sao-paulo",
+      "examples": [
+        {
+          "sign": {
+            "name": "Avenida Paulista",
+            "block": "01310-200",
+            "range": {
+              "from": 1512,
+              "to": 2132
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua Augusta"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rio-de-janeiro",
+      "label": "Rio de Janeiro",
+      "url": "https://tactile.earth/signs/#rio-de-janeiro",
+      "examples": [
+        {
+          "sign": {
+            "name": "Avenida Presidente Vargas",
+            "name2": "1882 - 1954. Presidente do Brasil de 1930 a 1945 e de 1951 a 1954.",
+            "range": {
+              "from": 100,
+              "to": 100
+            },
+            "block": "20091-060",
+            "district": "Centro"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua Primeiro de Março",
+            "block": "20010-000",
+            "district": "Centro"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rio-corner",
+      "label": "Rio de Janeiro · Wall plaque",
+      "url": "https://tactile.earth/signs/#rio-corner",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rua Machado de Assis",
+            "name2": "Escritor brasileiro · 1839–1908"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua da Alegria"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brasilia",
+      "label": "Brasília",
+      "url": "https://tactile.earth/signs/#brasilia",
+      "examples": [
+        {
+          "sign": {
+            "name": "SQS 308"
+          }
+        },
+        {
+          "sign": {
+            "name": "SQN 107",
+            "name2": "SQN 307",
+            "arrow": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fortaleza",
+      "label": "Fortaleza",
+      "url": "https://tactile.earth/signs/#fortaleza",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rua dos Tabajaras",
+            "district": "Praia de Iracema",
+            "block": "60060-510"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua João Chaves de Lima",
+            "district": "Messejana"
+          }
+        }
+      ]
+    },
+    {
+      "id": "salvador",
+      "label": "Salvador",
+      "url": "https://tactile.earth/signs/#salvador",
+      "examples": [
+        {
+          "sign": {
+            "name": "Largo Terreiro de Jesus"
+          }
+        },
+        {
+          "sign": {
+            "name": "Ladeira do Carmo"
+          }
+        }
+      ]
+    },
+    {
+      "id": "belo-horizonte",
+      "label": "Belo Horizonte",
+      "url": "https://tactile.earth/signs/#belo-horizonte",
+      "examples": [
+        {
+          "sign": {
+            "name": "Avenida Afonso Pena",
+            "range": {
+              "from": 1000,
+              "to": 1100
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Rua dos Timbiras"
+          }
+        }
+      ]
+    },
+    {
+      "id": "melbourne",
+      "label": "Melbourne",
+      "url": "https://tactile.earth/signs/#melbourne",
+      "examples": [
+        {
+          "sign": {
+            "name": "Flinders Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "AC/DC Lane"
+          }
+        }
+      ]
+    },
+    {
+      "id": "brisbane",
+      "label": "Brisbane",
+      "url": "https://tactile.earth/signs/#brisbane",
+      "examples": [
+        {
+          "sign": {
+            "name": "Queen Street",
+            "range": {
+              "from": 101,
+              "to": 199
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Adelaide Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "perth",
+      "label": "Perth",
+      "url": "https://tactile.earth/signs/#perth",
+      "examples": [
+        {
+          "sign": {
+            "name": "Howard Street",
+            "block": 123
+          }
+        },
+        {
+          "sign": {
+            "name": "St Georges Terrace"
+          }
+        }
+      ]
+    },
+    {
+      "id": "adelaide",
+      "label": "Adelaide",
+      "url": "https://tactile.earth/signs/#adelaide",
+      "examples": [
+        {
+          "sign": {
+            "name": "North Terrace"
+          }
+        },
+        {
+          "sign": {
+            "name": "Victoria Square",
+            "name2": "Tarntanyangga"
+          }
+        }
+      ]
+    },
+    {
+      "id": "auckland",
+      "label": "Auckland",
+      "url": "https://tactile.earth/signs/#auckland",
+      "examples": [
+        {
+          "sign": {
+            "name": "Queen Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Karangahape Road",
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "christchurch",
+      "label": "Christchurch",
+      "url": "https://tactile.earth/signs/#christchurch",
+      "examples": [
+        {
+          "sign": {
+            "name": "Colombo Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Bealey Avenue",
+            "arrow": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hamilton-nz",
+      "label": "Hamilton, NZ",
+      "url": "https://tactile.earth/signs/#hamilton-nz",
+      "examples": [
+        {
+          "sign": {
+            "name": "Victoria Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Grey Street",
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tauranga",
+      "label": "Tauranga",
+      "url": "https://tactile.earth/signs/#tauranga",
+      "examples": [
+        {
+          "sign": {
+            "name": "Devonport Road"
+          }
+        },
+        {
+          "sign": {
+            "name": "The Strand",
+            "arrow": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sydney",
+      "label": "City of Sydney Council",
+      "url": "https://tactile.earth/signs/#sydney",
+      "examples": [
+        {
+          "sign": {
+            "name": "George Street",
+            "block": "341 - 275"
+          }
+        },
+        {
+          "sign": {
+            "name": "Bathurst Street",
+            "block": "350 - 600"
+          }
+        },
+        {
+          "sign": {
+            "name": "Foss Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wellington",
+      "label": "Wellington",
+      "url": "https://tactile.earth/signs/#wellington",
+      "examples": [
+        {
+          "sign": {
+            "name": "Te Ara Tupua",
+            "name2": "Wellington"
+          }
+        },
+        {
+          "sign": {
+            "name": "Cuba Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bogota",
+      "label": "Bogotá",
+      "url": "https://tactile.earth/signs/#bogota",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle 13",
+            "name2": "Avenida Jiménez"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lima",
+      "label": "Lima · Historic centre",
+      "url": "https://tactile.earth/signs/#lima",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle de Espaderos"
+          }
+        }
+      ]
+    },
+    {
+      "id": "luanda",
+      "label": "Luanda · Cazenga",
+      "url": "https://tactile.earth/signs/#luanda",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rua de Cassange"
+          }
+        }
+      ]
+    },
+    {
+      "id": "alexandria",
+      "label": "Alexandria · الإسكندرية",
+      "url": "https://tactile.earth/signs/#alexandria",
+      "examples": [
+        {
+          "sign": {
+            "name": "شارع أديب بك إسحاق",
+            "name2": "Rue Adib Bey Isaac"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cape-town",
+      "label": "South Africa",
+      "url": "https://tactile.earth/signs/#cape-town",
+      "examples": [
+        {
+          "city": "Cape Town",
+          "url": "https://tactile.earth/signs/#cape-town",
+          "sign": {
+            "name": "Long Street"
+          }
+        },
+        {
+          "city": "Cape Town",
+          "url": "https://tactile.earth/signs/#cape-town-2",
+          "sign": {
+            "name": "Kloof Street"
+          }
+        },
+        {
+          "city": "Johannesburg",
+          "url": "https://tactile.earth/signs/#johannesburg",
+          "sign": {
+            "name": "Vilakazi St"
+          }
+        }
+      ]
+    },
+    {
+      "id": "san-francisco-chinatown",
+      "label": "San Francisco Chinatown",
+      "url": "https://tactile.earth/signs/#san-francisco-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Grant Avenue",
+            "name2": "都板街",
+            "block": 1000,
+            "arrow": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-york-chinatown",
+      "label": "New York Chinatown",
+      "url": "https://tactile.earth/signs/#new-york-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Canal Street",
+            "name2": "堅尼街"
+          }
+        }
+      ]
+    },
+    {
+      "id": "los-angeles-chinatown",
+      "label": "Los Angeles Chinatown",
+      "url": "https://tactile.earth/signs/#los-angeles-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "College Street",
+            "name2": "大學街",
+            "block": "300 W"
+          }
+        }
+      ]
+    },
+    {
+      "id": "honolulu-chinatown",
+      "label": "Honolulu Chinatown",
+      "url": "https://tactile.earth/signs/#honolulu-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Maunakea Street",
+            "name2": "摩那基亞街",
+            "block": 900,
+            "arrow": "right"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vancouver-chinatown",
+      "label": "Vancouver Chinatown",
+      "url": "https://tactile.earth/signs/#vancouver-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Shanghai Alley",
+            "name2": "上海巷",
+            "block": 500
+          }
+        }
+      ]
+    },
+    {
+      "id": "london-chinatown",
+      "label": "London Chinatown",
+      "url": "https://tactile.earth/signs/#london-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Gerrard Street",
+            "name2": "爵祿街",
+            "district": "W1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "london-banglatown",
+      "label": "London Banglatown",
+      "url": "https://tactile.earth/signs/#london-banglatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Brick Lane",
+            "name2": "ব্রিক লেন",
+            "district": "E.1."
+          }
+        }
+      ]
+    },
+    {
+      "id": "toronto-koreatown",
+      "label": "Toronto Koreatown",
+      "url": "https://tactile.earth/signs/#toronto-koreatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Bloor St. W.",
+            "name2": "한국마을"
+          }
+        }
+      ]
+    },
+    {
+      "id": "generic",
+      "label": "Plain street signs",
+      "url": "https://tactile.earth/signs/#generic",
+      "examples": [
+        {
+          "sign": {
+            "name": "Beacon Street",
+            "green": true
+          }
+        },
+        {
+          "sign": {
+            "name": "شارع الرشيد",
+            "name2": "Al Rasheed Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "ถนนสุขุมวิท",
+            "name2": "Sukhumvit Road"
+          }
+        },
+        {
+          "sign": {
+            "name": "महात्मा गांधी मार्ग",
+            "name2": "Mahatma Gandhi Marg"
+          }
+        },
+        {
+          "sign": {
+            "name": "Хрещатик",
+            "name2": "Khreshchatyk"
+          }
+        },
+        {
+          "sign": {
+            "name": "Αθηνάς",
+            "name2": "Athinas"
+          }
+        },
+        {
+          "city": "Lagos",
+          "url": "https://tactile.earth/signs/#lagos",
+          "sign": {
+            "name": "Daddy Showkey Street"
+          }
+        },
+        {
+          "city": "Kinshasa",
+          "url": "https://tactile.earth/signs/#kinshasa",
+          "sign": {
+            "name": "Avenue des Aviateurs"
+          }
+        },
+        {
+          "city": "Dar es Salaam",
+          "url": "https://tactile.earth/signs/#dar-es-salaam",
+          "sign": {
+            "name": "Samora Avenue"
+          }
+        }
+      ]
+    }
+  ]
+}

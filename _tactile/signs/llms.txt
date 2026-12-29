@@ -1,0 +1,17 @@
+# Sign Maker and sheetmetalsigns
+
+> Make a custom street name sign in a browser or render a city-style street blade in TypeScript. These are illustrations for maps, scenes and personal designs, not official traffic signs or fabrication specifications.
+
+## Find a street sign
+
+- [Free street sign generator](https://tactile.earth/signs/): choose a city, enter a street name and download a transparent PNG. Editing happens locally.
+- [JSON catalog](https://tactile.earth/signs/catalog.json): read `styles[]` for `id`, `label`, `url` and `examples[]`. Each example has a `sign` object; some have `city` and a more specific `url`. Prefer the example URL when present. Shared designs do not imply a unique municipal standard.
+- [Stanford campus example](https://tactile.earth/signs/#stanford): Museum Way with a block and arrow.
+- [Palo Alto example](https://tactile.earth/signs/#palo-alto): University Avenue with a block number. [Overhead variant](https://tactile.earth/signs/#palo-alto-overhead) uses the shared green blade.
+
+## Render in code
+
+- [TypeScript source and API examples](https://github.com/andyszy/sheetmetalsigns#render-a-street-sign): clone the repository, run `npm ci` and `npm run build`, then import from `./dist/index.js`. No hosted rendering API or API key is required.
+- [Sign fields and lookup](https://github.com/andyszy/sheetmetalsigns/blob/main/src/names.ts): pass a catalog style ID and its example sign to `toSVG(id, sign)` or `measure(id, sign)`. For Canvas or OffscreenCanvas, await `loadFonts` before `draw`. Some scripts need device fonts.
+- [Code license](https://github.com/andyszy/sheetmetalsigns/blob/main/LICENSE): MIT.
+- [Font licenses and coverage](https://github.com/andyszy/sheetmetalsigns/blob/main/FONTS.md): fonts have separate licenses.

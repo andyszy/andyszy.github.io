@@ -1,0 +1,14 @@
+# Tactile Earth
+
+> Interactive maps and tools by Andy Szybalski.
+
+## Street name signs
+
+- [Street Name Sign Maker](https://tactile.earth/signs/): Enter a street name, compare street sign designs from around the world and download a PNG.
+- [Sign catalog](https://tactile.earth/signs/catalog.json): Machine-readable list of designs and local examples.
+- [Sign Maker guide](https://tactile.earth/signs/llms.txt): Guidance for agents working with street signs.
+- [sheetmetalsigns](https://github.com/andyszy/sheetmetalsigns): Source code and documentation for generating street signs.
+
+## More projects
+
+- [Tactile Earth](https://tactile.earth/): Browse the full project collection.
