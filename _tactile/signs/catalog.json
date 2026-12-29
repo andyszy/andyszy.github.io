@@ -655,6 +655,28 @@
       ]
     },
     {
+      "id": "warsaw-old-town",
+      "label": "Warsaw · Old Town",
+      "url": "https://tactile.earth/signs/#warsaw-old-town",
+      "examples": [
+        {
+          "sign": {
+            "name": "Nowy Świat",
+            "block": 64,
+            "arrow": "left",
+            "district": "Śródmieście Pn."
+          }
+        },
+        {
+          "sign": {
+            "name": "Krakowskie Przedmieście",
+            "block": 5,
+            "district": "Śródmieście Pn."
+          }
+        }
+      ]
+    },
+    {
       "id": "szczecin",
       "label": "Szczecin",
       "url": "https://tactile.earth/signs/#szczecin",
@@ -673,6 +695,78 @@
           "sign": {
             "name": "Szkolna",
             "district": "Golęcino-Gocław"
+          }
+        }
+      ]
+    },
+    {
+      "id": "krakow",
+      "label": "Kraków",
+      "url": "https://tactile.earth/signs/#krakow",
+      "examples": [
+        {
+          "sign": {
+            "name": "Floriana Straszewskiego",
+            "range": {
+              "from": 2,
+              "to": 1
+            },
+            "district": "I Stare Miasto"
+          }
+        },
+        {
+          "sign": {
+            "name": "Podzamcze",
+            "range": {
+              "from": 8,
+              "to": 14
+            },
+            "district": "I Stare Miasto"
+          }
+        }
+      ]
+    },
+    {
+      "id": "poznan",
+      "label": "Poznań",
+      "url": "https://tactile.earth/signs/#poznan",
+      "examples": [
+        {
+          "sign": {
+            "name": "Wolne Tory",
+            "district": "Wilda"
+          }
+        },
+        {
+          "sign": {
+            "name": "Tadeusza Kościuszki",
+            "district": "Centrum"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gdansk",
+      "label": "Gdańsk",
+      "url": "https://tactile.earth/signs/#gdansk",
+      "examples": [
+        {
+          "sign": {
+            "name": "Grunwaldzka",
+            "district": "Wrzeszcz"
+          }
+        },
+        {
+          "sign": {
+            "name": "Opata Rybińskiego",
+            "district": "Oliwa"
+          }
+        },
+        {
+          "sign": {
+            "name": "ul. Wały Jagiellońskie",
+            "district": "Główne Miasto",
+            "outer": "right"
           }
         }
       ]
@@ -897,6 +991,12 @@
       "examples": [
         {
           "sign": {
+            "name": "Hattelmalantie",
+            "name2": "Hattelmalavägen"
+          }
+        },
+        {
+          "sign": {
             "name": "Kauppatori",
             "name2": "Salutorget"
           }
@@ -904,6 +1004,25 @@
         {
           "sign": {
             "name": "Esplanadi"
+          }
+        }
+      ]
+    },
+    {
+      "id": "helsinki-old",
+      "label": "Helsinki · Old enamel",
+      "url": "https://tactile.earth/signs/#helsinki-old",
+      "examples": [
+        {
+          "sign": {
+            "name": "Mannerheimintie",
+            "name2": "Mannerheimvägen"
+          }
+        },
+        {
+          "sign": {
+            "name": "Aurorankatu",
+            "name2": "Auroragatan"
           }
         }
       ]
@@ -1005,13 +1124,66 @@
       "examples": [
         {
           "sign": {
+            "name": "Adam Mickiewicz Sokağı",
+            "name2": "Polonezköy",
+            "district": "Beykoz"
+          }
+        },
+        {
+          "sign": {
             "name": "İstiklal Caddesi",
+            "name2": "Kuloğlu",
             "district": "Beyoğlu"
           }
         },
         {
           "sign": {
-            "name": "Bağdat Caddesi"
+            "name": "Bağdat Caddesi",
+            "district": "Kadıköy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ankara",
+      "label": "Ankara",
+      "url": "https://tactile.earth/signs/#ankara",
+      "examples": [
+        {
+          "sign": {
+            "name": "Gazi Mustafa Kemal Bulvarı",
+            "name2": "Kızılay Mahallesi",
+            "district": "Çankaya",
+            "range": {
+              "from": 2,
+              "to": 42
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Atatürk Bulvarı",
+            "district": "Çankaya"
+          }
+        }
+      ]
+    },
+    {
+      "id": "izmir",
+      "label": "Izmir · İzmir",
+      "url": "https://tactile.earth/signs/#izmir",
+      "examples": [
+        {
+          "sign": {
+            "name": "Sakarya Caddesi",
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "1593/1. Sokak",
+            "block": 10,
+            "arrow": "both"
           }
         }
       ]
@@ -1290,13 +1462,35 @@
       "examples": [
         {
           "sign": {
+            "name": "Palmer St",
+            "block": 1000,
+            "suffixDirection": "E"
+          }
+        },
+        {
+          "sign": {
             "name": "Market St",
             "block": 1200
           }
         },
         {
           "sign": {
-            "name": "Broad St"
+            "name": "Passyunk Ave"
+          }
+        }
+      ]
+    },
+    {
+      "id": "philadelphia-chinatown",
+      "label": "Philadelphia Chinatown",
+      "url": "https://tactile.earth/signs/#philadelphia-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "10th St",
+            "name2": "第十街",
+            "block": 100,
+            "suffixDirection": "N"
           }
         }
       ]
@@ -1538,8 +1732,12 @@
       "examples": [
         {
           "sign": {
-            "name": "Rue Saint-Paul",
-            "district": "Ville-Marie"
+            "name": "Rue Saint-André"
+          }
+        },
+        {
+          "sign": {
+            "name": "Avenue Laurier Est"
           }
         },
         {
@@ -1841,7 +2039,8 @@
         {
           "sign": {
             "name": "Jalan Tuanku Abdul Rahman",
-            "name2": "Jalan Batu Road"
+            "name2": "Jalan Batu Road",
+            "block": "50100"
           }
         }
       ]
@@ -2221,12 +2420,52 @@
         {
           "sign": {
             "name": "Av. Corrientes",
-            "block": "900–1000"
+            "block": "1100-1200",
+            "district": 1,
+            "arrow": "right"
           }
         },
         {
           "sign": {
-            "name": "Florida"
+            "name": "Av. Córdoba",
+            "block": "500-600",
+            "district": 1,
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Av. del Libertador",
+            "block": "6200-6300",
+            "district": 13,
+            "arrow": "both"
+          }
+        },
+        {
+          "sign": {
+            "name": "Florida",
+            "block": "700-600",
+            "district": 1,
+            "arrow": "pedestrian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "santiago",
+      "label": "Santiago · Ñuñoa",
+      "url": "https://tactile.earth/signs/#santiago",
+      "examples": [
+        {
+          "sign": {
+            "name": "Suárez Mujica",
+            "arrow": "both"
+          }
+        },
+        {
+          "sign": {
+            "name": "Av. Pedro de Valdivia",
+            "arrow": "left"
           }
         }
       ]
