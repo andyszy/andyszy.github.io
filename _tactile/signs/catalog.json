@@ -2880,6 +2880,154 @@
       ]
     },
     {
+      "id": "presidio",
+      "label": "The Presidio",
+      "url": "https://tactile.earth/signs/#presidio",
+      "examples": [
+        {
+          "sign": {
+            "name": "Montgomery Street"
+          }
+        },
+        {
+          "sign": {
+            "name": "Lincoln Boulevard"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seattle-olmsted",
+      "label": "Seattle Olmsted boulevards",
+      "url": "https://tactile.earth/signs/#seattle-olmsted",
+      "examples": [
+        {
+          "sign": {
+            "name": "Bigelow Avenue North",
+            "block": 450
+          }
+        },
+        {
+          "sign": {
+            "name": "Lake Washington Boulevard East"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-york-historic",
+      "label": "New York historic districts",
+      "url": "https://tactile.earth/signs/#new-york-historic",
+      "examples": [
+        {
+          "sign": {
+            "name": "Bedford Street",
+            "name2": "Greenwich Village"
+          }
+        },
+        {
+          "sign": {
+            "name": "35th Avenue",
+            "name2": "Jackson Heights"
+          }
+        }
+      ]
+    },
+    {
+      "id": "new-york-downtown",
+      "label": "Lower Manhattan",
+      "url": "https://tactile.earth/signs/#new-york-downtown",
+      "examples": [
+        {
+          "sign": {
+            "name": "Wall Street",
+            "range": {
+              "from": 1,
+              "to": 9
+            },
+            "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Broadway",
+            "name2": "Canyon of Heroes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "portland-historic",
+      "label": "Portland historic districts",
+      "url": "https://tactile.earth/signs/#portland-historic",
+      "examples": [
+        {
+          "sign": {
+            "name": "NW 21st Avenue",
+            "name2": "Alphabet District"
+          }
+        },
+        {
+          "sign": {
+            "name": "SE Stark Street",
+            "name2": "East Portland"
+          }
+        },
+        {
+          "sign": {
+            "name": "NE Knott Street",
+            "name2": "Irvington"
+          }
+        },
+        {
+          "sign": {
+            "name": "N Mississippi Avenue",
+            "name2": "Mississippi"
+          }
+        },
+        {
+          "sign": {
+            "name": "SW 33rd Avenue",
+            "name2": "Multnomah Village"
+          }
+        },
+        {
+          "sign": {
+            "name": "NE Weidler Street",
+            "name2": "Sullivan’s Gulch"
+          }
+        },
+        {
+          "sign": {
+            "name": "SW Ankeny Street",
+            "name2": "Skidmore-Old Town",
+            "block": 100
+          }
+        },
+        {
+          "sign": {
+            "name": "SW Yamhill Street",
+            "name2": "Yamhill",
+            "block": 800
+          }
+        }
+      ]
+    },
+    {
+      "id": "portland-chinatown",
+      "label": "Portland Chinatown",
+      "url": "https://tactile.earth/signs/#portland-chinatown",
+      "examples": [
+        {
+          "sign": {
+            "name": "NW Fourth Avenue",
+            "name2": "西北第四街",
+            "block": 400
+          }
+        }
+      ]
+    },
+    {
       "id": "san-francisco-chinatown",
       "label": "San Francisco Chinatown",
       "url": "https://tactile.earth/signs/#san-francisco-chinatown",
