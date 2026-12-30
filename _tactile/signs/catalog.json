@@ -921,12 +921,13 @@
         {
           "sign": {
             "name": "Karlova",
-            "district": "Praha 1"
+            "district": "Staré Město - Praha 1"
           }
         },
         {
           "sign": {
-            "name": "Nerudova"
+            "name": "Nerudova",
+            "district": "Malá Strana - Praha 1"
           }
         }
       ]
