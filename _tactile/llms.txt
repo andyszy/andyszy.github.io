@@ -9,6 +9,13 @@
 - [Sign Maker guide](https://tactile.earth/signs/llms.txt): Guidance for agents working with street signs.
 - [sheetmetalsigns](https://github.com/andyszy/sheetmetalsigns): Source code and documentation for generating street signs.
 
+## Trees
+
+- [Tree Maker](https://tactile.earth/trees/): Choose from 183 plants, grow a 3D tree and download a GLB model or a PNG.
+- [Tree catalog](https://tactile.earth/trees/catalog.json): Machine-readable list of plants and looks.
+- [Tree Maker guide](https://tactile.earth/trees/llms.txt): Guidance for agents working with trees.
+- [treemaker](https://github.com/andyszy/treemaker): Source code and documentation for growing trees in three.js.
+
 ## More projects
 
 - [Tactile Earth](https://tactile.earth/): Browse the full project collection.

@@ -13,6 +13,10 @@
 - The GLB is in meters, with y up and the foot of the trunk at 0. It has separate `bark` and `leaves` meshes, and `flowers` for a tree in bloom. Leaves use alpha cutout.
 - A tree has roughly 1,000 to 3,500 triangles, counting both sides of each leaf.
 
+## Grow trees in code
+
+- [TypeScript source and examples](https://github.com/andyszy/treemaker#grow-a-tree): clone the repository, run `npm ci` and `npm run build`, then import from `./dist/index.js`. `createTree` makes one tree for three.js and `createGrove` thousands. No hosted API or key is needed.
+
 ## Credits and license
 
 - [Credits](https://tactile.earth/trees/CREDITS.md): the trees come from OpenCities and Jetpack City, and the scans from Poly Haven and ambientCG.
