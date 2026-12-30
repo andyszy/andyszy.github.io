@@ -1015,6 +1015,12 @@
       "examples": [
         {
           "sign": {
+            "name": "Aleksanterinkatu",
+            "name2": "Alexandersgatan"
+          }
+        },
+        {
+          "sign": {
             "name": "Mannerheimintie",
             "name2": "Mannerheimvägen"
           }
