@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tree Maker – Free 3D Tree Generator | Tactile Earth</title>
+  <meta name="description" content="Grow a 3D oak, palm, cherry or pine. Pick from 183 plants, set the height and download a free GLB model or transparent PNG.">
+  <link rel="canonical" href="https://tactile.earth/trees/">
+  <link rel="alternate" type="application/json" title="Plant catalog" href="./catalog.json">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tree Maker · Tactile Earth">
+  <meta property="og:description" content="Pick a plant, grow a tree and download it as a 3D model or a transparent PNG.">
+  <meta property="og:url" content="https://tactile.earth/trees/">
+  <meta property="og:image" content="https://tactile.earth/trees/trees.png">
+  <meta property="og:image:alt" content="A palm, a live oak, a pink cherry, a pine, a jacaranda and a cypress in a row">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Tree Maker",
+      "url": "https://tactile.earth/trees/",
+      "description": "Grow a 3D tree and download it as a GLB model or a transparent PNG.",
+      "image": "https://tactile.earth/trees/trees.png",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and WebGL 2",
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+    }
+  </script>
+  <script type="module" crossorigin src="./assets/index-C1lG7dGJ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three.module-B0SB8wzS.js">
+  <link rel="stylesheet" crossorigin href="./assets/index-CT7tkUav.css">
+</head>
+<body>
+  <header>
+    <a href="https://tactile.earth/">← tactile.earth</a>
+    <h1>Tree Maker</h1>
+    <button id="another">Grow another</button>
+  </header>
+  <main>
+    <div class="sky">
+      <canvas id="view" aria-label="Your tree. Drag to turn it."></canvas>
+      <p role="alert"></p>
+      <div id="amount" role="group" aria-label="How many trees">
+        <button aria-pressed="true" value="one">One tree</button>
+        <button aria-pressed="false" value="wood">2,000 trees</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="fields">
+        <label>Plant<select id="plant"></select></label>
+        <label>Height <output id="tall"></output><input type="range" id="height" min="2" max="40" step="0.5"></label>
+        <label id="flowers" hidden>Flowers<input type="range" id="bloom" min="0" max="1" step="0.05" value="1"></label>
+        <button id="png" disabled>↓ PNG</button>
+        <button id="glb" disabled>↓ 3D model</button>
+      </div>
+      <p id="about"></p>
+      <fieldset>
+        <legend>Choose a tree</legend>
+        <div class="toolbar">
+          <span id="count"></span>
+          <input type="search" id="search" aria-label="Find a plant" placeholder="Find a plant">
+        </div>
+        <p id="empty" hidden>No plants match. Try another name, such as “maple” or “Quercus”.</p>
+        <div id="looks"></div>
+      </fieldset>
+      <details class="guide">
+        <summary>Browse 183 plants</summary>
+        <p>Choose a plant, set its height and download a 3D model for Blender, Unity, Godot or three.js, or a transparent PNG. Related plants often share a look, so these are illustrations, not botanical models.</p>
+        <ul id="directory"><li><a href="#fitzroya">Alerce</a></li>
+<li><a href="#ulmus-americana">American elm</a></li>
+<li><a href="#malus">Apple</a></li>
+<li><a href="#angophora">Apple gum</a></li>
+<li><a href="#araucaria">Araucaria</a></li>
+<li><a href="#thuja">Arborvitae</a></li>
+<li><a href="#areca">Areca palm</a></li>
+<li><a href="#luma">Arrayán</a></li>
+<li><a href="#fraxinus">Ash</a></li>
+<li><a href="#geijera">Australian willow</a></li>
+<li><a href="#taxodium">Bald cypress</a></li>
+<li><a href="#ficus-benghalensis">Banyan</a></li>
+<li><a href="#laurus">Bay laurel</a></li>
+<li><a href="#fagus">Beech</a></li>
+<li><a href="#betula">Birch</a></li>
+<li><a href="#bismarckia">Bismarck palm</a></li>
+<li><a href="#robinia">Black locust</a></li>
+<li><a href="#acacia-melanoxylon">Blackwood</a></li>
+<li><a href="#populus-alba-pyramidalis">Bolle's poplar</a></li>
+<li><a href="#hyophorbe">Bottle palm</a></li>
+<li><a href="#callistemon">Bottlebrush</a></li>
+<li><a href="#lophostemon">Brisbane box</a></li>
+<li><a href="#syzygium">Brush cherry</a></li>
+<li><a href="#dypsis">Butterfly palm</a></li>
+<li><a href="#cordyline">Cabbage tree</a></li>
+<li><a href="#schinus-molle">California pepper</a></li>
+<li><a href="#cinnamomum">Camphor tree</a></li>
+<li><a href="#drimys">Canelo</a></li>
+<li><a href="#ceratonia">Carob</a></li>
+<li><a href="#carpentaria">Carpentaria palm</a></li>
+<li><a href="#cedrus">Cedar</a></li>
+<li><a href="#prunus">Cherry and plum</a></li>
+<li><a href="#prunus-cerasifera">Cherry plum</a></li>
+<li><a href="#gevuina">Chilean hazelnut</a></li>
+<li><a href="#laurelia">Chilean laurel</a></li>
+<li><a href="#jubaea">Chilean wine palm</a></li>
+<li><a href="#cunninghamia">China fir</a></li>
+<li><a href="#ficus-microcarpa">Chinese banyan</a></li>
+<li><a href="#quercus-agrifolia">Coast live oak</a></li>
+<li><a href="#sequoia">Coast redwood</a></li>
+<li><a href="#cocos">Coconut palm</a></li>
+<li><a href="#conifer">Conifer</a></li>
+<li><a href="#acacia-baileyana">Cootamundra wattle</a></li>
+<li><a href="#fagus-sylvatica-purpurea">Copper beech</a></li>
+<li><a href="#corymbia">Corymbia</a></li>
+<li><a href="#lagerstroemia">Crape myrtle</a></li>
+<li><a href="#acer-platanoides-crimson-king">Crimson King maple</a></li>
+<li><a href="#cupressus">Cypress</a></li>
+<li><a href="#quercus-robur-fastigiata">Cypress oak</a></li>
+<li><a href="#callitris">Cypress pine</a></li>
+<li><a href="#phoenix">Date palm</a></li>
+<li><a href="#metasequoia">Dawn redwood</a></li>
+<li><a href="#cornus">Dogwood</a></li>
+<li><a href="#pseudotsuga">Douglas fir</a></li>
+<li><a href="#enterolobium">Ear tree</a></li>
+<li><a href="#ulmus">Elm</a></li>
+<li><a href="#chamaerops">European fan palm</a></li>
+<li><a href="#chamaecyparis">False cypress</a></li>
+<li><a href="#livistona">Fan palm</a></li>
+<li><a href="#afrocarpus">Fern pine</a></li>
+<li><a href="#ficus">Fig</a></li>
+<li><a href="#abies">Fir</a></li>
+<li><a href="#caryota">Fishtail palm</a></li>
+<li><a href="#delonix">Flame tree</a></li>
+<li><a href="#flowering-cherry">Flowering cherry</a></li>
+<li><a href="#cercis-canadensis-forest-pansy">Forest Pansy redbud</a></li>
+<li><a href="#wodyetia">Foxtail palm</a></li>
+<li><a href="#sequoiadendron">Giant sequoia</a></li>
+<li><a href="#ginkgo">Ginkgo</a></li>
+<li><a href="#pseudolarix">Golden larch</a></li>
+<li><a href="#pilgerodendron">Guaitecas cypress</a></li>
+<li><a href="#eucalyptus">Gum tree</a></li>
+<li><a href="#celtis">Hackberry</a></li>
+<li><a href="#corylus">Hazel</a></li>
+<li><a href="#tsuga">Hemlock</a></li>
+<li><a href="#brahea">Hesper palm</a></li>
+<li><a href="#thujopsis">Hiba</a></li>
+<li><a href="#prunus-subhirtella">Higan cherry</a></li>
+<li><a href="#quercus-ilex">Holm oak</a></li>
+<li><a href="#gleditsia">Honey locust</a></li>
+<li><a href="#ostrya">Hop hornbeam</a></li>
+<li><a href="#carpinus">Hornbeam</a></li>
+<li><a href="#aesculus">Horse chestnut</a></li>
+<li><a href="#calocedrus">Incense cedar</a></li>
+<li><a href="#handroanthus">Ipê</a></li>
+<li><a href="#cupressus-sempervirens">Italian cypress</a></li>
+<li><a href="#jacaranda">Jacaranda</a></li>
+<li><a href="#cryptomeria">Japanese cedar</a></li>
+<li><a href="#butia">Jelly palm</a></li>
+<li><a href="#juniperus">Juniper</a></li>
+<li><a href="#prunus-kanzan">Kanzan cherry</a></li>
+<li><a href="#pittosporum-crassifolium">Karo</a></li>
+<li><a href="#agathis">Kauri</a></li>
+<li><a href="#howea">Kentia palm</a></li>
+<li><a href="#gymnocladus">Kentucky coffeetree</a></li>
+<li><a href="#archontophoenix">King palm</a></li>
+<li><a href="#pinus-densiflora">Korean red pine</a></li>
+<li><a href="#rhapis">Lady palm</a></li>
+<li><a href="#larix">Larch</a></li>
+<li><a href="#latania">Latan palm</a></li>
+<li><a href="#cupressocyparis">Leyland cypress</a></li>
+<li><a href="#licuala">Licuala palm</a></li>
+<li><a href="#tilia">Linden</a></li>
+<li><a href="#persea-lingue">Lingue</a></li>
+<li><a href="#populus-nigra-italica">Lombardy poplar</a></li>
+<li><a href="#platanus-x-hispanica">London plane</a></li>
+<li><a href="#pinus-palustris">Longleaf pine</a></li>
+<li><a href="#eriobotrya">Loquat</a></li>
+<li><a href="#pritchardia">Loulu palm</a></li>
+<li><a href="#magnolia">Magnolia</a></li>
+<li><a href="#maytenus">Maitén</a></li>
+<li><a href="#adonidia">Manila palm</a></li>
+<li><a href="#acer">Maple</a></li>
+<li><a href="#maytenus-boaria">Mayten</a></li>
+<li><a href="#prosopis">Mesquite</a></li>
+<li><a href="#ficus-macrophylla">Moreton Bay fig</a></li>
+<li><a href="#myoporum">Myoporum</a></li>
+<li><a href="#metrosideros">New Zealand Christmas tree</a></li>
+<li><a href="#ficus-nitida">Nitida fig</a></li>
+<li><a href="#xanthocyparis">Nootka cypress</a></li>
+<li><a href="#acer-platanoides">Norway maple</a></li>
+<li><a href="#embothrium">Notro</a></li>
+<li><a href="#quercus">Oak</a></li>
+<li><a href="#elaeis">Oil palm</a></li>
+<li><a href="#prunus-okame">Okame cherry</a></li>
+<li><a href="#olea">Olive</a></li>
+<li><a href="#aextoxicon">Olivillo</a></li>
+<li><a href="#styphnolobium">Pagoda tree</a></li>
+<li><a href="#palm">Palm</a></li>
+<li><a href="#sabal">Palmetto</a></li>
+<li><a href="#borassus">Palmyra palm</a></li>
+<li><a href="#melaleuca">Paperbark</a></li>
+<li><a href="#pyrus">Pear</a></li>
+<li><a href="#agonis">Peppermint willow</a></li>
+<li><a href="#pinus">Pine</a></li>
+<li><a href="#pittosporum">Pittosporum</a></li>
+<li><a href="#platanus">Plane tree</a></li>
+<li><a href="#populus">Poplar</a></li>
+<li><a href="#ficus-rubiginosa">Port Jackson fig</a></li>
+<li><a href="#lagunaria">Primrose tree</a></li>
+<li><a href="#saxegothaea">Prince Albert's yew</a></li>
+<li><a href="#ligustrum">Privet</a></li>
+<li><a href="#syagrus">Queen palm</a></li>
+<li><a href="#quillaja">Quillay</a></li>
+<li><a href="#samanea">Rain tree</a></li>
+<li><a href="#corymbia-ficifolia">Red flowering gum</a></li>
+<li><a href="#cercis">Redbud</a></li>
+<li><a href="#ficus-retusa">Retusa fig</a></li>
+<li><a href="#betula-nigra">River birch</a></li>
+<li><a href="#roystonea">Royal palm</a></li>
+<li><a href="#acer-platanoides-royal-red">Royal Red maple</a></li>
+<li><a href="#albizia">Silk tree</a></li>
+<li><a href="#coccothrinax">Silver palm</a></li>
+<li><a href="#prunus-snow-goose">Snow Goose cherry</a></li>
+<li><a href="#ptychosperma">Solitaire palm</a></li>
+<li><a href="#sophora">Sophora</a></li>
+<li><a href="#nothofagus">Southern beech</a></li>
+<li><a href="#quercus-virginiana">Southern live oak</a></li>
+<li><a href="#magnolia-grandiflora">Southern magnolia</a></li>
+<li><a href="#picea">Spruce</a></li>
+<li><a href="#pinus-pinea">Stone pine</a></li>
+<li><a href="#arbutus">Strawberry tree</a></li>
+<li><a href="#arenga">Sugar palm</a></li>
+<li><a href="#liquidambar">Sweetgum</a></li>
+<li><a href="#corypha">Talipot palm</a></li>
+<li><a href="#thrinax">Thatch palm</a></li>
+<li><a href="#tipuana">Tipu tree</a></li>
+<li><a href="#ailanthus">Tree of heaven</a></li>
+<li><a href="#liriodendron">Tulip tree</a></li>
+<li><a href="#nyssa">Tupelo</a></li>
+<li><a href="#eucryphia-cordifolia">Ulmo</a></li>
+<li><a href="#sciadopitys">Umbrella pine</a></li>
+<li><a href="#veitchia">Veitchia palm</a></li>
+<li><a href="#washingtonia">Washington palm</a></li>
+<li><a href="#tristaniopsis">Water gum</a></li>
+<li><a href="#copernicia">Wax palm</a></li>
+<li><a href="#ficus-benjamina">Weeping fig</a></li>
+<li><a href="#salix-babylonica">Weeping willow</a></li>
+<li><a href="#trachycarpus">Windmill palm</a></li>
+<li><a href="#dipterocarpus">Yang tree</a></li>
+<li><a href="#podocarpus">Yellowwood</a></li>
+<li><a href="#prunus-x-yedoensis">Yoshino cherry</a></li>
+<li><a href="#zelkova">Zelkova</a></li></ul>
+      </details>
+      <footer>
+        Trees from <a href="https://opencities.dev">OpenCities</a> and <a href="https://github.com/dannomayernotabot/jetpack-city">Jetpack City</a>
+        · <a href="./CREDITS.md">Credits</a> · <a href="./catalog.json">JSON catalog</a> · <a href="./llms.txt">Agent guide</a> · <a href="./LICENSE">License</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1448 @@
+{
+  "looks": [
+    {
+      "id": "liveoak",
+      "label": "Live oak",
+      "shape": "liveoak",
+      "height": 13,
+      "url": "https://tactile.earth/trees/#liveoak",
+      "plants": [
+        {
+          "id": "quercus-agrifolia",
+          "name": "Coast live oak",
+          "scientific": "Quercus agrifolia",
+          "alsoCalled": [
+            "Coast live oak"
+          ],
+          "url": "https://tactile.earth/trees/#quercus-agrifolia"
+        },
+        {
+          "id": "quercus-virginiana",
+          "name": "Southern live oak",
+          "scientific": "Quercus virginiana",
+          "alsoCalled": [
+            "Live oak",
+            "Southern live oak"
+          ],
+          "url": "https://tactile.earth/trees/#quercus-virginiana"
+        }
+      ]
+    },
+    {
+      "id": "round",
+      "label": "Round tree",
+      "plant": "acer",
+      "shape": "round",
+      "height": 10,
+      "url": "https://tactile.earth/trees/#round",
+      "plants": [
+        {
+          "id": "malus",
+          "name": "Apple",
+          "scientific": "Malus",
+          "url": "https://tactile.earth/trees/#malus"
+        },
+        {
+          "id": "luma",
+          "name": "Arrayán",
+          "scientific": "Luma",
+          "url": "https://tactile.earth/trees/#luma"
+        },
+        {
+          "id": "fraxinus",
+          "name": "Ash",
+          "scientific": "Fraxinus",
+          "url": "https://tactile.earth/trees/#fraxinus"
+        },
+        {
+          "id": "prunus",
+          "name": "Cherry and plum",
+          "scientific": "Prunus",
+          "url": "https://tactile.earth/trees/#prunus"
+        },
+        {
+          "id": "gevuina",
+          "name": "Chilean hazelnut",
+          "scientific": "Gevuina",
+          "url": "https://tactile.earth/trees/#gevuina"
+        },
+        {
+          "id": "lagerstroemia",
+          "name": "Crape myrtle",
+          "scientific": "Lagerstroemia",
+          "url": "https://tactile.earth/trees/#lagerstroemia"
+        },
+        {
+          "id": "cornus",
+          "name": "Dogwood",
+          "scientific": "Cornus",
+          "url": "https://tactile.earth/trees/#cornus"
+        },
+        {
+          "id": "ulmus",
+          "name": "Elm",
+          "scientific": "Ulmus",
+          "url": "https://tactile.earth/trees/#ulmus"
+        },
+        {
+          "id": "ficus",
+          "name": "Fig",
+          "scientific": "Ficus",
+          "url": "https://tactile.earth/trees/#ficus"
+        },
+        {
+          "id": "celtis",
+          "name": "Hackberry",
+          "scientific": "Celtis",
+          "url": "https://tactile.earth/trees/#celtis"
+        },
+        {
+          "id": "persea-lingue",
+          "name": "Lingue",
+          "scientific": "Persea lingue",
+          "url": "https://tactile.earth/trees/#persea-lingue"
+        },
+        {
+          "id": "magnolia",
+          "name": "Magnolia",
+          "scientific": "Magnolia",
+          "url": "https://tactile.earth/trees/#magnolia"
+        },
+        {
+          "id": "maytenus",
+          "name": "Maitén",
+          "scientific": "Maytenus",
+          "url": "https://tactile.earth/trees/#maytenus"
+        },
+        {
+          "id": "acer",
+          "name": "Maple",
+          "scientific": "Acer",
+          "url": "https://tactile.earth/trees/#acer"
+        },
+        {
+          "id": "acer-platanoides",
+          "name": "Norway maple",
+          "scientific": "Acer platanoides",
+          "url": "https://tactile.earth/trees/#acer-platanoides"
+        },
+        {
+          "id": "embothrium",
+          "name": "Notro",
+          "scientific": "Embothrium",
+          "url": "https://tactile.earth/trees/#embothrium"
+        },
+        {
+          "id": "quercus",
+          "name": "Oak",
+          "scientific": "Quercus",
+          "url": "https://tactile.earth/trees/#quercus"
+        },
+        {
+          "id": "aextoxicon",
+          "name": "Olivillo",
+          "scientific": "Aextoxicon",
+          "url": "https://tactile.earth/trees/#aextoxicon"
+        },
+        {
+          "id": "populus",
+          "name": "Poplar",
+          "scientific": "Populus",
+          "url": "https://tactile.earth/trees/#populus"
+        },
+        {
+          "id": "cercis",
+          "name": "Redbud",
+          "scientific": "Cercis",
+          "url": "https://tactile.earth/trees/#cercis"
+        },
+        {
+          "id": "betula-nigra",
+          "name": "River birch",
+          "scientific": "Betula nigra",
+          "url": "https://tactile.earth/trees/#betula-nigra"
+        },
+        {
+          "id": "nyssa",
+          "name": "Tupelo",
+          "scientific": "Nyssa",
+          "url": "https://tactile.earth/trees/#nyssa"
+        },
+        {
+          "id": "eucryphia-cordifolia",
+          "name": "Ulmo",
+          "scientific": "Eucryphia cordifolia",
+          "url": "https://tactile.earth/trees/#eucryphia-cordifolia"
+        },
+        {
+          "id": "zelkova",
+          "name": "Zelkova",
+          "scientific": "Zelkova",
+          "url": "https://tactile.earth/trees/#zelkova"
+        }
+      ]
+    },
+    {
+      "id": "kanzan",
+      "label": "Pink cherry",
+      "shape": "kanzan",
+      "height": 7,
+      "url": "https://tactile.earth/trees/#kanzan",
+      "plants": [
+        {
+          "id": "prunus-kanzan",
+          "name": "Kanzan cherry",
+          "scientific": "Prunus 'Kanzan'",
+          "alsoCalled": [
+            "Prunus serrulata 'Kanzan'",
+            "Prunus serrulata 'Kwanzan'",
+            "Prunus 'Kwanzan'"
+          ],
+          "url": "https://tactile.earth/trees/#prunus-kanzan"
+        },
+        {
+          "id": "prunus-okame",
+          "name": "Okame cherry",
+          "scientific": "Prunus 'Okame'",
+          "url": "https://tactile.earth/trees/#prunus-okame"
+        }
+      ]
+    },
+    {
+      "id": "palm",
+      "label": "Palm",
+      "shape": "palm",
+      "height": 14,
+      "url": "https://tactile.earth/trees/#palm",
+      "plants": [
+        {
+          "id": "areca",
+          "name": "Areca palm",
+          "scientific": "Areca",
+          "url": "https://tactile.earth/trees/#areca"
+        },
+        {
+          "id": "bismarckia",
+          "name": "Bismarck palm",
+          "scientific": "Bismarckia",
+          "url": "https://tactile.earth/trees/#bismarckia"
+        },
+        {
+          "id": "hyophorbe",
+          "name": "Bottle palm",
+          "scientific": "Hyophorbe",
+          "url": "https://tactile.earth/trees/#hyophorbe"
+        },
+        {
+          "id": "dypsis",
+          "name": "Butterfly palm",
+          "scientific": "Dypsis",
+          "url": "https://tactile.earth/trees/#dypsis"
+        },
+        {
+          "id": "cordyline",
+          "name": "Cabbage tree",
+          "scientific": "Cordyline",
+          "url": "https://tactile.earth/trees/#cordyline"
+        },
+        {
+          "id": "carpentaria",
+          "name": "Carpentaria palm",
+          "scientific": "Carpentaria",
+          "url": "https://tactile.earth/trees/#carpentaria"
+        },
+        {
+          "id": "jubaea",
+          "name": "Chilean wine palm",
+          "scientific": "Jubaea",
+          "url": "https://tactile.earth/trees/#jubaea"
+        },
+        {
+          "id": "cocos",
+          "name": "Coconut palm",
+          "scientific": "Cocos",
+          "url": "https://tactile.earth/trees/#cocos"
+        },
+        {
+          "id": "phoenix",
+          "name": "Date palm",
+          "scientific": "Phoenix",
+          "url": "https://tactile.earth/trees/#phoenix"
+        },
+        {
+          "id": "chamaerops",
+          "name": "European fan palm",
+          "scientific": "Chamaerops",
+          "url": "https://tactile.earth/trees/#chamaerops"
+        },
+        {
+          "id": "livistona",
+          "name": "Fan palm",
+          "scientific": "Livistona",
+          "url": "https://tactile.earth/trees/#livistona"
+        },
+        {
+          "id": "caryota",
+          "name": "Fishtail palm",
+          "scientific": "Caryota",
+          "url": "https://tactile.earth/trees/#caryota"
+        },
+        {
+          "id": "wodyetia",
+          "name": "Foxtail palm",
+          "scientific": "Wodyetia",
+          "url": "https://tactile.earth/trees/#wodyetia"
+        },
+        {
+          "id": "brahea",
+          "name": "Hesper palm",
+          "scientific": "Brahea",
+          "url": "https://tactile.earth/trees/#brahea"
+        },
+        {
+          "id": "butia",
+          "name": "Jelly palm",
+          "scientific": "Butia",
+          "url": "https://tactile.earth/trees/#butia"
+        },
+        {
+          "id": "howea",
+          "name": "Kentia palm",
+          "scientific": "Howea",
+          "url": "https://tactile.earth/trees/#howea"
+        },
+        {
+          "id": "archontophoenix",
+          "name": "King palm",
+          "scientific": "Archontophoenix",
+          "url": "https://tactile.earth/trees/#archontophoenix"
+        },
+        {
+          "id": "rhapis",
+          "name": "Lady palm",
+          "scientific": "Rhapis",
+          "url": "https://tactile.earth/trees/#rhapis"
+        },
+        {
+          "id": "latania",
+          "name": "Latan palm",
+          "scientific": "Latania",
+          "url": "https://tactile.earth/trees/#latania"
+        },
+        {
+          "id": "licuala",
+          "name": "Licuala palm",
+          "scientific": "Licuala",
+          "url": "https://tactile.earth/trees/#licuala"
+        },
+        {
+          "id": "pritchardia",
+          "name": "Loulu palm",
+          "scientific": "Pritchardia",
+          "url": "https://tactile.earth/trees/#pritchardia"
+        },
+        {
+          "id": "adonidia",
+          "name": "Manila palm",
+          "scientific": "Adonidia",
+          "url": "https://tactile.earth/trees/#adonidia"
+        },
+        {
+          "id": "elaeis",
+          "name": "Oil palm",
+          "scientific": "Elaeis",
+          "url": "https://tactile.earth/trees/#elaeis"
+        },
+        {
+          "id": "palm",
+          "name": "Palm",
+          "scientific": "Arecaceae",
+          "alsoCalled": [
+            "Palm"
+          ],
+          "url": "https://tactile.earth/trees/#palm"
+        },
+        {
+          "id": "sabal",
+          "name": "Palmetto",
+          "scientific": "Sabal",
+          "url": "https://tactile.earth/trees/#sabal"
+        },
+        {
+          "id": "borassus",
+          "name": "Palmyra palm",
+          "scientific": "Borassus",
+          "url": "https://tactile.earth/trees/#borassus"
+        },
+        {
+          "id": "syagrus",
+          "name": "Queen palm",
+          "scientific": "Syagrus",
+          "url": "https://tactile.earth/trees/#syagrus"
+        },
+        {
+          "id": "roystonea",
+          "name": "Royal palm",
+          "scientific": "Roystonea",
+          "url": "https://tactile.earth/trees/#roystonea"
+        },
+        {
+          "id": "coccothrinax",
+          "name": "Silver palm",
+          "scientific": "Coccothrinax",
+          "url": "https://tactile.earth/trees/#coccothrinax"
+        },
+        {
+          "id": "ptychosperma",
+          "name": "Solitaire palm",
+          "scientific": "Ptychosperma",
+          "url": "https://tactile.earth/trees/#ptychosperma"
+        },
+        {
+          "id": "arenga",
+          "name": "Sugar palm",
+          "scientific": "Arenga",
+          "url": "https://tactile.earth/trees/#arenga"
+        },
+        {
+          "id": "corypha",
+          "name": "Talipot palm",
+          "scientific": "Corypha",
+          "url": "https://tactile.earth/trees/#corypha"
+        },
+        {
+          "id": "thrinax",
+          "name": "Thatch palm",
+          "scientific": "Thrinax",
+          "url": "https://tactile.earth/trees/#thrinax"
+        },
+        {
+          "id": "veitchia",
+          "name": "Veitchia palm",
+          "scientific": "Veitchia",
+          "url": "https://tactile.earth/trees/#veitchia"
+        },
+        {
+          "id": "washingtonia",
+          "name": "Washington palm",
+          "scientific": "Washingtonia",
+          "url": "https://tactile.earth/trees/#washingtonia"
+        },
+        {
+          "id": "copernicia",
+          "name": "Wax palm",
+          "scientific": "Copernicia",
+          "url": "https://tactile.earth/trees/#copernicia"
+        },
+        {
+          "id": "trachycarpus",
+          "name": "Windmill palm",
+          "scientific": "Trachycarpus",
+          "url": "https://tactile.earth/trees/#trachycarpus"
+        }
+      ]
+    },
+    {
+      "id": "pine",
+      "label": "Pine",
+      "shape": "cone",
+      "form": "pine",
+      "height": 22,
+      "url": "https://tactile.earth/trees/#pine",
+      "plants": [
+        {
+          "id": "araucaria",
+          "name": "Araucaria",
+          "scientific": "Araucaria",
+          "url": "https://tactile.earth/trees/#araucaria"
+        },
+        {
+          "id": "pinus-palustris",
+          "name": "Longleaf pine",
+          "scientific": "Pinus palustris",
+          "alsoCalled": [
+            "Longleaf pine"
+          ],
+          "url": "https://tactile.earth/trees/#pinus-palustris"
+        },
+        {
+          "id": "pinus",
+          "name": "Pine",
+          "scientific": "Pinus",
+          "url": "https://tactile.earth/trees/#pinus"
+        },
+        {
+          "id": "sciadopitys",
+          "name": "Umbrella pine",
+          "scientific": "Sciadopitys",
+          "url": "https://tactile.earth/trees/#sciadopitys"
+        }
+      ]
+    },
+    {
+      "id": "jacaranda",
+      "label": "Jacaranda",
+      "shape": "jacaranda",
+      "height": 11,
+      "url": "https://tactile.earth/trees/#jacaranda",
+      "plants": [
+        {
+          "id": "jacaranda",
+          "name": "Jacaranda",
+          "scientific": "Jacaranda",
+          "url": "https://tactile.earth/trees/#jacaranda"
+        }
+      ]
+    },
+    {
+      "id": "banyan",
+      "label": "Banyan",
+      "shape": "banyan",
+      "height": 16,
+      "url": "https://tactile.earth/trees/#banyan",
+      "plants": [
+        {
+          "id": "ficus-benghalensis",
+          "name": "Banyan",
+          "scientific": "Ficus benghalensis",
+          "alsoCalled": [
+            "Ficus bengalensis",
+            "Banyan",
+            "Indian banyan"
+          ],
+          "url": "https://tactile.earth/trees/#ficus-benghalensis"
+        },
+        {
+          "id": "ficus-microcarpa",
+          "name": "Chinese banyan",
+          "scientific": "Ficus microcarpa",
+          "alsoCalled": [
+            "Chinese banyan"
+          ],
+          "url": "https://tactile.earth/trees/#ficus-microcarpa"
+        },
+        {
+          "id": "ficus-macrophylla",
+          "name": "Moreton Bay fig",
+          "scientific": "Ficus macrophylla",
+          "alsoCalled": [
+            "Moreton Bay fig"
+          ],
+          "url": "https://tactile.earth/trees/#ficus-macrophylla"
+        },
+        {
+          "id": "ficus-nitida",
+          "name": "Nitida fig",
+          "scientific": "Ficus nitida",
+          "url": "https://tactile.earth/trees/#ficus-nitida"
+        },
+        {
+          "id": "ficus-rubiginosa",
+          "name": "Port Jackson fig",
+          "scientific": "Ficus rubiginosa",
+          "url": "https://tactile.earth/trees/#ficus-rubiginosa"
+        },
+        {
+          "id": "ficus-retusa",
+          "name": "Retusa fig",
+          "scientific": "Ficus retusa",
+          "url": "https://tactile.earth/trees/#ficus-retusa"
+        },
+        {
+          "id": "ficus-benjamina",
+          "name": "Weeping fig",
+          "scientific": "Ficus benjamina",
+          "url": "https://tactile.earth/trees/#ficus-benjamina"
+        }
+      ]
+    },
+    {
+      "id": "weeping",
+      "label": "Weeping willow",
+      "shape": "weeping",
+      "height": 11,
+      "url": "https://tactile.earth/trees/#weeping",
+      "plants": [
+        {
+          "id": "geijera",
+          "name": "Australian willow",
+          "scientific": "Geijera",
+          "url": "https://tactile.earth/trees/#geijera"
+        },
+        {
+          "id": "schinus-molle",
+          "name": "California pepper",
+          "scientific": "Schinus molle",
+          "url": "https://tactile.earth/trees/#schinus-molle"
+        },
+        {
+          "id": "maytenus-boaria",
+          "name": "Mayten",
+          "scientific": "Maytenus boaria",
+          "url": "https://tactile.earth/trees/#maytenus-boaria"
+        },
+        {
+          "id": "agonis",
+          "name": "Peppermint willow",
+          "scientific": "Agonis",
+          "url": "https://tactile.earth/trees/#agonis"
+        },
+        {
+          "id": "salix-babylonica",
+          "name": "Weeping willow",
+          "scientific": "Salix babylonica",
+          "alsoCalled": [
+            "Weeping willow"
+          ],
+          "url": "https://tactile.earth/trees/#salix-babylonica"
+        }
+      ]
+    },
+    {
+      "id": "parasol",
+      "label": "Stone pine",
+      "shape": "parasol",
+      "height": 17,
+      "url": "https://tactile.earth/trees/#parasol",
+      "plants": [
+        {
+          "id": "pinus-densiflora",
+          "name": "Korean red pine",
+          "scientific": "Pinus densiflora",
+          "alsoCalled": [
+            "Japanese red pine",
+            "Korean red pine"
+          ],
+          "url": "https://tactile.earth/trees/#pinus-densiflora"
+        },
+        {
+          "id": "pinus-pinea",
+          "name": "Stone pine",
+          "scientific": "Pinus pinea",
+          "alsoCalled": [
+            "P. pinea",
+            "Stone pine",
+            "Umbrella pine",
+            "Parasol pine",
+            "Italian stone pine",
+            "Italian umbrella pine",
+            "Italian parasol pine",
+            "Roman stone pine",
+            "Roman umbrella pine",
+            "Roman parasol pine"
+          ],
+          "url": "https://tactile.earth/trees/#pinus-pinea"
+        }
+      ]
+    },
+    {
+      "id": "umbrella",
+      "label": "Rain tree",
+      "shape": "umbrella",
+      "height": 15,
+      "url": "https://tactile.earth/trees/#umbrella",
+      "plants": [
+        {
+          "id": "enterolobium",
+          "name": "Ear tree",
+          "scientific": "Enterolobium",
+          "url": "https://tactile.earth/trees/#enterolobium"
+        },
+        {
+          "id": "samanea",
+          "name": "Rain tree",
+          "scientific": "Samanea",
+          "alsoCalled": [
+            "Albizia saman",
+            "Saminea saman",
+            "Pithecellobium saman",
+            "Mimosa saman",
+            "Acacia saman",
+            "Monkeypod",
+            "Monkey pod",
+            "Monkey-pod",
+            "Rain tree"
+          ],
+          "url": "https://tactile.earth/trees/#samanea"
+        }
+      ]
+    },
+    {
+      "id": "cedar",
+      "label": "Cedar",
+      "shape": "cone",
+      "form": "cedar",
+      "height": 24,
+      "url": "https://tactile.earth/trees/#cedar",
+      "plants": [
+        {
+          "id": "fitzroya",
+          "name": "Alerce",
+          "scientific": "Fitzroya",
+          "url": "https://tactile.earth/trees/#fitzroya"
+        },
+        {
+          "id": "thuja",
+          "name": "Arborvitae",
+          "scientific": "Thuja",
+          "url": "https://tactile.earth/trees/#thuja"
+        },
+        {
+          "id": "taxodium",
+          "name": "Bald cypress",
+          "scientific": "Taxodium",
+          "url": "https://tactile.earth/trees/#taxodium"
+        },
+        {
+          "id": "cedrus",
+          "name": "Cedar",
+          "scientific": "Cedrus",
+          "url": "https://tactile.earth/trees/#cedrus"
+        },
+        {
+          "id": "sequoia",
+          "name": "Coast redwood",
+          "scientific": "Sequoia",
+          "url": "https://tactile.earth/trees/#sequoia"
+        },
+        {
+          "id": "cupressus",
+          "name": "Cypress",
+          "scientific": "Cupressus",
+          "url": "https://tactile.earth/trees/#cupressus"
+        },
+        {
+          "id": "callitris",
+          "name": "Cypress pine",
+          "scientific": "Callitris",
+          "url": "https://tactile.earth/trees/#callitris"
+        },
+        {
+          "id": "metasequoia",
+          "name": "Dawn redwood",
+          "scientific": "Metasequoia",
+          "url": "https://tactile.earth/trees/#metasequoia"
+        },
+        {
+          "id": "chamaecyparis",
+          "name": "False cypress",
+          "scientific": "Chamaecyparis",
+          "url": "https://tactile.earth/trees/#chamaecyparis"
+        },
+        {
+          "id": "sequoiadendron",
+          "name": "Giant sequoia",
+          "scientific": "Sequoiadendron",
+          "url": "https://tactile.earth/trees/#sequoiadendron"
+        },
+        {
+          "id": "pilgerodendron",
+          "name": "Guaitecas cypress",
+          "scientific": "Pilgerodendron",
+          "url": "https://tactile.earth/trees/#pilgerodendron"
+        },
+        {
+          "id": "tsuga",
+          "name": "Hemlock",
+          "scientific": "Tsuga",
+          "url": "https://tactile.earth/trees/#tsuga"
+        },
+        {
+          "id": "thujopsis",
+          "name": "Hiba",
+          "scientific": "Thujopsis",
+          "url": "https://tactile.earth/trees/#thujopsis"
+        },
+        {
+          "id": "calocedrus",
+          "name": "Incense cedar",
+          "scientific": "Calocedrus",
+          "url": "https://tactile.earth/trees/#calocedrus"
+        },
+        {
+          "id": "cryptomeria",
+          "name": "Japanese cedar",
+          "scientific": "Cryptomeria",
+          "url": "https://tactile.earth/trees/#cryptomeria"
+        },
+        {
+          "id": "juniperus",
+          "name": "Juniper",
+          "scientific": "Juniperus",
+          "url": "https://tactile.earth/trees/#juniperus"
+        },
+        {
+          "id": "agathis",
+          "name": "Kauri",
+          "scientific": "Agathis",
+          "url": "https://tactile.earth/trees/#agathis"
+        },
+        {
+          "id": "cupressocyparis",
+          "name": "Leyland cypress",
+          "scientific": "Cupressocyparis",
+          "alsoCalled": [
+            "Hesperotropsis",
+            "Cuprocyparis"
+          ],
+          "url": "https://tactile.earth/trees/#cupressocyparis"
+        },
+        {
+          "id": "xanthocyparis",
+          "name": "Nootka cypress",
+          "scientific": "Xanthocyparis",
+          "url": "https://tactile.earth/trees/#xanthocyparis"
+        },
+        {
+          "id": "saxegothaea",
+          "name": "Prince Albert's yew",
+          "scientific": "Saxegothaea",
+          "url": "https://tactile.earth/trees/#saxegothaea"
+        },
+        {
+          "id": "podocarpus",
+          "name": "Yellowwood",
+          "scientific": "Podocarpus",
+          "url": "https://tactile.earth/trees/#podocarpus"
+        }
+      ]
+    },
+    {
+      "id": "fir",
+      "label": "Fir",
+      "shape": "cone",
+      "form": "fir",
+      "height": 20,
+      "url": "https://tactile.earth/trees/#fir",
+      "plants": [
+        {
+          "id": "cunninghamia",
+          "name": "China fir",
+          "scientific": "Cunninghamia",
+          "url": "https://tactile.earth/trees/#cunninghamia"
+        },
+        {
+          "id": "conifer",
+          "name": "Conifer",
+          "scientific": "Pinopsida",
+          "url": "https://tactile.earth/trees/#conifer"
+        },
+        {
+          "id": "pseudotsuga",
+          "name": "Douglas fir",
+          "scientific": "Pseudotsuga",
+          "url": "https://tactile.earth/trees/#pseudotsuga"
+        },
+        {
+          "id": "abies",
+          "name": "Fir",
+          "scientific": "Abies",
+          "url": "https://tactile.earth/trees/#abies"
+        },
+        {
+          "id": "pseudolarix",
+          "name": "Golden larch",
+          "scientific": "Pseudolarix",
+          "url": "https://tactile.earth/trees/#pseudolarix"
+        },
+        {
+          "id": "larix",
+          "name": "Larch",
+          "scientific": "Larix",
+          "url": "https://tactile.earth/trees/#larix"
+        },
+        {
+          "id": "picea",
+          "name": "Spruce",
+          "scientific": "Picea",
+          "url": "https://tactile.earth/trees/#picea"
+        }
+      ]
+    },
+    {
+      "id": "cherry",
+      "label": "White cherry",
+      "shape": "cherry",
+      "height": 7,
+      "url": "https://tactile.earth/trees/#cherry",
+      "plants": [
+        {
+          "id": "flowering-cherry",
+          "name": "Flowering cherry",
+          "scientific": "Prunus flowering cherry",
+          "alsoCalled": [
+            "Flowering cherry",
+            "Prunus serrulata",
+            "Prunus speciosa"
+          ],
+          "url": "https://tactile.earth/trees/#flowering-cherry"
+        },
+        {
+          "id": "prunus-subhirtella",
+          "name": "Higan cherry",
+          "scientific": "Prunus subhirtella",
+          "url": "https://tactile.earth/trees/#prunus-subhirtella"
+        },
+        {
+          "id": "prunus-snow-goose",
+          "name": "Snow Goose cherry",
+          "scientific": "Prunus 'Snow Goose'",
+          "alsoCalled": [
+            "Prunus serrulata 'Snowgoose'"
+          ],
+          "url": "https://tactile.earth/trees/#prunus-snow-goose"
+        },
+        {
+          "id": "prunus-x-yedoensis",
+          "name": "Yoshino cherry",
+          "scientific": "Prunus x yedoensis",
+          "url": "https://tactile.earth/trees/#prunus-x-yedoensis"
+        }
+      ]
+    },
+    {
+      "id": "spreading",
+      "label": "Plane tree",
+      "shape": "spreading",
+      "height": 16,
+      "url": "https://tactile.earth/trees/#spreading",
+      "plants": [
+        {
+          "id": "ulmus-americana",
+          "name": "American elm",
+          "scientific": "Ulmus americana",
+          "url": "https://tactile.earth/trees/#ulmus-americana"
+        },
+        {
+          "id": "platanus-x-hispanica",
+          "name": "London plane",
+          "scientific": "Platanus x hispanica",
+          "alsoCalled": [
+            "Platanus x acerifolia"
+          ],
+          "url": "https://tactile.earth/trees/#platanus-x-hispanica"
+        },
+        {
+          "id": "prosopis",
+          "name": "Mesquite",
+          "scientific": "Prosopis",
+          "alsoCalled": [
+            "Kiawe",
+            "Neltuma",
+            "Mesquite"
+          ],
+          "url": "https://tactile.earth/trees/#prosopis"
+        },
+        {
+          "id": "platanus",
+          "name": "Plane tree",
+          "scientific": "Platanus",
+          "url": "https://tactile.earth/trees/#platanus"
+        }
+      ]
+    },
+    {
+      "id": "column",
+      "label": "Cypress",
+      "shape": "column",
+      "height": 15,
+      "url": "https://tactile.earth/trees/#column",
+      "plants": [
+        {
+          "id": "populus-alba-pyramidalis",
+          "name": "Bolle's poplar",
+          "scientific": "Populus alba 'Pyramidalis'",
+          "url": "https://tactile.earth/trees/#populus-alba-pyramidalis"
+        },
+        {
+          "id": "quercus-robur-fastigiata",
+          "name": "Cypress oak",
+          "scientific": "Quercus robur 'Fastigiata'",
+          "alsoCalled": [
+            "Quercus robur 'Fastigiate Koster'"
+          ],
+          "url": "https://tactile.earth/trees/#quercus-robur-fastigiata"
+        },
+        {
+          "id": "cupressus-sempervirens",
+          "name": "Italian cypress",
+          "scientific": "Cupressus sempervirens",
+          "url": "https://tactile.earth/trees/#cupressus-sempervirens"
+        },
+        {
+          "id": "populus-nigra-italica",
+          "name": "Lombardy poplar",
+          "scientific": "Populus nigra 'Italica'",
+          "alsoCalled": [
+            "Populus italica",
+            "Populus nigra pyramidalis"
+          ],
+          "url": "https://tactile.earth/trees/#populus-nigra-italica"
+        }
+      ]
+    },
+    {
+      "id": "slender",
+      "label": "Birch",
+      "shape": "slender",
+      "height": 13,
+      "url": "https://tactile.earth/trees/#slender",
+      "plants": [
+        {
+          "id": "betula",
+          "name": "Birch",
+          "scientific": "Betula",
+          "url": "https://tactile.earth/trees/#betula"
+        }
+      ]
+    },
+    {
+      "id": "red",
+      "label": "Red-leaved tree",
+      "shape": "round",
+      "leaves": "red",
+      "height": 9,
+      "url": "https://tactile.earth/trees/#red",
+      "plants": [
+        {
+          "id": "prunus-cerasifera",
+          "name": "Cherry plum",
+          "scientific": "Prunus cerasifera",
+          "url": "https://tactile.earth/trees/#prunus-cerasifera"
+        },
+        {
+          "id": "fagus-sylvatica-purpurea",
+          "name": "Copper beech",
+          "scientific": "Fagus sylvatica 'Purpurea'",
+          "alsoCalled": [
+            "Fagus purpurea",
+            "Fagus sylvatica 'Atropurpurea'",
+            "Fagus sylvatica 'Atropunicea'"
+          ],
+          "url": "https://tactile.earth/trees/#fagus-sylvatica-purpurea"
+        },
+        {
+          "id": "acer-platanoides-crimson-king",
+          "name": "Crimson King maple",
+          "scientific": "Acer platanoides 'Crimson King'",
+          "url": "https://tactile.earth/trees/#acer-platanoides-crimson-king"
+        },
+        {
+          "id": "cercis-canadensis-forest-pansy",
+          "name": "Forest Pansy redbud",
+          "scientific": "Cercis canadensis 'Forest Pansy'",
+          "url": "https://tactile.earth/trees/#cercis-canadensis-forest-pansy"
+        },
+        {
+          "id": "acer-platanoides-royal-red",
+          "name": "Royal Red maple",
+          "scientific": "Acer platanoides 'Royal Red'",
+          "url": "https://tactile.earth/trees/#acer-platanoides-royal-red"
+        }
+      ]
+    },
+    {
+      "id": "oval",
+      "label": "Oval tree",
+      "shape": "oval",
+      "height": 13,
+      "url": "https://tactile.earth/trees/#oval",
+      "plants": [
+        {
+          "id": "fagus",
+          "name": "Beech",
+          "scientific": "Fagus",
+          "url": "https://tactile.earth/trees/#fagus"
+        },
+        {
+          "id": "drimys",
+          "name": "Canelo",
+          "scientific": "Drimys",
+          "url": "https://tactile.earth/trees/#drimys"
+        },
+        {
+          "id": "laurelia",
+          "name": "Chilean laurel",
+          "scientific": "Laurelia",
+          "url": "https://tactile.earth/trees/#laurelia"
+        },
+        {
+          "id": "ginkgo",
+          "name": "Ginkgo",
+          "scientific": "Ginkgo",
+          "url": "https://tactile.earth/trees/#ginkgo"
+        },
+        {
+          "id": "corylus",
+          "name": "Hazel",
+          "scientific": "Corylus",
+          "url": "https://tactile.earth/trees/#corylus"
+        },
+        {
+          "id": "ostrya",
+          "name": "Hop hornbeam",
+          "scientific": "Ostrya",
+          "url": "https://tactile.earth/trees/#ostrya"
+        },
+        {
+          "id": "carpinus",
+          "name": "Hornbeam",
+          "scientific": "Carpinus",
+          "url": "https://tactile.earth/trees/#carpinus"
+        },
+        {
+          "id": "aesculus",
+          "name": "Horse chestnut",
+          "scientific": "Aesculus",
+          "url": "https://tactile.earth/trees/#aesculus"
+        },
+        {
+          "id": "tilia",
+          "name": "Linden",
+          "scientific": "Tilia",
+          "url": "https://tactile.earth/trees/#tilia"
+        },
+        {
+          "id": "pyrus",
+          "name": "Pear",
+          "scientific": "Pyrus",
+          "url": "https://tactile.earth/trees/#pyrus"
+        },
+        {
+          "id": "quillaja",
+          "name": "Quillay",
+          "scientific": "Quillaja",
+          "url": "https://tactile.earth/trees/#quillaja"
+        },
+        {
+          "id": "nothofagus",
+          "name": "Southern beech",
+          "scientific": "Nothofagus",
+          "url": "https://tactile.earth/trees/#nothofagus"
+        },
+        {
+          "id": "liquidambar",
+          "name": "Sweetgum",
+          "scientific": "Liquidambar",
+          "url": "https://tactile.earth/trees/#liquidambar"
+        },
+        {
+          "id": "liriodendron",
+          "name": "Tulip tree",
+          "scientific": "Liriodendron",
+          "url": "https://tactile.earth/trees/#liriodendron"
+        }
+      ]
+    },
+    {
+      "id": "layered",
+      "label": "Layered tree",
+      "shape": "layered",
+      "height": 11,
+      "url": "https://tactile.earth/trees/#layered",
+      "plants": [
+        {
+          "id": "robinia",
+          "name": "Black locust",
+          "scientific": "Robinia",
+          "url": "https://tactile.earth/trees/#robinia"
+        },
+        {
+          "id": "delonix",
+          "name": "Flame tree",
+          "scientific": "Delonix",
+          "url": "https://tactile.earth/trees/#delonix"
+        },
+        {
+          "id": "gleditsia",
+          "name": "Honey locust",
+          "scientific": "Gleditsia",
+          "url": "https://tactile.earth/trees/#gleditsia"
+        },
+        {
+          "id": "gymnocladus",
+          "name": "Kentucky coffeetree",
+          "scientific": "Gymnocladus",
+          "url": "https://tactile.earth/trees/#gymnocladus"
+        },
+        {
+          "id": "styphnolobium",
+          "name": "Pagoda tree",
+          "scientific": "Styphnolobium",
+          "url": "https://tactile.earth/trees/#styphnolobium"
+        },
+        {
+          "id": "albizia",
+          "name": "Silk tree",
+          "scientific": "Albizia",
+          "url": "https://tactile.earth/trees/#albizia"
+        },
+        {
+          "id": "sophora",
+          "name": "Sophora",
+          "scientific": "Sophora",
+          "url": "https://tactile.earth/trees/#sophora"
+        },
+        {
+          "id": "tipuana",
+          "name": "Tipu tree",
+          "scientific": "Tipuana",
+          "url": "https://tactile.earth/trees/#tipuana"
+        },
+        {
+          "id": "ailanthus",
+          "name": "Tree of heaven",
+          "scientific": "Ailanthus",
+          "url": "https://tactile.earth/trees/#ailanthus"
+        }
+      ]
+    },
+    {
+      "id": "open",
+      "label": "Eucalyptus",
+      "plant": "eucalyptus",
+      "shape": "open",
+      "height": 18,
+      "url": "https://tactile.earth/trees/#open",
+      "plants": [
+        {
+          "id": "angophora",
+          "name": "Apple gum",
+          "scientific": "Angophora",
+          "url": "https://tactile.earth/trees/#angophora"
+        },
+        {
+          "id": "corymbia",
+          "name": "Corymbia",
+          "scientific": "Corymbia",
+          "url": "https://tactile.earth/trees/#corymbia"
+        },
+        {
+          "id": "eucalyptus",
+          "name": "Gum tree",
+          "scientific": "Eucalyptus",
+          "url": "https://tactile.earth/trees/#eucalyptus"
+        },
+        {
+          "id": "melaleuca",
+          "name": "Paperbark",
+          "scientific": "Melaleuca",
+          "url": "https://tactile.earth/trees/#melaleuca"
+        },
+        {
+          "id": "dipterocarpus",
+          "name": "Yang tree",
+          "scientific": "Dipterocarpus",
+          "url": "https://tactile.earth/trees/#dipterocarpus"
+        }
+      ]
+    },
+    {
+      "id": "olive",
+      "label": "Olive",
+      "shape": "olive",
+      "height": 6,
+      "url": "https://tactile.earth/trees/#olive",
+      "plants": [
+        {
+          "id": "acacia-baileyana",
+          "name": "Cootamundra wattle",
+          "scientific": "Acacia baileyana",
+          "url": "https://tactile.earth/trees/#acacia-baileyana"
+        },
+        {
+          "id": "pittosporum-crassifolium",
+          "name": "Karo",
+          "scientific": "Pittosporum crassifolium",
+          "url": "https://tactile.earth/trees/#pittosporum-crassifolium"
+        },
+        {
+          "id": "olea",
+          "name": "Olive",
+          "scientific": "Olea",
+          "url": "https://tactile.earth/trees/#olea"
+        }
+      ]
+    },
+    {
+      "id": "evergreen",
+      "label": "Dense evergreen",
+      "shape": "evergreen",
+      "height": 10,
+      "url": "https://tactile.earth/trees/#evergreen",
+      "plants": [
+        {
+          "id": "laurus",
+          "name": "Bay laurel",
+          "scientific": "Laurus",
+          "url": "https://tactile.earth/trees/#laurus"
+        },
+        {
+          "id": "acacia-melanoxylon",
+          "name": "Blackwood",
+          "scientific": "Acacia melanoxylon",
+          "url": "https://tactile.earth/trees/#acacia-melanoxylon"
+        },
+        {
+          "id": "lophostemon",
+          "name": "Brisbane box",
+          "scientific": "Lophostemon",
+          "alsoCalled": [
+            "Tristania conferta"
+          ],
+          "url": "https://tactile.earth/trees/#lophostemon"
+        },
+        {
+          "id": "syzygium",
+          "name": "Brush cherry",
+          "scientific": "Syzygium",
+          "url": "https://tactile.earth/trees/#syzygium"
+        },
+        {
+          "id": "cinnamomum",
+          "name": "Camphor tree",
+          "scientific": "Cinnamomum",
+          "url": "https://tactile.earth/trees/#cinnamomum"
+        },
+        {
+          "id": "ceratonia",
+          "name": "Carob",
+          "scientific": "Ceratonia",
+          "url": "https://tactile.earth/trees/#ceratonia"
+        },
+        {
+          "id": "afrocarpus",
+          "name": "Fern pine",
+          "scientific": "Afrocarpus",
+          "alsoCalled": [
+            "Podocarpus gracilior",
+            "Podocarpus gracilor"
+          ],
+          "url": "https://tactile.earth/trees/#afrocarpus"
+        },
+        {
+          "id": "quercus-ilex",
+          "name": "Holm oak",
+          "scientific": "Quercus ilex",
+          "alsoCalled": [
+            "Holly oak"
+          ],
+          "url": "https://tactile.earth/trees/#quercus-ilex"
+        },
+        {
+          "id": "eriobotrya",
+          "name": "Loquat",
+          "scientific": "Eriobotrya",
+          "url": "https://tactile.earth/trees/#eriobotrya"
+        },
+        {
+          "id": "myoporum",
+          "name": "Myoporum",
+          "scientific": "Myoporum",
+          "url": "https://tactile.earth/trees/#myoporum"
+        },
+        {
+          "id": "metrosideros",
+          "name": "New Zealand Christmas tree",
+          "scientific": "Metrosideros",
+          "url": "https://tactile.earth/trees/#metrosideros"
+        },
+        {
+          "id": "pittosporum",
+          "name": "Pittosporum",
+          "scientific": "Pittosporum",
+          "url": "https://tactile.earth/trees/#pittosporum"
+        },
+        {
+          "id": "lagunaria",
+          "name": "Primrose tree",
+          "scientific": "Lagunaria",
+          "url": "https://tactile.earth/trees/#lagunaria"
+        },
+        {
+          "id": "ligustrum",
+          "name": "Privet",
+          "scientific": "Ligustrum",
+          "url": "https://tactile.earth/trees/#ligustrum"
+        },
+        {
+          "id": "corymbia-ficifolia",
+          "name": "Red flowering gum",
+          "scientific": "Corymbia ficifolia",
+          "alsoCalled": [
+            "Eucalyptus ficifolia"
+          ],
+          "url": "https://tactile.earth/trees/#corymbia-ficifolia"
+        },
+        {
+          "id": "magnolia-grandiflora",
+          "name": "Southern magnolia",
+          "scientific": "Magnolia grandiflora",
+          "url": "https://tactile.earth/trees/#magnolia-grandiflora"
+        },
+        {
+          "id": "tristaniopsis",
+          "name": "Water gum",
+          "scientific": "Tristaniopsis",
+          "alsoCalled": [
+            "Tristania laurina"
+          ],
+          "url": "https://tactile.earth/trees/#tristaniopsis"
+        }
+      ]
+    },
+    {
+      "id": "strawberry",
+      "label": "Strawberry tree",
+      "shape": "strawberry",
+      "height": 7,
+      "url": "https://tactile.earth/trees/#strawberry",
+      "plants": [
+        {
+          "id": "arbutus",
+          "name": "Strawberry tree",
+          "scientific": "Arbutus",
+          "url": "https://tactile.earth/trees/#arbutus"
+        }
+      ]
+    },
+    {
+      "id": "bottlebrush",
+      "label": "Bottlebrush",
+      "shape": "bottlebrush",
+      "height": 6,
+      "url": "https://tactile.earth/trees/#bottlebrush",
+      "plants": [
+        {
+          "id": "callistemon",
+          "name": "Bottlebrush",
+          "scientific": "Callistemon",
+          "url": "https://tactile.earth/trees/#callistemon"
+        }
+      ]
+    },
+    {
+      "id": "ipe",
+      "label": "Ipê",
+      "shape": "ipe",
+      "height": 12,
+      "url": "https://tactile.earth/trees/#ipe",
+      "plants": [
+        {
+          "id": "handroanthus",
+          "name": "Ipê",
+          "scientific": "Handroanthus",
+          "url": "https://tactile.earth/trees/#handroanthus"
+        }
+      ]
+    },
+    {
+      "id": "scrub",
+      "label": "Hillside shrub",
+      "shape": "scrub",
+      "height": 2.5,
+      "url": "https://tactile.earth/trees/#scrub",
+      "plants": []
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Tree Maker
+
+> Grow a 3D tree in a browser and download it as a GLB model or a transparent PNG. 183 plants share 26 looks. These are illustrations for games, maps and scenes, not botanical models.
+
+## Find a tree
+
+- [Tree Maker](https://tactile.earth/trees/): choose a plant, set its height and download it. Everything happens in the browser. No account or API key is needed.
+- [JSON catalog](https://tactile.earth/trees/catalog.json): `looks[]` has `id`, `label`, `shape`, `height` and `url`. Each look's `plants[]` has `id`, `name`, `scientific`, `alsoCalled` and `url`. Heights are guesses in meters.
+- Link to a plant by its id, such as [the Kanzan cherry](https://tactile.earth/trees/#prunus-kanzan) or [the stone pine](https://tactile.earth/trees/#pinus-pinea).
+
+## Use a model
+
+- The GLB is in meters, with y up and the foot of the trunk at 0. It has separate `bark` and `leaves` meshes, and `flowers` for a tree in bloom. Leaves use alpha cutout.
+- A tree has roughly 1,000 to 3,500 triangles, counting both sides of each leaf.
+
+## Credits and license
+
+- [Credits](https://tactile.earth/trees/CREDITS.md): the trees come from OpenCities and Jetpack City, and the scans from Poly Haven and ambientCG.
+- [License](https://tactile.earth/trees/LICENSE): MIT for the code. The scans are CC0.
