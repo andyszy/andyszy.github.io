@@ -700,6 +700,23 @@
       ]
     },
     {
+      "id": "kielce",
+      "label": "Kielce",
+      "url": "https://tactile.earth/signs/#kielce",
+      "examples": [
+        {
+          "sign": {
+            "name": "ul. płk. St. Dąbka"
+          }
+        },
+        {
+          "sign": {
+            "name": "ul. Wojska Polskiego"
+          }
+        }
+      ]
+    },
+    {
       "id": "krakow",
       "label": "Kraków",
       "url": "https://tactile.earth/signs/#krakow",
@@ -1131,6 +1148,19 @@
       "examples": [
         {
           "sign": {
+            "name": "İstiklal Caddesi",
+            "name2": "Tomtom Mahallesi",
+            "district": "Beyoğlu",
+            "block": 20,
+            "range": {
+              "from": 1,
+              "to": 265
+            },
+            "arrow": "both"
+          }
+        },
+        {
+          "sign": {
             "name": "Adam Mickiewicz Sokağı",
             "name2": "Polonezköy",
             "district": "Beykoz"
@@ -1147,6 +1177,32 @@
           "sign": {
             "name": "Bağdat Caddesi",
             "district": "Kadıköy"
+          }
+        },
+        {
+          "sign": {
+            "name": "Hanımefendi Sokağı",
+            "name2": "Merkez Mahallesi",
+            "district": "Şişli",
+            "block": 15,
+            "range": {
+              "from": 160,
+              "to": 2
+            },
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Şehit Cengiz Erdoğan Sokağı",
+            "name2": "İncirköy Mahallesi",
+            "district": "Beykoz",
+            "block": 29,
+            "range": {
+              "from": 28,
+              "to": 2
+            },
+            "arrow": "right"
           }
         }
       ]
@@ -1180,6 +1236,14 @@
       "label": "Izmir · İzmir",
       "url": "https://tactile.earth/signs/#izmir",
       "examples": [
+        {
+          "sign": {
+            "name": "Fransa Sokağı",
+            "name2": "Kültür Mahallesi",
+            "block": 9,
+            "arrow": "both"
+          }
+        },
         {
           "sign": {
             "name": "Sakarya Caddesi",
@@ -2459,8 +2523,64 @@
       ]
     },
     {
+      "id": "buenos-aires-casa",
+      "label": "Buenos Aires · Casa Estudio",
+      "url": "https://tactile.earth/signs/#buenos-aires-casa",
+      "examples": [
+        {
+          "sign": {
+            "name": "Carlos Pellegrini",
+            "block": "900 - 800",
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Av. Córdoba",
+            "block": "4100 - 4200",
+            "arrow": "both"
+          }
+        },
+        {
+          "sign": {
+            "name": "Lavalle",
+            "block": "500 - 600",
+            "arrow": "pedestrian"
+          }
+        }
+      ]
+    },
+    {
+      "id": "buenos-aires-blue",
+      "label": "Buenos Aires · Casa Estudio · Blue proposal",
+      "url": "https://tactile.earth/signs/#buenos-aires-blue",
+      "examples": [
+        {
+          "sign": {
+            "name": "Carlos Pellegrini",
+            "block": "900 - 800",
+            "arrow": "left"
+          }
+        },
+        {
+          "sign": {
+            "name": "Av. Córdoba",
+            "block": "4100 - 4200",
+            "arrow": "both"
+          }
+        },
+        {
+          "sign": {
+            "name": "Lavalle",
+            "block": "500 - 600",
+            "arrow": "pedestrian"
+          }
+        }
+      ]
+    },
+    {
       "id": "santiago",
-      "label": "Santiago · Ñuñoa",
+      "label": "Chile · Santiago · Ñuñoa",
       "url": "https://tactile.earth/signs/#santiago",
       "examples": [
         {
@@ -2473,6 +2593,84 @@
           "sign": {
             "name": "Av. Pedro de Valdivia",
             "arrow": "left"
+          }
+        }
+      ]
+    },
+    {
+      "id": "santiago-centro",
+      "label": "Chile · Santiago Centro",
+      "url": "https://tactile.earth/signs/#santiago-centro",
+      "examples": [
+        {
+          "sign": {
+            "name": "Paseo Huérfanos",
+            "range": {
+              "from": 1098,
+              "to": 1000
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Paseo Ahumada",
+            "range": {
+              "from": 298,
+              "to": 200
+            }
+          }
+        },
+        {
+          "sign": {
+            "name": "Miraflores",
+            "range": {
+              "from": 301,
+              "to": 399
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "las-condes-el-golf",
+      "label": "Chile · Las Condes · Barrio El Golf",
+      "url": "https://tactile.earth/signs/#las-condes-el-golf",
+      "examples": [
+        {
+          "sign": {
+            "name": "Isidora Goyenechea",
+            "block": 3621,
+            "arrow": "both"
+          }
+        }
+      ]
+    },
+    {
+      "id": "talca",
+      "label": "Chile · Talca",
+      "url": "https://tactile.earth/signs/#talca",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle 9 Norte",
+            "arrow": "both"
+          }
+        }
+      ]
+    },
+    {
+      "id": "temuco",
+      "label": "Chile · Temuco",
+      "url": "https://tactile.earth/signs/#temuco",
+      "examples": [
+        {
+          "sign": {
+            "name": "Av. San Martin",
+            "range": {
+              "from": 769,
+              "to": 715
+            },
+            "arrow": "right"
           }
         }
       ]
