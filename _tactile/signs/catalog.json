@@ -2827,12 +2827,48 @@
       "examples": [
         {
           "sign": {
+            "name": "Rush Place"
+          }
+        },
+        {
+          "sign": {
             "name": "Flinders Street"
           }
         },
         {
           "sign": {
-            "name": "AC/DC Lane"
+            "name": "Bourke Street"
+          }
+        }
+      ]
+    },
+    {
+      "id": "melbourne-old",
+      "label": "Melbourne · Older numbered signs",
+      "url": "https://tactile.earth/signs/#melbourne-old",
+      "examples": [
+        {
+          "sign": {
+            "name": "Flinders Street",
+            "block": "282 - 210"
+          }
+        },
+        {
+          "sign": {
+            "name": "Elizabeth Street",
+            "block": "168 - 124"
+          }
+        }
+      ]
+    },
+    {
+      "id": "maroondah",
+      "label": "Greater Melbourne · Maroondah",
+      "url": "https://tactile.earth/signs/#maroondah",
+      "examples": [
+        {
+          "sign": {
+            "name": "Norman Road"
           }
         }
       ]
