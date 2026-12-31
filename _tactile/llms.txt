@@ -16,6 +16,13 @@
 - [Tree Maker guide](https://tactile.earth/trees/llms.txt): Guidance for agents working with trees.
 - [treemaker](https://github.com/andyszy/treemaker): Source code and documentation for growing trees in three.js.
 
+## Birds
+
+- [Bird Maker](https://tactile.earth/birds/): Choose from 250 birds, change one or add your own, and download a GLB model or a PNG.
+- [Bird catalog](https://tactile.earth/birds/catalog.json): Machine-readable list of birds, families and looks.
+- [Bird Maker guide](https://tactile.earth/birds/llms.txt): Guidance for agents working with birds.
+- [birdmaker](https://github.com/andyszy/birdmaker): Source code and documentation for drawing birds in three.js.
+
 ## More projects
 
 - [Tactile Earth](https://tactile.earth/): Browse the full project collection.

@@ -1,0 +1,27 @@
+# Bird Maker
+
+> 250 birds in 3D, from pigeons to pelicans. Change one or add your own in a browser, and download a GLB model or a transparent PNG. These are illustrations for games, maps and scenes, not anatomical models.
+
+## Find a bird
+
+- [Bird Maker](https://tactile.earth/birds/): choose a bird and download it. Everything happens in the browser. No account or API key is needed.
+- [JSON catalog](https://tactile.earth/birds/catalog.json): `birds[]` has `id`, `name`, `scientific`, `family`, `look` and `forms`. `families[]` and `orders[]` hold the groups. Measurements are in millimeters and grams.
+- Link to a bird by its id, such as [the barn owl](https://tactile.earth/birds/#barn-owl) or [the female mallard](https://tactile.earth/birds/#mallard-hen).
+
+## Use a model
+
+- The GLB is in meters, with y up, facing -z, and the feet at 0. A bird saved while flying has its chest at 0 and an animation named `fly`.
+- A bird has about 1,800 to 3,000 triangles and vertex colors, without pictures.
+
+## Add or correct a bird
+
+- One JSON file for each bird in [birds/](https://github.com/andyszy/birdmaker/tree/main/birds). [CONTRIBUTING.md](https://github.com/andyszy/birdmaker/blob/main/CONTRIBUTING.md) explains the fields, and `npm test` says what to fix.
+
+## Use birds in code
+
+- [TypeScript source and examples](https://github.com/andyszy/birdmaker#make-a-bird): clone the repository, run `npm ci` and `npm run build`, then import from `./dist/index.js`. `createBird` makes one bird for three.js, `createFlock` hundreds, and `birdOf` finds one by name.
+
+## Credits and license
+
+- [Credits](https://tactile.earth/birds/CREDITS.md): OpenCities, 3D Bird Reconstruction, AVONET and Jetpack City.
+- [License](https://tactile.earth/birds/LICENSE): MIT for the code. AVONET's measurements are CC BY 4.0.

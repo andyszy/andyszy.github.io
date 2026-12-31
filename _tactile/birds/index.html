@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bird Maker – Free 3D Bird Models | Tactile Earth</title>
+  <meta name="description" content="250 birds in 3D, from pigeons to pelicans. Change their colors and shape, add your own, and download a free GLB model or transparent PNG.">
+  <link rel="canonical" href="https://tactile.earth/birds/">
+  <link rel="alternate" type="application/json" title="Bird catalog" href="./catalog.json">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bird Maker · Tactile Earth">
+  <meta property="og:description" content="250 birds in 3D. Change one, add your own, and download it as a 3D model or a transparent PNG.">
+  <meta property="og:url" content="https://tactile.earth/birds/">
+  <meta property="og:image" content="https://tactile.earth/birds/birds.png">
+  <meta property="og:image:alt" content="A heron, a mallard, an owl, a cardinal, a rooster, a pigeon and a parrot in a row">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Bird Maker",
+      "url": "https://tactile.earth/birds/",
+      "description": "Find or draw a 3D bird and download it as a GLB model or a transparent PNG.",
+      "image": "https://tactile.earth/birds/birds.png",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript and WebGL 2",
+      "license": "https://github.com/andyszy/birdmaker/blob/main/LICENSE",
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+    }
+  </script>
+  <script type="module" crossorigin src="./assets/index-Bf1PmVle.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DFx7Ra-C.css">
+</head>
+<body>
+  <header>
+    <a href="https://tactile.earth/">← tactile.earth</a>
+    <h1>Bird Maker</h1>
+    <a href="#draw" id="add">Add a bird</a>
+  </header>
+  <main>
+    <div class="sky">
+      <canvas id="view" aria-label="Your bird. Drag to turn it."></canvas>
+      <p role="alert"></p>
+      <div class="pills top" id="amount" role="group" aria-label="How many birds">
+        <button aria-pressed="true" value="one">One bird</button>
+        <button aria-pressed="false" value="flock">A flock</button>
+      </div>
+      <div class="pills" id="pose" role="group" aria-label="What it does">
+        <button aria-pressed="true" value="stand">Stand</button>
+        <button aria-pressed="false" value="feed">Feed</button>
+        <button aria-pressed="false" value="rest">Rest</button>
+        <button aria-pressed="false" value="glide">Glide</button>
+        <button aria-pressed="false" value="fly">Fly</button>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="title">
+        <div>
+          <h2 id="name"></h2>
+          <p id="about"></p>
+        </div>
+        <label id="kinds" hidden>Kind<select id="form"></select></label>
+        <button id="png" disabled>↓ PNG</button>
+        <button id="glb" disabled>↓ 3D model</button>
+      </div>
+      <details id="draw">
+        <summary>Change this bird, or add your own</summary>
+        <p>Every bird is one small file. Change it here and send it to us on GitHub, without writing any code.</p>
+        <div class="pills choice" id="mode" role="group" aria-label="What you are doing">
+          <button aria-pressed="true" value="change">Change this bird</button>
+          <button aria-pressed="false" value="new">Add a new bird that starts from it</button>
+        </div>
+        <div class="fields" id="who">
+          <label>Name<input id="newName" placeholder="Fieldfare" autocomplete="off"></label>
+          <label>Scientific name<input id="newScientific" placeholder="Turdus pilaris" autocomplete="off"></label>
+          <label>Family<select id="newFamily"></select></label>
+        </div>
+        <h3>Colors</h3>
+        <p>Parts without a color take the one beside them.</p>
+        <div id="paint"></div>
+        <h3>Shape</h3>
+        <label class="slide">Size of the whole bird<output></output><input type="range" id="whole" min="-1.5" max="1.5" step="0.01" value="0"></label>
+        <div class="slides" id="shape"></div>
+        <details id="more"><summary>More shapes</summary><div class="slides" id="moreShape"></div></details>
+        <details id="measures">
+          <summary>Measurements</summary>
+          <p>In millimeters and grams, the way <a href="https://doi.org/10.6084/m9.figshare.16586228">AVONET</a> takes them for 11,000 species.</p>
+          <div id="size"></div>
+          <label>Where they come from<input id="sizeFrom" autocomplete="off"></label>
+        </details>
+        <h3>Your file</h3>
+        <ul id="problems"></ul>
+        <pre id="file" tabindex="0"></pre>
+        <div class="send">
+          <button id="send">Suggest it on GitHub</button>
+          <button id="copy" class="plain">Copy the file</button>
+          <button id="reset" class="plain">Start over</button>
+        </div>
+        <p id="sent" role="status"></p>
+      </details>
+      <fieldset>
+        <legend>Choose a bird</legend>
+        <div class="toolbar">
+          <span id="count"></span>
+          <select id="group" aria-label="Show one group"><option value="">All birds</option></select>
+          <input type="search" id="search" aria-label="Find a bird" placeholder="Find a bird">
+        </div>
+        <p id="empty" hidden>We don't have that bird yet. <a href="#draw" id="missing">Add it</a></p>
+        <div id="birds"></div><noscript><ul><li>African sacred ibis, Threskiornis aethiopicus</li><li>American bushtit, Psaltriparus minimus</li><li>American coot, Fulica americana</li><li>American crow, Corvus brachyrhynchos</li><li>American goldfinch, Spinus tristis</li><li>American herring gull, Larus smithsonianus</li><li>American robin, Turdus migratorius</li><li>American white ibis, Eudocimus albus</li><li>Anna's hummingbird, Calypte anna</li><li>Ashy woodswallow, Artamus fuscus</li><li>Asian barred owlet, Glaucidium cuculoides</li><li>Asian glossy starling, Aplonis panayensis</li><li>Asian green bee-eater, Merops orientalis</li><li>Asian koel, Eudynamys scolopaceus</li><li>Asian openbill, Anastomus oscitans</li><li>Asian palm swift, Cypsiurus balasiensis</li><li>Australian boobook, Ninox boobook</li><li>Australian magpie, Gymnorhina tibicen</li><li>Australian pelican, Pelecanus conspicillatus</li><li>Australian raven, Corvus coronoides</li><li>Australian white ibis, Threskiornis molucca</li><li>Australian wood duck, Chenonetta jubata</li><li>Azure-winged magpie, Cyanopica cyanus</li><li>Bald eagle, Haliaeetus leucocephalus</li><li>Barn owl, Tyto alba</li><li>Barn swallow, Hirundo rustica</li><li>Barred owl, Strix varia</li><li>Black drongo, Dicrurus macrocercus</li><li>Black kite, Milvus migrans</li><li>Black phoebe, Sayornis nigricans</li><li>Black redstart, Phoenicurus ochruros</li><li>Black swan, Cygnus atratus</li><li>Black vulture, Coragyps atratus</li><li>Black-billed magpie, Pica hudsonia</li><li>Black-capped chickadee, Poecile atricapillus</li><li>Black-collared starling, Gracupica nigricollis</li><li>Black-crowned night heron, Nycticorax nycticorax</li><li>Black-headed gull, Larus ridibundus</li><li>Black-tailed gull, Larus crassirostris</li><li>Blue jay, Cyanocitta cristata</li><li>Blue-gray gnatcatcher, Polioptila caerulea</li><li>Blue-tailed bee-eater, Merops philippinus</li><li>Boat-tailed grackle, Quiscalus major</li><li>Brahminy kite, Haliastur indus</li><li>Brewer's blackbird, Euphagus cyanocephalus</li><li>Brown boobook, Ninox scutulata</li><li>Brown pelican, Pelecanus occidentalis</li><li>Brown-eared bulbul, Hypsipetes amaurotis</li><li>Brown-headed gull, Larus brunnicephalus</li><li>Burrowing owl, Athene cunicularia</li><li>California gull, Larus californicus</li><li>California scrub jay, Aphelocoma californica</li><li>Canada goose, Branta canadensis</li><li>Carolina wren, Thryothorus ludovicianus</li><li>Carrion crow, Corvus corone</li><li>Chicken, Gallus gallus</li><li>Chimney swift, Chaetura pelagica</li><li>Chinese pond heron, Ardeola bacchus</li><li>Collared scops owl, Otus lettia</li><li>Common blackbird, Turdus merula</li><li>Common bulbul, Pycnonotus barbatus</li><li>Common buzzard, Buteo buteo</li><li>Common chaffinch, Fringilla coelebs</li><li>Common chiffchaff, Phylloscopus collybita</li><li>Common gallinule, Gallinula galeata</li><li>Common grackle, Quiscalus quiscula</li><li>Common kestrel, Falco tinnunculus</li><li>Common moorhen, Gallinula chloropus</li><li>Common myna, Acridotheres tristis</li><li>Common raven, Corvus corax</li><li>Common starling, Sturnus vulgaris</li><li>Common swift, Apus apus</li><li>Common tailorbird, Orthotomus sutorius</li><li>Common waxbill, Estrilda astrild</li><li>Common wood pigeon, Columba palumbus</li><li>Coppersmith barbet, Psilopogon haemacephalus</li><li>Crested myna, Acridotheres cristatellus</li><li>Crested pigeon, Ocyphaps lophotes</li><li>Dark-eyed junco, Junco hyemalis</li><li>Double-crested cormorant, Phalacrocorax auritus</li><li>Downy woodpecker, Dryobates pubescens</li><li>Dunnock, Prunella modularis</li><li>Eared dove, Zenaida auriculata</li><li>Eastern cattle egret, Bubulcus coromandus</li><li>Eastern screech owl, Megascops asio</li><li>Eastern spot-billed duck, Anas zonorhyncha</li><li>Edible-nest swiftlet, Aerodramus fuciphagus</li><li>Egyptian goose, Alopochen aegyptiaca</li><li>Eurasian blackcap, Sylvia atricapilla</li><li>Eurasian blue tit, Cyanistes caeruleus</li><li>Eurasian collared dove, Streptopelia decaocto</li><li>Eurasian coot, Fulica atra</li><li>Eurasian eagle-owl, Bubo bubo</li><li>Eurasian jay, Garrulus glandarius</li><li>Eurasian magpie, Pica pica</li><li>Eurasian nuthatch, Sitta europaea</li><li>Eurasian scops owl, Otus scops</li><li>Eurasian tree sparrow, Passer montanus</li><li>Eurasian wren, Troglodytes troglodytes</li><li>European goldfinch, Carduelis carduelis</li><li>European green woodpecker, Picus viridis</li><li>European greenfinch, Chloris chloris</li><li>European herring gull, Larus argentatus</li><li>European robin, Erithacus rubecula</li><li>Fish crow, Corvus ossifragus</li><li>Galah, Eolophus roseicapilla</li><li>Glaucous-winged gull, Larus glaucescens</li><li>Gray catbird, Dumetella carolinensis</li><li>Great blue heron, Ardea herodias</li><li>Great cormorant, Phalacrocorax carbo</li><li>Great crested grebe, Podiceps cristatus</li><li>Great egret, Ardea alba</li><li>Great frigatebird, Fregata minor</li><li>Great horned owl, Bubo virginianus</li><li>Great kiskadee, Pitangus sulphuratus</li><li>Great myna, Acridotheres grandis</li><li>Great spotted woodpecker, Dendrocopos major</li><li>Great tit, Parus major</li><li>Great-tailed grackle, Quiscalus mexicanus</li><li>Greater coucal, Centropus sinensis</li><li>Greater racket-tailed drongo, Dicrurus paradiseus</li><li>Grey heron, Ardea cinerea</li><li>Greylag goose, Anser anser</li><li>Hadada ibis, Bostrychia hagedash</li><li>Hartlaub's gull, Larus hartlaubii</li><li>Hooded crow, Corvus cornix</li><li>House crow, Corvus splendens</li><li>House finch, Haemorhous mexicanus</li><li>House sparrow, Passer domesticus</li><li>House swift, Apus nipalensis</li><li>House wren, Troglodytes aedon</li><li>Indian pied myna, Gracupica contra</li><li>Indian pond heron, Ardeola grayii</li><li>Indian roller, Coracias benghalensis</li><li>Indochinese roller, Coracias affinis</li><li>Japanese tit, Parus minor</li><li>Java sparrow, Lonchura oryzivora</li><li>Javan myna, Acridotheres javanicus</li><li>Kelp gull, Larus dominicanus</li><li>Killdeer, Charadrius vociferus</li><li>Large-billed crow, Corvus macrorhynchos</li><li>Laughing dove, Spilopelia senegalensis</li><li>Laughing gull, Leucophaeus atricilla</li><li>Laughing kookaburra, Dacelo novaeguineae</li><li>Lesser black-backed gull, Larus fuscus</li><li>Lesser whistling duck, Dendrocygna javanica</li><li>Light-vented bulbul, Pycnonotus sinensis</li><li>Little corella, Cacatua sanguinea</li><li>Little cormorant, Microcarbo niger</li><li>Little egret, Egretta garzetta</li><li>Little owl, Athene noctua</li><li>Long-eared owl, Asio otus</li><li>Long-tailed tit, Aegithalos caudatus</li><li>Magnificent frigatebird, Fregata magnificens</li><li>Magpie-lark, Grallina cyanoleuca</li><li>Malaysian pied fantail, Rhipidura javanica</li><li>Mallard, Anas platyrhynchos</li><li>Masked lapwing, Vanellus miles</li><li>Monk parakeet, Myiopsitta monachus</li><li>Morepork (ruru), Ninox novaeseelandiae</li><li>Mourning dove, Zenaida macroura</li><li>Mute swan, Cygnus olor</li><li>Nēnē (Hawaiian goose), Branta sandvicensis</li><li>Neotropic cormorant, Phalacrocorax brasilianus</li><li>Noisy miner, Manorina melanocephala</li><li>Northern cardinal, Cardinalis cardinalis</li><li>Northern flicker, Colaptes auratus</li><li>Northern mockingbird, Mimus polyglottos</li><li>Oriental magpie, Pica serica</li><li>Oriental magpie-robin, Copsychus saularis</li><li>Osprey, Pandion haliaetus</li><li>Pacific golden plover, Pluvialis fulva</li><li>Pacific swallow, Hirundo javanica</li><li>Palm warbler, Setophaga palmarum</li><li>Peregrine falcon, Falco peregrinus</li><li>Pied crow, Corvus albus</li><li>Pied currawong, Strepera graculina</li><li>Plain prinia, Prinia inornata</li><li>Powerful owl, Ninox strenua</li><li>Purple sunbird, Leptocoma zeylonica</li><li>Rainbow lorikeet, Trichoglossus moluccanus</li><li>Red kite, Milvus milvus</li><li>Red turtle dove, Streptopelia tranquebarica</li><li>Red-bellied woodpecker, Melanerpes carolinus</li><li>Red-billed blue magpie, Urocissa erythroryncha</li><li>Red-billed gull, Larus scopulinus</li><li>Red-breasted nuthatch, Sitta canadensis</li><li>Red-crested cardinal, Paroaria coronata</li><li>Red-crowned parrot, Amazona viridigenalis</li><li>Red-tailed hawk, Buteo jamaicensis</li><li>Red-vented bulbul, Pycnonotus cafer</li><li>Red-wattled lapwing, Vanellus indicus</li><li>Red-whiskered bulbul, Pycnonotus jocosus</li><li>Red-winged blackbird, Agelaius phoeniceus</li><li>Ring-billed gull, Larus delawarensis</li><li>Rock pigeon, Columba livia</li><li>Rook, Corvus frugilegus</li><li>Rose-ringed parakeet, Psittacula krameri</li><li>Rufous hornero, Furnarius rufus</li><li>Rufous-bellied thrush, Turdus rufiventris</li><li>Rufous-collared sparrow, Zonotrichia capensis</li><li>Sayaca tanager, Thraupis sayaca</li><li>Scaly munia, Lonchura punctulata</li><li>Scarlet-backed flowerpecker, Dicaeum cruentatum</li><li>Short-eared owl (pueo), Asio flammeus</li><li>Silver gull, Larus novaehollandiae</li><li>Snowy egret, Egretta thula</li><li>Song sparrow, Melospiza melodia</li><li>Song thrush, Turdus philomelos</li><li>Sooty-headed bulbul, Pycnonotus aurigaster</li><li>Southern lapwing, Vanellus chilensis</li><li>Spotted dove, Spilopelia chinensis</li><li>Spotted eagle-owl, Bubo africanus</li><li>Spotted owlet, Athene brama</li><li>Spotted towhee, Pipilo maculatus</li><li>Spotted wood owl, Strix seloputo</li><li>Streak-eared bulbul, Pycnonotus blanfordi</li><li>Sulphur-crested cockatoo, Cacatua galerita</li><li>Taiwan blue magpie, Urocissa caerulea</li><li>Tawny owl, Strix aluco</li><li>Tree swallow, Tachycineta bicolor</li><li>Tropical kingbird, Tyrannus melancholicus</li><li>Tropical mockingbird, Mimus gilvus</li><li>Tropical screech owl, Megascops choliba</li><li>Tufted duck, Aythya fuligula</li><li>Tufted titmouse, Baeolophus bicolor</li><li>Tūī, Prosthemadera novaeseelandiae</li><li>Turkey vulture, Cathartes aura</li><li>Ural owl, Strix uralensis</li><li>Warbling white-eye, Zosterops japonicus</li><li>Western cattle egret, Bubulcus ibis</li><li>Western gull, Larus occidentalis</li><li>Western house martin, Delichon urbicum</li><li>Western jackdaw, Corvus monedula</li><li>Western screech owl, Megascops kennicottii</li><li>White stork, Ciconia ciconia</li><li>White tern, Gygis alba</li><li>White wagtail, Motacilla alba</li><li>White-breasted nuthatch, Sitta carolinensis</li><li>White-breasted waterhen, Amaurornis phoenicurus</li><li>White-cheeked barbet, Psilopogon viridis</li><li>White-crowned sparrow, Zonotrichia leucophrys</li><li>White-eared bulbul, Pycnonotus leucotis</li><li>White-throated kingfisher, Halcyon smyrnensis</li><li>White-throated sparrow, Zonotrichia albicollis</li><li>Willie wagtail, Rhipidura leucophrys</li><li>Yellow-legged gull, Larus michahellis</li><li>Yellow-rumped warbler, Setophaga coronata</li><li>Yellow-vented bulbul, Pycnonotus goiavier</li><li>Zebra dove, Geopelia striata</li></ul></noscript>
+      </fieldset>
+      <footer>
+        Birds from <a href="https://opencities.dev">OpenCities</a>, shaped after <a href="https://github.com/marcbadger/avian-mesh">3D Bird Reconstruction</a> and measured by <a href="https://doi.org/10.6084/m9.figshare.16586228">AVONET</a>. Their colors are estimates.
+        <br><a href="https://github.com/andyszy/birdmaker">Open-source TypeScript library</a> · <a href="./CREDITS.md">Credits</a> · <a href="./catalog.json">JSON catalog</a> · <a href="./llms.txt">Agent guide</a> · <a href="./LICENSE">License</a>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
