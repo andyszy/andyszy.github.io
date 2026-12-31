@@ -2485,48 +2485,50 @@
     },
     {
       "id": "buenos-aires",
-      "label": "Buenos Aires",
+      "label": "Buenos Aires · Casa Estudio",
       "url": "https://tactile.earth/signs/#buenos-aires",
       "examples": [
         {
           "sign": {
-            "name": "Av. Corrientes",
-            "block": "1100-1200",
+            "name": "Venezuela",
+            "block": "200 - 300",
             "district": 1,
             "arrow": "right"
           }
         },
         {
           "sign": {
-            "name": "Av. Córdoba",
-            "block": "500-600",
-            "district": 1,
-            "arrow": "left"
+            "name": "Armenia",
+            "block": "1700 - 1800",
+            "district": 14,
+            "arrow": "right",
+            "outer": "left"
           }
         },
         {
           "sign": {
-            "name": "Av. del Libertador",
-            "block": "6200-6300",
-            "district": 13,
-            "arrow": "both"
+            "name": "Costa Rica",
+            "block": "4500 - 4600",
+            "district": 14,
+            "arrow": "left",
+            "outer": "left"
           }
         },
         {
           "sign": {
-            "name": "Florida",
-            "block": "700-600",
-            "district": 1,
-            "arrow": "pedestrian"
+            "name": "Av. De Mayo",
+            "block": "900 - 1000",
+            "arrow": "right"
           }
-        }
-      ]
-    },
-    {
-      "id": "buenos-aires-casa",
-      "label": "Buenos Aires · Casa Estudio",
-      "url": "https://tactile.earth/signs/#buenos-aires-casa",
-      "examples": [
+        },
+        {
+          "sign": {
+            "name": "Tacuarí",
+            "block": "0 - 50",
+            "arrow": "left",
+            "outer": "left"
+          }
+        },
         {
           "sign": {
             "name": "Carlos Pellegrini",
