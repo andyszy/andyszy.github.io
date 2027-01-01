@@ -2148,6 +2148,19 @@
       ]
     },
     {
+      "id": "surabaya",
+      "label": "Surabaya · Kota Lama",
+      "url": "https://tactile.earth/signs/#surabaya",
+      "examples": [
+        {
+          "sign": {
+            "name": "Jl. Veteran",
+            "name2": "Societeitstraat"
+          }
+        }
+      ]
+    },
+    {
       "id": "kuala-lumpur",
       "label": "Kuala Lumpur",
       "url": "https://tactile.earth/signs/#kuala-lumpur",
