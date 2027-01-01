@@ -2073,6 +2073,51 @@
             "name2": "Minquan Lu",
             "suffixDirection": "E"
           }
+        },
+        {
+          "city": "Nanjing · 南京",
+          "url": "https://tactile.earth/signs/#nanjing",
+          "sign": {
+            "name": "状元境",
+            "name2": "Zhuangyuanjing",
+            "suffixDirection": "E"
+          }
+        },
+        {
+          "city": "Shenyang · 沈阳",
+          "url": "https://tactile.earth/signs/#shenyang",
+          "sign": {
+            "name": "抚顺路",
+            "name2": "Fushun Lu",
+            "suffixDirection": "E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chengdu",
+      "label": "Chengdu · 成都",
+      "url": "https://tactile.earth/signs/#chengdu",
+      "examples": [
+        {
+          "sign": {
+            "name": "白丝街",
+            "name2": "Baisi Jie",
+            "suffixDirection": "W"
+          }
+        }
+      ]
+    },
+    {
+      "id": "yangon",
+      "label": "Yangon · ရန်ကုန်",
+      "url": "https://tactile.earth/signs/#yangon",
+      "examples": [
+        {
+          "sign": {
+            "name": "ဦးဝိစာရလမ်း",
+            "name2": "U Wisara Rd"
+          }
         }
       ]
     },
@@ -2125,6 +2170,22 @@
           "sign": {
             "name": "خیابان ولیعصر",
             "name2": "Valiasr St."
+          }
+        }
+      ]
+    },
+    {
+      "id": "amman",
+      "label": "Amman · عمّان",
+      "url": "https://tactile.earth/signs/#amman",
+      "examples": [
+        {
+          "sign": {
+            "name": "ش. ياسر عبد الله محمود العطار",
+            "name2": "Yaser Abdullah Mahmoud Al-Attar St.",
+            "district": "منطقة وادي السير",
+            "name3": "حي الروابي",
+            "arrow": "right"
           }
         }
       ]
@@ -2364,6 +2425,19 @@
           "sign": {
             "name": "सिनेमा रोड",
             "name2": "Cinema Road"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pune",
+      "label": "Pune · पुणे",
+      "url": "https://tactile.earth/signs/#pune",
+      "examples": [
+        {
+          "sign": {
+            "name": "छत्रपती शिवाजी महाराज",
+            "name2": "रस्ता"
           }
         }
       ]
@@ -3082,6 +3156,102 @@
       ]
     },
     {
+      "id": "lagos",
+      "label": "Lagos · Broad Street",
+      "url": "https://tactile.earth/signs/#lagos",
+      "examples": [
+        {
+          "sign": {
+            "name": "Broad Str"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dar-es-salaam",
+      "label": "Dar es Salaam",
+      "url": "https://tactile.earth/signs/#dar-es-salaam",
+      "examples": [
+        {
+          "sign": {
+            "name": "Mt. Mahenge"
+          }
+        }
+      ]
+    },
+    {
+      "id": "khartoum",
+      "label": "Khartoum · الخرطوم",
+      "url": "https://tactile.earth/signs/#khartoum",
+      "examples": [
+        {
+          "sign": {
+            "name": "شارع المك نمر",
+            "name2": "aL-MAK NIMIR STREET"
+          }
+        }
+      ]
+    },
+    {
+      "id": "addis-ababa",
+      "label": "Addis Ababa · አዲስ አበባ",
+      "url": "https://tactile.earth/signs/#addis-ababa",
+      "examples": [
+        {
+          "sign": {
+            "name": "ቴዎድሮስ መ/ድ",
+            "name2": "TEWODROS St."
+          }
+        }
+      ]
+    },
+    {
+      "id": "abidjan",
+      "label": "Abidjan · Cocody",
+      "url": "https://tactile.earth/signs/#abidjan",
+      "examples": [
+        {
+          "sign": {
+            "name": "Rue L9"
+          }
+        },
+        {
+          "sign": {
+            "name": "Rue L8A"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nairobi",
+      "label": "Nairobi · Gigiri",
+      "url": "https://tactile.earth/signs/#nairobi",
+      "examples": [
+        {
+          "sign": {
+            "name": "Gigiri Drive"
+          }
+        },
+        {
+          "sign": {
+            "name": "United Nations Crescent"
+          }
+        }
+      ]
+    },
+    {
+      "id": "accra",
+      "label": "Accra · Ghana guide",
+      "url": "https://tactile.earth/signs/#accra",
+      "examples": [
+        {
+          "sign": {
+            "name": "Kwame Nkrumah Ave"
+          }
+        }
+      ]
+    },
+    {
       "id": "alexandria",
       "label": "Alexandria · الإسكندرية",
       "url": "https://tactile.earth/signs/#alexandria",
@@ -3424,24 +3594,10 @@
           }
         },
         {
-          "city": "Lagos",
-          "url": "https://tactile.earth/signs/#lagos",
-          "sign": {
-            "name": "Daddy Showkey Street"
-          }
-        },
-        {
           "city": "Kinshasa",
           "url": "https://tactile.earth/signs/#kinshasa",
           "sign": {
             "name": "Avenue des Aviateurs"
-          }
-        },
-        {
-          "city": "Dar es Salaam",
-          "url": "https://tactile.earth/signs/#dar-es-salaam",
-          "sign": {
-            "name": "Samora Avenue"
           }
         }
       ]
