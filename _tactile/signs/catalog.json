@@ -857,6 +857,23 @@
       ]
     },
     {
+      "id": "bologna",
+      "label": "Bologna",
+      "url": "https://tactile.earth/signs/#bologna",
+      "examples": [
+        {
+          "sign": {
+            "name": "Piazza Sergio Vieira de Mello"
+          }
+        },
+        {
+          "sign": {
+            "name": "Via A. Cavalieri Ducati"
+          }
+        }
+      ]
+    },
+    {
       "id": "madrid",
       "label": "Madrid",
       "url": "https://tactile.earth/signs/#madrid",

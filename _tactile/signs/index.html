@@ -35,8 +35,8 @@
       }
     }
   </script>
-  <script type="module" crossorigin src="./assets/index-DkardGOP.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CJeWxO_U.css">
+  <script type="module" crossorigin src="./assets/index-dvNhBZ_Q.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-HbF62XOc.css">
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
@@ -51,15 +51,24 @@
       <p role="alert"></p>
     </div>
     <div class="controls">
+      <nav aria-label="Sign type">
+        <a id="streets" href="#chicago">Street signs</a>
+        <a id="transit" href="#chicago-roosevelt">Station signs</a>
+      </nav>
       <label hidden id="local">Local example <select></select></label>
       <div class="fields">
-        <label>Street name<input id="street" maxlength="60" autocomplete="off" placeholder="Enter a street name"></label>
+        <label><span>Street name</span><input id="street" maxlength="60" autocomplete="off" placeholder="Enter a street name"></label>
         <label hidden><span></span><input id="detail" autocomplete="off"></label>
         <label hidden><span></span><input id="third" maxlength="60" autocomplete="off"></label>
         <button id="save" disabled>↓ Download PNG</button>
       </div>
       <details><summary>Lettering</summary><p id="lettering"></p><p id="reference"></p></details>
-      <fieldset>
+      <fieldset id="stations" hidden>
+        <legend>Chicago ‘L’ · Berlin U7 · Vienna U1</legend>
+        <div id="station-cards"></div>
+        <p>Roosevelt’s subway platform and stair serve the Red Line. The Green and Orange lines are transfers. These are unofficial illustrations.</p>
+      </fieldset>
+      <fieldset id="street-styles">
         <legend>Your street around the world</legend>
         <div class="toolbar">
           <label><input type="checkbox" id="samples" checked> Show local examples</label>
@@ -70,7 +79,7 @@
         <div id="styles"></div>
       </fieldset>
       <details class="guide">
-        <summary>Browse 171 street sign designs and 380 examples</summary>
+        <summary>Browse 172 street sign designs and 382 examples</summary>
         <p>Choose a city, type your street name and download a free transparent PNG. Clear the name to restore local examples. Some cities share a design. These illustrations are not official road signs.</p>
         <ul id="directory"><li><a href="#abidjan">Abidjan · Cocody</a></li>
 <li><a href="#accra">Accra · Ghana guide</a></li>
@@ -95,6 +104,7 @@
 <li><a href="#beverly-hills">Beverly Hills</a></li>
 <li><a href="#birmingham">Birmingham</a></li>
 <li><a href="#bogota">Bogotá</a></li>
+<li><a href="#bologna">Bologna</a></li>
 <li><a href="#boston">Boston</a></li>
 <li><a href="#brasilia">Brasília</a></li>
 <li><a href="#brisbane">Brisbane</a></li>
