@@ -880,12 +880,39 @@
       "examples": [
         {
           "sign": {
-            "name": "Calle del Sol"
+            "name": "Plaza de Cibeles"
           }
         },
         {
           "sign": {
-            "name": "Gran Vía"
+            "name": "Calle de la Maestra Justa Freire"
+          }
+        }
+      ]
+    },
+    {
+      "id": "madrid-tiles",
+      "label": "Madrid · Historic centre tiles",
+      "url": "https://tactile.earth/signs/#madrid-tiles",
+      "examples": [
+        {
+          "sign": {
+            "name": "Calle de la Alameda"
+          }
+        },
+        {
+          "sign": {
+            "name": "Calle del Almendro"
+          }
+        },
+        {
+          "sign": {
+            "name": "Plaza de Lavapiés"
+          }
+        },
+        {
+          "sign": {
+            "name": "Calle de Cuchilleros"
           }
         }
       ]
@@ -3046,13 +3073,24 @@
       "examples": [
         {
           "sign": {
-            "name": "Queen Street"
+            "name": "Queen Street",
+            "arrow": "both"
           }
         },
         {
           "sign": {
             "name": "Karangahape Road",
             "arrow": "right"
+          }
+        },
+        {
+          "sign": {
+            "name": "Quay St",
+            "arrow": "left",
+            "range": {
+              "from": 173,
+              "to": 1
+            }
           }
         }
       ]
@@ -3142,8 +3180,7 @@
       "examples": [
         {
           "sign": {
-            "name": "Te Ara Tupua",
-            "name2": "Wellington"
+            "name": "Te Ara Tupua"
           }
         },
         {
