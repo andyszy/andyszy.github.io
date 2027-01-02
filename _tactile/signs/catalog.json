@@ -2092,20 +2092,25 @@
           }
         },
         {
-          "city": "Nanjing · 南京",
-          "url": "https://tactile.earth/signs/#nanjing",
-          "sign": {
-            "name": "状元境",
-            "name2": "Zhuangyuanjing",
-            "suffixDirection": "E"
-          }
-        },
-        {
           "city": "Shenyang · 沈阳",
           "url": "https://tactile.earth/signs/#shenyang",
           "sign": {
             "name": "抚顺路",
             "name2": "Fushun Lu",
+            "suffixDirection": "E"
+          }
+        }
+      ]
+    },
+    {
+      "id": "nanjing",
+      "label": "Nanjing · 南京",
+      "url": "https://tactile.earth/signs/#nanjing",
+      "examples": [
+        {
+          "sign": {
+            "name": "状元境",
+            "name2": "Zhuangyuanjing",
             "suffixDirection": "E"
           }
         }
